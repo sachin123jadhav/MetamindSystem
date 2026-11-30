@@ -56,8 +56,8 @@ export function SplitHeading({
       <span
         className={`block pb-1 ${
           accent === "playfair"
-            ? `font-accent text-[34px] font-medium italic leading-[1.154] md:text-[44px] xl:text-[52px] ${tone === "dark" ? "text-soft-gradient" : "text-brand-gradient"}`
-            : "text-soft-gradient"
+            ? `shimmer font-accent text-[34px] font-medium italic leading-[1.154] md:text-[44px] xl:text-[52px] ${tone === "dark" ? "text-soft-gradient" : "text-brand-gradient"}`
+            : "shimmer text-soft-gradient"
         }`}
       >
         {second}
@@ -94,3 +94,9 @@ export function ArrowPill({
     </a>
   );
 }
+
+/** Card hover: lift + glow (dark sections use a cyan glow, light sections a brand-blue shadow). */
+export const hoverLiftDark =
+  "transition-[translate,border-color,background-color,box-shadow] duration-300 [will-change:translate] ease-[cubic-bezier(0.33,1,0.68,1)] hover:-translate-y-1 hover:border-cyan/35 hover:shadow-[0_18px_44px_-18px_rgba(70,211,255,0.5)] motion-reduce:hover:translate-y-0";
+export const hoverLiftLight =
+  "transition-[translate,box-shadow,border-color] duration-300 [will-change:translate] ease-[cubic-bezier(0.33,1,0.68,1)] hover:-translate-y-1.5 hover:border-brand/25 hover:shadow-[0_24px_48px_-16px_rgba(46,75,255,0.28)] motion-reduce:hover:translate-y-0";

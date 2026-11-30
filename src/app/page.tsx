@@ -1,4 +1,5 @@
 import { AboutProducts } from "@/components/about-products";
+import { MotionToggle } from "@/components/ai-motion";
 import { AskAiLauncher } from "@/components/ask-ai-launcher";
 import { CapabilityRibbons } from "@/components/capability-ribbons";
 import { Capabilities } from "@/components/capabilities";
@@ -36,6 +37,7 @@ export default function Home() {
         {showDraftContent ? <Insights /> : <div aria-hidden className="h-[102px] bg-surface" />}
       </main>
       <SiteFooter />
+      <MotionToggle />
       {showDraftContent && <AskAiLauncher />}
     </>
   );

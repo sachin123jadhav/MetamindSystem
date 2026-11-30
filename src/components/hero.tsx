@@ -21,11 +21,11 @@ export function Hero() {
       <HeroSparkles />
       <div className="container-site pt-[120px] pb-[110px] lg:pt-[150px] lg:pb-[122px]">
         <div className="flex max-w-[695px] flex-col gap-[19px] lg:pl-6">
-          <p className="flex items-center gap-3 font-display text-[17px] font-semibold uppercase leading-[1.6] text-hero-eyebrow">
-            <span aria-hidden className="h-0.5 w-10 bg-hero-eyebrow" />
+          <p className="flex animate-rise items-center gap-3 font-display text-[17px] font-semibold uppercase leading-[1.6] text-hero-eyebrow">
+            <span aria-hidden className="h-0.5 w-10 animate-[rise_0.9s_cubic-bezier(0.33,1,0.68,1)_both] bg-hero-eyebrow" />
             {hero.eyebrow}
           </p>
-          <h1 id="hero-title" className="text-hero-gradient font-display text-[40px] font-bold uppercase leading-[1.02] sm:text-[52px] lg:text-[66px]">
+          <h1 id="hero-title" className="text-hero-gradient animate-rise font-display [animation-delay:80ms] text-[40px] font-bold uppercase leading-[1.02] sm:text-[52px] lg:text-[66px]">
             {hero.title.map((line, i) => (
               <span key={i} className="lg:block">
                 {line}
@@ -33,8 +33,8 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="max-w-[520px] py-0.5 font-body text-base leading-[1.6] text-hero-copy sm:text-lg">{hero.body}</p>
-          <div className="flex flex-wrap gap-2.5 py-[21px]">
+          <p className="max-w-[520px] animate-rise py-0.5 font-body [animation-delay:200ms] text-base leading-[1.6] text-hero-copy sm:text-lg">{hero.body}</p>
+          <div className="flex animate-rise flex-wrap gap-2.5 py-[21px] [animation-delay:320ms]">
             <a
               href={hero.primary.href}
               className="bg-hero-button group inline-flex h-[55.6px] items-center gap-2 rounded-[40px] px-7 font-display text-base font-semibold leading-[1.6] text-white shadow-[0_10px_25px_-10px_rgba(31,61,242,0.67)] transition-transform hover:-translate-y-0.5"
@@ -59,7 +59,7 @@ export function Hero() {
 export function ImpactStrip() {
   return (
     <div className="container-site relative z-10 -mt-[60px]">
-      <div className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_24px_60px_rgba(11,21,48,0.16)] lg:grid lg:h-[132px] lg:grid-cols-[400px_1fr]">
+      <div className="animate-rise overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_24px_60px_rgba(11,21,48,0.16)] [animation-delay:450ms] lg:grid lg:h-[132px] lg:grid-cols-[400px_1fr]">
         <div className="bg-cta-gradient relative flex h-[132px] items-center gap-4 overflow-hidden px-8">
           <span aria-hidden className="absolute -top-[60px] left-[280px] size-[200px] rounded-full bg-white/10" />
           <span aria-hidden className="absolute top-10 left-[330px] size-[120px] rounded-full bg-white/10" />

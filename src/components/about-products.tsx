@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { aboutFeatures, products, routes } from "@/content/site";
-import { Eyebrow, Icon, SplitHeading } from "./ui";
+import { NeuralField, VitalsLiveOverlay } from "./ai-motion";
+import { Eyebrow, Icon, SplitHeading, hoverLiftDark } from "./ui";
 
 const tones = {
   mint: { pill: "bg-mint/14 text-mint", disc: "bg-mint" },
@@ -13,12 +14,12 @@ type Product = (typeof products)[number];
 function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
   const t = tones[p.tone];
   return (
-    <li className={`relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${wide ? "sm:col-span-2 lg:min-h-[262px]" : "lg:min-h-[272px]"}`}>
-      <span aria-hidden className={`absolute -top-[110px] -right-[110px] -z-10 size-[260px] rounded-full opacity-10 ${t.disc}`} />
+    <li className={`group/product relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${hoverLiftDark} ${wide ? "sm:col-span-2 lg:min-h-[262px]" : "lg:min-h-[272px]"}`}>
+      <span aria-hidden className={`absolute -top-[110px] -right-[110px] -z-10 size-[260px] rounded-full opacity-10 transition-transform duration-500 group-hover/product:scale-125 ${t.disc}`} />
       <span aria-hidden className={`absolute -top-[60px] -right-[60px] -z-10 size-[150px] rounded-full opacity-14 ${t.disc}`} />
       <div className="flex items-start justify-between">
         <Icon name={p.icon} size={48} />
-        <Icon name="product-arrow" size={40} />
+        <Icon name="product-arrow" size={40} className="transition-transform duration-300 group-hover/product:rotate-45 motion-reduce:rotate-0" />
       </div>
       <div className={wide ? "flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between" : ""}>
         <div>
@@ -35,14 +36,16 @@ function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
           )}
         </div>
         {wide && (
+          <div className="relative shrink-0 sm:mt-1.5">
           <Image
             src="/assets/sections/vitals-preview.svg"
             alt="Patient vitals preview: live heart-rate trace at 72 bpm with an AI triage check"
             width={214}
             height={130}
             unoptimized
-            className="shrink-0 sm:mt-1.5"
           />
+          <VitalsLiveOverlay />
+          </div>
         )}
       </div>
     </li>
@@ -62,8 +65,9 @@ export function AboutProducts() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy py-20 lg:py-[120px]">
       <Image src="/assets/sections/about-backdrop.svg" alt="" width={1920} height={790} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
+      <NeuralField />
       <div className="container-site grid items-start gap-14 lg:grid-cols-[580px_1fr] xl:gap-[120px]">
-        <div>
+        <div className="reveal">
           <Eyebrow>About Metamind</Eyebrow>
           <SplitHeading id="about-title" first="Engineering Intelligence." second="Enabling Innovation." tone="dark" accent="rajdhani" className="mt-[13px]" />
           <p className="mt-[18px] max-w-[560px] font-body text-[17px] leading-7 text-on-dark">
@@ -71,7 +75,7 @@ export function AboutProducts() {
           </p>
           <ul className="mt-7 grid gap-x-3.5 gap-y-3 sm:grid-cols-2 sm:pr-1">
             {aboutFeatures.map((f) => (
-              <li key={f.label} className="flex h-[46px] items-center gap-2.5 rounded-[14px] border border-white/9 bg-white/4 px-2">
+              <li key={f.label} className="flex h-[46px] items-center gap-2.5 rounded-[14px] border border-white/9 bg-white/4 px-2 transition-colors duration-300 hover:border-cyan/35 hover:bg-white/[0.07]">
                 <Icon name={f.icon} size={30} />
                 <span className="text-sm leading-[normal] font-medium text-[#e6e9f8]">{f.label}</span>
               </li>
@@ -96,7 +100,7 @@ export function AboutProducts() {
 
         <div id="products" className="lg:-mt-[30px]">
           <h3 className="text-xs leading-[normal] font-semibold tracking-[0.1em] text-on-dark-muted uppercase">Our AI-powered products</h3>
-          <ul className="mt-[15px] grid gap-4 sm:grid-cols-2">
+          <ul className="reveal mt-[15px] grid gap-4 sm:grid-cols-2">
             {products.map((p, i) => (
               <ProductCard key={p.key} p={p} wide={i === 0} />
             ))}

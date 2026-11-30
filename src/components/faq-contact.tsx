@@ -17,8 +17,8 @@ function Faq() {
         return (
           <li
             key={f.q}
-            className={`rounded-[20px] border-[1.5px] bg-white px-5 py-[22px] transition-[border-color,box-shadow] sm:px-7 ${
-              isOpen ? "border-brand/60 shadow-[0_16px_40px_rgba(46,75,255,0.12)]" : "border-line"
+            className={`rounded-[20px] border-[1.5px] bg-white px-5 py-[22px] transition-[border-color,box-shadow] duration-300 sm:px-7 ${
+              isOpen ? "border-brand/60 shadow-[0_16px_40px_rgba(46,75,255,0.12)]" : "border-line hover:border-brand/30"
             }`}
           >
             <h3>
@@ -32,11 +32,22 @@ function Faq() {
               >
                 <span className={`w-7 shrink-0 font-display text-xl leading-[26px] font-bold ${isOpen ? "text-brand" : "text-faint"}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-base leading-[26px] font-semibold text-ink sm:text-lg">{f.q}</span>
-                <Icon name={isOpen ? "faq-open" : "faq-closed"} size={40} className="shrink-0" />
+                <span className="relative size-10 shrink-0">
+                  <Icon name="faq-closed" size={40} className={`absolute inset-0 transition-[opacity,rotate] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "rotate-90 opacity-0" : "opacity-100"}`} />
+                  <Icon name="faq-open" size={40} className={`absolute inset-0 transition-[opacity,rotate] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "opacity-100" : "-rotate-90 opacity-0"}`} />
+                </span>
               </button>
             </h3>
-            <div id={panel} role="region" aria-labelledby={btn} hidden={!isOpen} className="pt-3 pl-11 sm:pr-14">
-              <p className="font-body text-base leading-[26px] text-muted">{f.a}</p>
+            {/* Figma: Smart Animate 300 ms ease-out-cubic. visibility keeps closed answers out of the a11y tree. */}
+            <div
+              id={panel}
+              role="region"
+              aria-labelledby={btn}
+              className={`grid transition-[grid-template-rows,visibility,opacity] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}
+            >
+              <div className="min-h-0 overflow-hidden">
+                <p className="pt-3 pl-11 font-body text-base leading-[26px] text-muted sm:pr-14">{f.a}</p>
+              </div>
             </div>
           </li>
         );
@@ -220,7 +231,7 @@ export function FaqContact() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
             <SectionChip>FAQ</SectionChip>
             <SplitHeading id="faq-title" first="Questions," second="Answered." className="mt-[17px]" />
@@ -229,7 +240,7 @@ export function FaqContact() {
             Everything you need to know about working with Metamind on AI — from models and data security to how a project starts.
           </p>
         </div>
-        <div className="mt-12 grid items-start gap-6 lg:mt-[76px] lg:grid-cols-[740px_1fr] lg:gap-[60px]">
+        <div className="reveal mt-12 grid items-start gap-6 lg:mt-[76px] lg:grid-cols-[740px_1fr] lg:gap-[60px]">
           <Faq />
           <div id="contact">
             <ContactCard />

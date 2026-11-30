@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { capabilities, routes } from "@/content/site";
-import { ArrowPill, SectionChip, SplitHeading } from "./ui";
+import { ArrowPill, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 export function Capabilities() {
   return (
     <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
             <SectionChip>Capabilities</SectionChip>
             <SplitHeading id="capabilities-title" first="What We Do —" second="End-to-End AI Services" className="mt-[17px]" />
@@ -21,10 +21,14 @@ export function Capabilities() {
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-3">
+        <ul className="reveal mt-12 grid gap-6 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-3">
           {capabilities.map((c) => (
-            <li key={c.n} className="rounded-[28px] border-[1.5px] border-line bg-white p-5 shadow-[0_14px_36px_rgba(11,21,48,0.06)] lg:min-h-[538px]">
-              <Image src={`/assets/sections/${c.art}.svg`} alt={c.artAlt} width={384} height={210} unoptimized className="h-auto w-full rounded-[18px]" />
+            <li key={c.n} className={`group/cap rounded-[28px] border-[1.5px] border-line bg-white p-5 shadow-[0_14px_36px_rgba(11,21,48,0.06)] lg:min-h-[538px] ${hoverLiftLight}`}>
+              <div className="relative overflow-hidden rounded-[18px]">
+                <Image src={`/assets/sections/${c.art}.svg`} alt={c.artAlt} width={384} height={210} unoptimized className="h-auto w-full transition-[scale] duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/cap:scale-[1.04] motion-reduce:scale-100" />
+                {/* AI scan pass across the diagram on hover */}
+                <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgba(70,211,255,0.28),transparent)] opacity-0 transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] group-hover/cap:translate-x-[430%] group-hover/cap:opacity-100 motion-reduce:hidden" />
+              </div>
               <div className="px-2 pt-7 pb-2">
                 <p className="flex items-center gap-3.5 font-display text-base leading-5 font-bold text-brand">
                   {c.n}

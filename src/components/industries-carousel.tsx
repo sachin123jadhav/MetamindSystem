@@ -32,12 +32,37 @@ export function IndustriesCarousel() {
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
+  const anim = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(anim.current), []);
+  const stopTween = () => {
+    cancelAnimationFrame(anim.current);
+    if (track.current) track.current.style.scrollSnapType = "";
+  };
+  // Figma: Prev/Next "Scroll to" a page of cards (01 → 04), 500 ms ease-in-out-cubic.
   const scrollBy = (dir: 1 | -1) => {
     const el = track.current;
     if (!el || (dir === 1 ? state.atEnd : state.atStart)) return;
     const step = ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 392) + 24;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
+    const padRight = parseFloat(getComputedStyle(el).paddingRight) || 0;
+    const perPage = Math.max(1, Math.floor((el.clientWidth - padRight + 24) / step));
+    const from = el.scrollLeft;
+    const max = el.scrollWidth - el.clientWidth;
+    const to = Math.max(0, Math.min(max, Math.round(from / step + dir * perPage) * step));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.scrollLeft = to;
+      return;
+    }
+    cancelAnimationFrame(anim.current);
+    el.style.scrollSnapType = "none";
+    const start = performance.now();
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const frame = (now: number) => {
+      const t = Math.min(1, (now - start) / 500);
+      el.scrollLeft = from + (to - from) * ease(t);
+      if (t < 1) anim.current = requestAnimationFrame(frame);
+      else el.style.scrollSnapType = "";
+    };
+    anim.current = requestAnimationFrame(frame);
   };
 
   return (
@@ -85,28 +110,67 @@ export function IndustriesCarousel() {
           id="industries-track"
           ref={track}
           onScroll={measure}
+          onWheel={stopTween}
+          onPointerDown={stopTween}
+          onTouchStart={stopTween}
           tabIndex={0}
           aria-label="Industries"
-          className="mt-12 lg:mt-[69px] mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pr-6 [scrollbar-width:none] motion-reduce:scroll-auto lg:pr-[300px] [&::-webkit-scrollbar]:hidden"
+          className="mt-12 lg:mt-[69px] mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 overflow-x-auto pr-6 [scrollbar-width:none] lg:pr-[300px] [&::-webkit-scrollbar]:hidden"
         >
           {industries.map((ind, i) => (
-            <li key={ind.slug} className="relative h-[480px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[28px] bg-ink sm:w-[392px]">
-              <Image src={`/assets/industries/${ind.slug}.jpg`} alt={ind.alt} fill sizes="392px" className="object-cover" />
+            <li
+              key={ind.slug}
+              className="group/card relative isolate h-[480px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[28px] bg-ink sm:w-[392px]"
+            >
+              {/* Hover (Figma "Industry card" State=Hover, 350 ms ease-out-cubic): image zoom, content lift, HUD lock-on */}
+              <Image
+                src={`/assets/industries/${ind.slug}.jpg`}
+                alt={ind.alt}
+                fill
+                sizes="392px"
+                className="object-cover transition-[scale] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] [will-change:scale] group-hover/card:scale-[1.08]"
+              />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,34,0.45)_0%,rgba(6,10,34,0.05)_22%,rgba(6,10,34,0.10)_50%,rgba(6,10,34,0.95)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,34,0.45)_0%,rgba(6,10,34,0.05)_22%,rgba(6,10,34,0.10)_50%,rgba(6,10,34,0.95)_100%)] transition-opacity duration-[350ms] group-hover/card:opacity-90"
               />
-              <span className="absolute top-6 left-6 rounded-full border border-white/28 bg-white/16 px-3.5 py-[7px] text-[13px] leading-[normal] font-semibold text-white backdrop-blur-[16px]">
+              {/* Figma "AI / Scan sweep (loop)" */}
+              <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-80 motion-reduce:hidden">
+                <div
+                  className="absolute inset-x-0 top-0 h-[90px] animate-scan-sweep [--sweep-distance:570px] bg-[linear-gradient(180deg,rgba(70,211,255,0)_0%,rgba(70,211,255,0.14)_80%,rgba(70,211,255,0.5)_98%,rgba(70,211,255,0)_100%)]"
+                  style={{ animationDelay: `${(i % 3) * 1.2}s` }}
+                >
+                  <div className="absolute inset-x-0 bottom-0 h-0.5 bg-cyan/85 shadow-[0_0_8px_#46d3ff]" />
+                </div>
+              </div>
+              {/* Figma "AI / HUD scan frame" lock-on, shown on hover */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-3 scale-[1.06] rounded-[20px] border border-cyan/25 bg-cyan/5 opacity-0 transition-[opacity,scale] duration-[350ms] [will-change:opacity,scale] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/card:scale-100 group-hover/card:opacity-100"
+              >
+                {["top-0 left-0 border-t-[2.5px] border-l-[2.5px] rounded-tl-[14px]", "top-0 right-0 border-t-[2.5px] border-r-[2.5px] rounded-tr-[14px]", "bottom-0 left-0 border-b-[2.5px] border-l-[2.5px] rounded-bl-[14px]", "bottom-0 right-0 border-b-[2.5px] border-r-[2.5px] rounded-br-[14px]"].map((c) => (
+                  <span key={c} className={`absolute size-6 border-cyan drop-shadow-[0_0_6px_#46d3ff] ${c}`} />
+                ))}
+                <span className="absolute inset-x-0 top-0 h-0.5 [will-change:transform] group-hover/card:animate-hud-beam bg-cyan/90 shadow-[0_0_10px_#46d3ff] motion-reduce:hidden" />
+                <span className="absolute top-[60px] left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-cyan/70 bg-[#06231f]/85 px-3 py-1.5 font-display text-xs font-semibold tracking-[0.12em] text-cyan">
+                  <span className="size-[7px] rounded-full bg-cyan shadow-[0_0_6px_#46d3ff]" />
+                  AI · ANALYSING
+                </span>
+              </div>
+              <span className="absolute top-6 left-6 rounded-full border border-white/28 bg-[rgba(18,24,56,0.42)] px-3.5 py-[7px] text-[13px] leading-[normal] font-semibold text-white">
                 {pad(i + 1)} / {pad(industries.length)}
               </span>
-              <span aria-hidden className="absolute top-6 right-6 flex size-14 items-center justify-center rounded-full border border-white/28 bg-white/16 backdrop-blur-[16px]">
+              <span aria-hidden className="absolute top-6 right-6 flex size-14 items-center justify-center rounded-full border border-white/28 bg-[rgba(18,24,56,0.42)]">
                 <Image src={`/assets/industries/icon-${ind.slug}.svg`} alt="" width={56} height={56} unoptimized className="max-w-none" />
               </span>
-              <div className="absolute inset-x-7 bottom-7">
+              <div className="absolute inset-x-7 bottom-7 transition-[translate] duration-[350ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/card:-translate-y-1.5">
                 <h3 className="font-display text-[26px] leading-[33px] font-semibold text-white sm:text-[30px] sm:whitespace-nowrap">{ind.title}</h3>
                 <div className="mt-2 flex items-end justify-between gap-4">
-                  <p className="max-w-[262px] font-body text-[15px] leading-[22px] text-[#c9d0e8]">{ind.body}</p>
-                  <Icon name="arrow-button-white" size={52} className="mb-[-2px]" />
+                  <p className="max-w-[262px] font-body text-[15px] leading-[22px] text-[#c9d0e8] transition-colors duration-[350ms] group-hover/card:text-white">{ind.body}</p>
+                  <span className="relative mb-[-2px] size-[52px] shrink-0">
+                    <Icon name="arrow-button-white" size={52} className="absolute inset-0 transition-opacity duration-[350ms] group-hover/card:opacity-0" />
+                    <Icon name="arrow-circle-48" size={52} className="absolute inset-0 opacity-0 transition-opacity duration-[350ms] group-hover/card:opacity-100" />
+                  </span>
                 </div>
               </div>
             </li>
@@ -118,8 +182,8 @@ export function IndustriesCarousel() {
             <span className="text-[15px] font-semibold text-ink">{pad(state.index + 1)}</span>
             <span className="relative h-1 w-[200px] overflow-hidden rounded bg-ink/10 sm:w-[280px]">
               <span
-                className="bg-brand-gradient absolute inset-y-0 rounded transition-[left] duration-200"
-                style={{ width: `${state.thumb * 100}%`, left: `${state.offset * 100}%` }}
+                className="bg-brand-gradient absolute inset-y-0 left-0 rounded transition-transform duration-200 [will-change:transform]"
+                style={{ width: `${state.thumb * 100}%`, transform: `translateX(${(state.offset / state.thumb) * 100}%)` }}
               />
             </span>
             <span className="text-[15px] font-medium text-subtle">{pad(industries.length)}</span>

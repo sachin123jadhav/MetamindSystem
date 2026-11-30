@@ -39,9 +39,39 @@
   --color-hero-copy: #c3cae6;
   --color-hero-eyebrow: #9db0ff;
 
-  --animate-marquee: marquee 60s linear infinite;
-  --animate-marquee-reverse: marquee-reverse 60s linear infinite;
+  /* Figma ribbons move 60 px/s; the track is 4 sets long and loops at -50% (2 sets). */
+  --animate-marquee: marquee 65.53s linear infinite; /* front: 2 × 1966 px */
+  --animate-marquee-reverse: marquee-reverse 52.3s linear infinite; /* back: 2 × 1569 px */
   --animate-twinkle: twinkle 4s ease-in-out infinite;
+  /* Figma "AI / Live pulse (loop)": ring 8 → 30 px fading out, 1.1 s ease-out-cubic, 0.3 s rest */
+  --animate-live-pulse: live-pulse 1.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+  /* Figma "AI / Scan sweep (loop)": 2.4 s ease-in-out-cubic travel, 1.2 s hold */
+  --animate-scan-sweep: scan-sweep 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  /* Figma "AI / HUD scan frame": beam top ⇄ bottom, 1.8 s ease-in-out-cubic */
+  --animate-hud-beam: hud-beam 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  --animate-shimmer: shimmer 8s ease-in-out 2; /* two passes, then rests on the Figma gradient */
+  --animate-rise: rise 0.7s cubic-bezier(0.33, 1, 0.68, 1) both;
+
+  @keyframes live-pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    78%, 100% { transform: scale(3.75); opacity: 0; }
+  }
+  @keyframes scan-sweep {
+    0% { transform: translateY(-100%); }
+    66.67%, 100% { transform: translateY(var(--sweep-distance, 600px)); }
+  }
+  @keyframes hud-beam {
+    from { transform: translateY(0); }
+    to { transform: translateY(454px); } /* lock-on frame is 456 px tall (card 480 − 2×12 inset) */
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -74,13 +104,16 @@
 @utility bg-hero-button {
   background-image: linear-gradient(90deg, #2b2cf5 0%, #1e8bff 100%);
 }
+/* Mirrored at 200% width: at rest (position 0) it is exactly the Figma #2e4bff → #7c5cff gradient. */
 @utility text-brand-gradient {
-  background-image: linear-gradient(90deg, #2e4bff 0%, #7c5cff 100%);
+  background-image: linear-gradient(90deg, #2e4bff 0%, #7c5cff 50%, #2e4bff 100%);
+  background-size: 200% 100%;
   background-clip: text;
   color: transparent;
 }
 @utility text-soft-gradient {
-  background-image: linear-gradient(90deg, #6f8bff 0%, #b79cff 100%);
+  background-image: linear-gradient(90deg, #6f8bff 0%, #b79cff 50%, #6f8bff 100%);
+  background-size: 200% 100%;
   background-clip: text;
   color: transparent;
 }
@@ -113,6 +146,46 @@ body {
   outline-offset: 3px;
 }
 
+/*
+ * Scroll reveal: CSS scroll-driven animation, no JavaScript. Browsers without
+ * animation-timeline support (and reduced-motion users) simply see the content.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(32px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  /* Slow gradient drift on accent headings (keeps the Figma colours at rest). */
+  .shimmer {
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* Site-wide "Pause animations" toggle (WCAG 2.2.2). */
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+/* Never freeze content half-revealed or decoration mid-pulse: show the rest state instead. */
+html[data-motion="paused"] .reveal,
+html[data-motion="paused"] .shimmer,
+html[data-motion="paused"] [class*="animate-rise"],
+html[data-motion="paused"] [class*="animate-[rise"] {
+  animation: none !important;
+}
+html[data-motion="paused"] .animate-scan-sweep,
+html[data-motion="paused"] .animate-live-pulse {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -120,6 +193,7 @@ body {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

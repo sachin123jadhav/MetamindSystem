@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMotionPaused } from "./ai-motion";
 
 /**
  * Figma "AI Hero Video – vector + Healthcare AI (GIF loop)": the 10 s, 150-frame GIF from the file,
@@ -12,7 +13,7 @@ export function HeroMedia() {
   const video = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
+  const userPaused = useMotionPaused(); // site-wide "Pause animations" toggle
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -32,7 +33,7 @@ export function HeroMedia() {
     };
   }, []);
 
-  // Play only while the hero is on screen and the visitor hasn't paused it.
+  // Play only while the hero is on screen and animations aren't paused.
   useEffect(() => {
     const el = video.current;
     if (!enabled || !el) return;
@@ -57,7 +58,6 @@ export function HeroMedia() {
   if (!enabled) return null;
 
   return (
-    <>
       <video
         ref={video}
         muted
@@ -71,15 +71,5 @@ export function HeroMedia() {
       >
         <source src="/assets/hero/hero-ai-core.webm" type="video/webm" />
       </video>
-      {playing && (
-        <button
-          type="button"
-          onClick={() => setUserPaused((p) => !p)}
-          className="absolute right-[60px] bottom-[84px] z-10 rounded-full border border-white/20 bg-navy/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-navy/90"
-        >
-          {userPaused ? "Play background" : "Pause background"}
-        </button>
-      )}
-    </>
   );
 }

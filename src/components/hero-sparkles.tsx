@@ -43,7 +43,7 @@ export function HeroSparkles() {
     if (!el || !section) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMove = (e: PointerEvent) => {
-      if (reduce.matches || e.pointerType === "touch") return;
+      if (reduce.matches || e.pointerType === "touch" || document.documentElement.dataset.motion === "paused") return;
       const r = el.getBoundingClientRect();
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       setState((s) => (inside ? (s === "rest" ? "a" : s) : "rest"));
@@ -61,7 +61,7 @@ export function HeroSparkles() {
   useEffect(() => {
     if (!hovering) return;
     const t = window.setTimeout(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setState("rest");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "paused") return setState("rest");
       setState((s) => (s === "a" ? "b" : s === "b" ? "a" : s));
     }, TRANSITION_MS + DELAY_MS);
     return () => window.clearTimeout(t);

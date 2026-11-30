@@ -1,11 +1,11 @@
 import { routes, tiers } from "@/content/site";
-import { Icon, SectionChip, SplitHeading } from "./ui";
+import { Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 export function ModelTiers() {
   return (
     <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
             <SectionChip large>Who we work with</SectionChip>
             <SplitHeading id="tiers-title" first="Three Model Tiers," second="One Delivery Method" className="mt-4" />
@@ -21,17 +21,17 @@ export function ModelTiers() {
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-[57px] lg:grid-cols-3">
+        <ul className="reveal mt-12 grid gap-6 md:grid-cols-2 lg:mt-[57px] lg:grid-cols-3">
           {tiers.map((t) => (
             <li
               key={t.n}
-              className={`relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 lg:h-[480px] ${
+              className={`group/tier relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 lg:h-[480px] ${t.dark ? "transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(46,75,255,0.4)] motion-reduce:hover:translate-y-0" : hoverLiftLight} ${
                 t.dark ? "border-brand/50 bg-ink shadow-[0_24px_48px_rgba(46,75,255,0.28)]" : "border-line bg-white shadow-[0_12px_32px_rgba(11,21,48,0.06)]"
               }`}
             >
               {t.dark && (
                 <>
-                  <span aria-hidden className="absolute -top-[170px] left-[224px] -z-10 size-[360px] rounded-full bg-brand/18" />
+                  <span aria-hidden className="absolute -top-[170px] left-[224px] -z-10 size-[360px] rounded-full bg-brand/18 transition-transform duration-700 group-hover/tier:scale-110" />
                   <span aria-hidden className="absolute -top-20 left-[304px] -z-10 size-[220px] rounded-full bg-violet/18" />
                 </>
               )}

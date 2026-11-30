@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { posts, routes } from "@/content/site";
-import { ArrowPill, Icon, SectionChip, SplitHeading } from "./ui";
+import { ArrowPill, Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 /** Figma article cards, not yet confirmed as approved posts. Rendered only in draft preview. */
 export function Insights() {
@@ -8,7 +8,7 @@ export function Insights() {
   return (
     <section id="insights" aria-labelledby="insights-title" className="bg-white pt-20 pb-[140px] lg:pt-[120px] lg:pb-[205px]">
       <div className="container-site">
-        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
             <SectionChip surface>Latest insights</SectionChip>
             <SplitHeading id="insights-title" first="Ideas Worth" second="Exploring" className="mt-[17px]" />
@@ -23,9 +23,9 @@ export function Insights() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:mt-12 lg:grid-cols-2">
-          <article className="relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-7 lg:min-h-[520px]">
-            <Image src={f.image} alt={f.alt} fill sizes="(min-width: 1024px) 648px, 100vw" className="-z-20 object-cover" />
+        <div className="reveal mt-12 grid gap-6 lg:mt-12 lg:grid-cols-2">
+          <article className="group/post relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-7 lg:min-h-[520px]">
+            <Image src={f.image} alt={f.alt} fill sizes="(min-width: 1024px) 648px, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/post:scale-105 motion-reduce:scale-100" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(6,10,34,0.10)_0%,rgba(6,10,34,0.15)_45%,rgba(6,10,34,0.92)_100%)]" />
             <div className="flex flex-wrap gap-3.5">
               <span className="bg-brand-gradient rounded-full px-3 py-1.5 text-xs leading-[normal] font-semibold text-white">Featured</span>
@@ -48,9 +48,9 @@ export function Insights() {
 
           <div className="flex flex-col gap-4">
             {posts.more.map((p) => (
-              <article key={p.title} className="relative flex flex-col gap-6 rounded-[28px] border border-line bg-surface p-3 sm:min-h-[252px] sm:flex-row sm:gap-7">
+              <article key={p.title} className={`group/post relative flex flex-col gap-6 rounded-[28px] border border-line bg-surface p-3 ${hoverLiftLight} sm:min-h-[252px] sm:flex-row sm:gap-7`}>
                 <div className="relative h-[200px] shrink-0 overflow-hidden rounded-[20px] sm:h-auto sm:w-[240px]">
-                  <Image src={p.image} alt={p.alt} fill sizes="240px" className="object-cover" />
+                  <Image src={p.image} alt={p.alt} fill sizes="240px" className="object-cover transition-transform duration-700 group-hover/post:scale-105 motion-reduce:scale-100" />
                 </div>
                 <div className="px-3 pb-4 sm:px-0 sm:pt-5 sm:pb-0">
                   <span className="inline-block rounded-full bg-brand/10 px-3 py-1.5 text-xs leading-[normal] font-semibold text-brand">{p.tag}</span>
