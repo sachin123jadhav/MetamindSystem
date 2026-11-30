@@ -1,0 +1,45 @@
+# Metamind Systems — Website
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
+
+## Getting started
+Requires Node 22 (see `.nvmrc`).
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+## Scripts
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Local development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no emit |
+
+## Structure
+```
+src/app/            route, layout, global styles and design tokens (globals.css)
+src/app/fonts/      self-hosted Rajdhani, Nunito, Inter, Playfair Display (SIL OFL)
+src/components/     one file per homepage section, plus ui.tsx primitives
+src/content/site.ts all homepage copy, links and contact details
+src/lib/flags.ts    environment-driven switches (draft content, contact endpoint)
+public/assets/      brand/, hero/, industries/, icons/, insights/, sections/ (exported from Figma)
+docs/               asset-manifest.md, owner-decisions.md
+```
+
+## Environment variables
+| Variable | Default | Effect |
+|---|---|---|
+| `NEXT_PUBLIC_SHOW_DRAFT_CONTENT` | unset | `1` shows sections that aren't approved for publication yet (testimonial placeholders, blog cards, Ask AI preview, search button) and marks the page `noindex`. Use it only for design-review previews. |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | unset | URL the contact form POSTs JSON to (`name`, `email`, `interest`, `message`). Success is shown only on a 2xx response. Unset: the form validates, then tells the visitor nothing was sent and gives the email and phone. |
+
+Both are read at build time, so rebuild after changing them.
+
+## Design source
+Figma: "Metamind (Copy)", frame `metamind Option 3` (node `2214:2`). Desktop is built at the Figma 1920px artboard, with every section top within 1px of the frame. Tablet and mobile are derived from it (Figma has no responsive variants). Open content questions are tracked in `docs/owner-decisions.md`. Project rules for contributors and Claude are in `CLAUDE.md`.
+
+## Deployment
+Vercel or Netlify: import the repo, framework preset "Next.js", Node 22. Set `NEXT_PUBLIC_CONTACT_ENDPOINT` once the delivery provider is approved. Leave `NEXT_PUBLIC_SHOW_DRAFT_CONTENT` unset in production.

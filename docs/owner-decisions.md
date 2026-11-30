@@ -1,0 +1,35 @@
+# Owner decisions
+
+Status of every content and behaviour question the homepage build raised (2026-11-30). "Built as" means what the code does today. The owner can overrule any of these by editing `src/content/site.ts` or `src/lib/flags.ts`.
+
+## Open: needs the owner's answer
+
+| # | Question | Built as | Where to change |
+|---|---|---|---|
+| 1 | **Industry count.** Hero copy says "eight industries", the impact strip says "6", and the carousel and FAQ list nine. | Figma copy kept verbatim (8 / 6 / 9). | `hero.body`, `impact.stats`, `industries` |
+| 2 | Is **"AI Lab India"** an approved public name? (hero, "Why AI Lab India" section) | Kept as in Figma. | `hero.body`, `why-ai-lab.tsx` |
+| 3 | **Product names, status and URLs** for AyushCare, WorkFusion HRMS and DMS. | Names and descriptions as in Figma. Product arrows are decorative, and footer product links go to the on-page products block. | `products`, `productLinks` |
+| 4 | Approval to show the **AI provider names** Anthropic, OpenAI, Google, BharatGen and Sarvam. | Shown, as in Figma. | `tiers[].providers` |
+| 5 | **Testimonials** are Figma placeholders ("[Client quote]", "[Client logo]"). | Hidden in production; shown only in draft preview. | Supply real approved quotes and logos, then render `<Testimonials />` outside the draft flag in `page.tsx` |
+| 6 | **Latest Insights:** are the three articles real and approved? Where do they link? | Hidden in production (the handoff says "hide until ready"); draft preview only. The **Blog** nav item is hidden with it. | `posts`, `page.tsx`, `site-header.tsx` |
+| 7 | **Ask AI** assistant: there is no approved API, privacy scope or fallback. | Hidden in production. In draft preview it is a launcher that links to the contact form, with "Preview" copy instead of the Figma "Online / Ask me anything" text, so it never poses as a live chatbot. | `ask-ai-launcher.tsx` |
+| 8 | **Contact form delivery:** recipient or CRM, privacy text. | Validates in the browser. Reports success only after `NEXT_PUBLIC_CONTACT_ENDPOINT` returns 2xx. Without an endpoint it says nothing was sent and gives the email and phone. | `NEXT_PUBLIC_CONTACT_ENDPOINT` |
+| 9 | **Search** behaviour. | Search button hidden in production; disabled placeholder in draft preview. | `site-header.tsx` |
+| 10 | **Social profile URLs** (LinkedIn, Instagram). | Icons are hidden until a URL is set. | `social` |
+| 11 | **Legal and other pages:** Privacy Policy, Terms of Use, Careers, Team. | Shown as plain text (not links) until the pages exist. | `footer.company`, `site-footer.tsx` |
+| 12 | **Destinations of page-level CTAs** ("View All Industries", "View All Services", "Discover Metamind", nav items). Only the homepage exists. | In-page anchors (`routes` in `site.ts`). "View All Industries" points at the industries section itself. | `routes` |
+| 13 | Verify **phone, email and office details**: +91 20 26059659, info@metamindsystem.com, Kothrud, Pune – 411038, TX, USA. | Shown as in Figma; phone and email are tap-to-call / mailto links. | `contact` |
+| 14 | **Copyright year** (2026). | As in Figma. | `footer.copyright` |
+| 15 | **Hero media:** the Figma layer is named "Video / GIF loop", but the file contains one static 1920×832 PNG. | Static image. Supply the video or GIF if one exists. | `hero.tsx` |
+| 16 | **"Certified AI engineers"** (Why AI Lab India tile "Fast launches") is a certification claim. Which certification? | Kept as in Figma. | `whyTiles` |
+
+## Decided by the build (delegated, recorded so they can be overruled)
+
+- **Responsive layouts.** Figma has only the 1920px desktop frame. Tablet and mobile layouts were derived from it: columns stack, type scales down, the carousel scrolls with swipe or snap, and the header becomes a menu button with a full-width panel.
+- **Fonts.** The frame uses four families: Rajdhani, Nunito, Inter and Playfair Display Medium Italic. All are self-hosted. CLAUDE.md listed only the first two; the Figma file is the source of truth.
+- **Illustrations as images.** Five illustration panels are exported as SVG images with descriptive alt text rather than rebuilt as live HTML: the Model Router panel, the three capability diagrams and the patient-vitals preview.
+- **Motion.** The ribbons auto-scroll, pause on hover or focus, and have a visible pause/play button (WCAG 2.2.2). Sparkles twinkle. All motion stops under `prefers-reduced-motion`.
+- **Contrast.** The Figma grey `#8a91a8` used for small labels and dates is 3.1:1 on white, which fails WCAG AA. It is darkened to `#6f768c` (4.5:1). Inactive FAQ numbers keep the Figma `#9aa3c0`; they are decorative ordinals.
+- **Decorative arrows.** The arrow circles on industry cards and product cards are decorative (`aria-hidden`) until those pages exist (see #3 and #12).
+- **Footer "Blog" link** is hidden together with the Latest Insights section.
+- **Draft preview flag.** `NEXT_PUBLIC_SHOW_DRAFT_CONTENT=1` shows the full Figma page, including the gated sections above, and marks the page `noindex`. Leave it unset in production.

@@ -1,0 +1,75 @@
+import { routes, tiers } from "@/content/site";
+import { Icon, SectionChip, SplitHeading } from "./ui";
+
+export function ModelTiers() {
+  return (
+    <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface py-20 lg:py-[120px]">
+      <div className="container-site">
+        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+          <div>
+            <SectionChip large>Who we work with</SectionChip>
+            <SplitHeading id="tiers-title" first="Three Model Tiers," second="One Delivery Method" className="mt-4" />
+          </div>
+          <div className="lg:pt-20">
+            <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
+              We route every task to the right model — global frontier, Indian sovereign, or self-hosted open-weight — instead of betting your data on one vendor.
+            </p>
+            <a href={routes.contact} className="group mt-[18px] flex w-fit items-center gap-2 text-[15px] leading-[normal] font-semibold text-brand hover:underline">
+              Not sure which tier fits? Talk to our experts
+              <Icon name="arrow-right-blue" size={[13, 10]} className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-[57px] lg:grid-cols-3">
+          {tiers.map((t) => (
+            <li
+              key={t.n}
+              className={`relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 lg:h-[480px] ${
+                t.dark ? "border-brand/50 bg-ink shadow-[0_24px_48px_rgba(46,75,255,0.28)]" : "border-line bg-white shadow-[0_12px_32px_rgba(11,21,48,0.06)]"
+              }`}
+            >
+              {t.dark && (
+                <>
+                  <span aria-hidden className="absolute -top-[170px] left-[224px] -z-10 size-[360px] rounded-full bg-brand/18" />
+                  <span aria-hidden className="absolute -top-20 left-[304px] -z-10 size-[220px] rounded-full bg-violet/18" />
+                </>
+              )}
+              <Icon name={t.icon} size={56} />
+              <span aria-hidden className={`absolute top-3.5 right-8 font-display text-[72px] leading-[normal] font-bold ${t.dark ? "text-white/12" : "text-brand/10"}`}>
+                {t.n}
+              </span>
+              {t.badge && (
+                <p className="mt-5 flex w-fit rounded-full bg-cyan/15 px-3 py-[5px] text-xs leading-[normal] font-semibold text-cyan">{t.badge}</p>
+              )}
+              <p className={`text-[13px] leading-[normal] font-semibold tracking-[0.04em] ${t.badge ? "mt-[17px]" : "mt-[30px]"} ${t.dark ? "text-on-dark-muted" : "text-subtle"}`}>
+                {t.tier}
+              </p>
+              <h3 className={`mt-1 font-display text-[34px] leading-[normal] font-bold ${t.dark ? "text-white" : "text-ink"}`}>{t.title}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${t.title} models`}>
+                {t.providers.map((p) => (
+                  <li
+                    key={p}
+                    className={`rounded-full px-3 py-1.5 text-[13px] leading-[normal] font-semibold ${t.dark ? "border border-white/14 bg-white/8 text-white" : "bg-pill text-brand"}`}
+                  >
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <p className={`mt-[22px] max-w-[360px] font-body text-base leading-[25px] ${t.dark ? "text-on-dark" : "text-muted"}`}>{t.body}</p>
+              <hr className={`mt-6 border-0 border-t ${t.dark ? "border-white/10" : "border-line"}`} />
+              <ul className="mt-5 flex flex-col gap-3" aria-label="Best for">
+                {t.bestFor.map((b) => (
+                  <li key={b} className={`flex items-center gap-3 text-[15px] leading-[normal] font-medium ${t.dark ? "text-white" : "text-ink"}`}>
+                    <Icon name={t.dark ? "check-cyan" : "check-blue"} size={22} />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

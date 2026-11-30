@@ -1,0 +1,49 @@
+import Image from "next/image";
+import { capabilities, routes } from "@/content/site";
+import { ArrowPill, SectionChip, SplitHeading } from "./ui";
+
+export function Capabilities() {
+  return (
+    <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-20 lg:py-[120px]">
+      <div className="container-site">
+        <div className="grid gap-8 lg:grid-cols-[800px_1fr]">
+          <div>
+            <SectionChip>Capabilities</SectionChip>
+            <SplitHeading id="capabilities-title" first="What We Do —" second="End-to-End AI Services" className="mt-[17px]" />
+          </div>
+          <div className="lg:pt-[76px]">
+            <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
+              Engineered for performance, data security and long-term reliability — from research to production and beyond.
+            </p>
+            <ArrowPill href={routes.services} className="mt-[22px] text-[15px]">
+              View All Services
+            </ArrowPill>
+          </div>
+        </div>
+
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-3">
+          {capabilities.map((c) => (
+            <li key={c.n} className="rounded-[28px] border-[1.5px] border-line bg-white p-5 shadow-[0_14px_36px_rgba(11,21,48,0.06)] lg:min-h-[538px]">
+              <Image src={`/assets/sections/${c.art}.svg`} alt={c.artAlt} width={384} height={210} unoptimized className="h-auto w-full rounded-[18px]" />
+              <div className="px-2 pt-7 pb-2">
+                <p className="flex items-center gap-3.5 font-display text-base leading-5 font-bold text-brand">
+                  {c.n}
+                  <span aria-hidden className="h-0.5 w-7 bg-brand/40" />
+                </p>
+                <h3 className="mt-1.5 font-display text-[30px] leading-[38px] font-bold text-ink">{c.title}</h3>
+                <p className="mt-2.5 font-body text-[15px] leading-6 text-muted">{c.body}</p>
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${c.title} focus areas`}>
+                  {c.chips.map((chip) => (
+                    <li key={chip} className="rounded-full bg-pill px-3 py-1.5 text-xs leading-[normal] font-semibold text-brand">
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

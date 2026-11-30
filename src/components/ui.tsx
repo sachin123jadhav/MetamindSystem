@@ -1,0 +1,96 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+/** Decorative SVG from /public/assets/icons. Pass `alt` only when the icon carries meaning. */
+export function Icon({ name, size, className, alt = "" }: { name: string; size: number | [number, number]; className?: string; alt?: string }) {
+  const [w, h] = Array.isArray(size) ? size : [size, size];
+  // Fixed-size: max-w-none stops preflight's max-width:100% from collapsing icons inside shrink-to-fit rows.
+  return (
+    <Image src={`/assets/icons/${name}.svg`} width={w} height={h} alt={alt} aria-hidden={alt ? undefined : true} className={`block max-w-none shrink-0 ${className ?? ""}`} unoptimized />
+  );
+}
+
+/** Small outlined pill above light-section headings ("Capabilities", "FAQ", …). */
+export function SectionChip({ children, surface = false, large = false }: { children: ReactNode; surface?: boolean; large?: boolean }) {
+  return (
+    <p
+      className={`flex w-fit items-center rounded-full border border-brand/20 px-3.5 py-1.5 font-semibold leading-[normal] text-brand ${large ? "text-[13px]" : "text-xs"} ${surface ? "bg-surface" : "bg-white"}`}
+    >
+      {children}
+    </p>
+  );
+}
+
+/** Cyan rule + uppercase label used on dark sections. */
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="flex items-center gap-2.5 font-display text-[15px] font-semibold uppercase leading-[normal] tracking-[0.08em] text-cyan">
+      <span aria-hidden className="h-0.5 w-[26px] bg-cyan" />
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Two-line section heading: solid first line + accent second line.
+ * Light sections use Playfair italic with the brand gradient; dark sections use Rajdhani with the soft gradient.
+ */
+export function SplitHeading({
+  id,
+  first,
+  second,
+  tone = "light",
+  accent = "playfair",
+  className = "",
+}: {
+  id?: string;
+  first: string;
+  second: string;
+  tone?: "light" | "dark";
+  accent?: "playfair" | "rajdhani";
+  className?: string;
+}) {
+  return (
+    <h2 id={id} className={`font-display text-[36px] font-bold leading-[1.075] md:text-[46px] xl:text-[54px] ${tone === "dark" ? "text-white" : "text-ink"} ${className}`}>
+      <span className="block">{first}</span>
+      <span
+        className={`block pb-1 ${
+          accent === "playfair"
+            ? `font-accent text-[34px] font-medium italic leading-[1.154] md:text-[44px] xl:text-[52px] ${tone === "dark" ? "text-soft-gradient" : "text-brand-gradient"}`
+            : "text-soft-gradient"
+        }`}
+      >
+        {second}
+      </span>
+    </h2>
+  );
+}
+
+/** Dark (or white) pill link with a gradient arrow circle on the right. */
+export function ArrowPill({
+  href,
+  children,
+  arrow = "arrow-circle-44",
+  variant = "dark",
+  size = 44,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  arrow?: string;
+  variant?: "dark" | "light";
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      className={`group inline-flex shrink-0 items-center gap-3.5 rounded-full py-1.5 pr-1.5 pl-[26px] font-semibold leading-[normal] transition-transform duration-200 hover:-translate-y-0.5 ${
+        variant === "dark" ? "bg-ink text-white" : "bg-white text-ink"
+      } ${className}`}
+    >
+      {children}
+      <Icon name={arrow} size={size} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+    </a>
+  );
+}
