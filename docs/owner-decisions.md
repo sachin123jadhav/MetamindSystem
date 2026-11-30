@@ -20,7 +20,6 @@ Status of every content and behaviour question the homepage build raised (2026-1
 | 12 | **Destinations of page-level CTAs** ("View All Industries", "View All Services", "Discover Metamind", nav items). Only the homepage exists. | In-page anchors (`routes` in `site.ts`). "View All Industries" points at the industries section itself. | `routes` |
 | 13 | Verify **phone, email and office details**: +91 20 26059659, info@metamindsystem.com, Kothrud, Pune – 411038, TX, USA. | Shown as in Figma; phone and email are tap-to-call / mailto links. | `contact` |
 | 14 | **Copyright year** (2026). | As in Figma. | `footer.copyright` |
-| 15 | **Hero media:** the Figma layer is named "Video / GIF loop", but the file contains one static 1920×832 PNG. | Static image. Supply the video or GIF if one exists. | `hero.tsx` |
 | 16 | **"Certified AI engineers"** (Why AI Lab India tile "Fast launches") is a certification claim. Which certification? | Kept as in Figma. | `whyTiles` |
 
 ## Decided by the build (delegated, recorded so they can be overruled)
@@ -28,7 +27,8 @@ Status of every content and behaviour question the homepage build raised (2026-1
 - **Responsive layouts.** Figma has only the 1920px desktop frame. Tablet and mobile layouts were derived from it: columns stack, type scales down, the carousel scrolls with swipe or snap, and the header becomes a menu button with a full-width panel.
 - **Fonts.** The frame uses four families: Rajdhani, Nunito, Inter and Playfair Display Medium Italic. All are self-hosted. CLAUDE.md listed only the first two; the Figma file is the source of truth.
 - **Illustrations as images.** Five illustration panels are exported as SVG images with descriptive alt text rather than rebuilt as live HTML: the Model Router panel, the three capability diagrams and the patient-vitals preview.
-- **Motion.** The ribbons auto-scroll, pause on hover or focus, and have a visible pause/play button (WCAG 2.2.2). Sparkles twinkle. All motion stops under `prefers-reduced-motion`.
+- **Hero animation (resolved #15).** The hero plays the file's own animated GIF, converted to a 1.5 MB looping WebM. It runs on desktop only, pauses off-screen, and has a Pause background button. The static first frame shows on mobile, with reduced motion or data saver, and in browsers without WebM support. The sparkles follow the Figma hover prototype: rest, then Hover A, then A and B alternating, each held 0.5 s after its 450 ms ease-out-cubic transition.
+- **Motion.** The ribbons auto-scroll, pause on hover or focus, and have a visible pause/play button (WCAG 2.2.2). The CTA-band sparkles twinkle; the hero sparkles react to hover. All motion stops under `prefers-reduced-motion`.
 - **Contrast.** The Figma grey `#8a91a8` used for small labels and dates is 3.1:1 on white, which fails WCAG AA. It is darkened to `#6f768c` (4.5:1). Inactive FAQ numbers keep the Figma `#9aa3c0`; they are decorative ordinals.
 - **Decorative arrows.** The arrow circles on industry cards and product cards are decorative (`aria-hidden`) until those pages exist (see #3 and #12).
 - **Footer "Blog" link** is hidden together with the Latest Insights section.

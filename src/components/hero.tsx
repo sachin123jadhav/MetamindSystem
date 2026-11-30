@@ -1,11 +1,14 @@
 import Image from "next/image";
 import { hero, impact } from "@/content/site";
+import { HeroMedia } from "./hero-media";
+import { HeroSparkles } from "./hero-sparkles";
 import { Icon } from "./ui";
 
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy lg:min-h-[832px]">
-      {/* Figma: "AI Hero Video – vector + Healthcare AI" (static frame in the file) */}
+      {/* Figma: "AI Hero Video – vector + Healthcare AI (GIF loop)". First frame as the instant image;
+          HeroMedia layers the looping video over it on desktop. */}
       <Image
         src="/assets/hero/hero-ai-core.png"
         alt=""
@@ -14,14 +17,8 @@ export function Hero() {
         sizes="100vw"
         className="-z-10 object-cover object-[72%_center] opacity-30 lg:object-center lg:opacity-100"
       />
-      <Image
-        src="/assets/hero/sparkles.svg"
-        alt=""
-        width={1040}
-        height={732}
-        unoptimized
-        className="pointer-events-none absolute top-[100px] left-0 -z-10 hidden animate-twinkle motion-reduce:animate-none lg:block"
-      />
+      <HeroMedia />
+      <HeroSparkles />
       <div className="container-site pt-[120px] pb-[110px] lg:pt-[150px] lg:pb-[122px]">
         <div className="flex max-w-[695px] flex-col gap-[19px] lg:pl-6">
           <p className="flex items-center gap-3 font-display text-[17px] font-semibold uppercase leading-[1.6] text-hero-eyebrow">

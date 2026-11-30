@@ -45,7 +45,6 @@ export function CapabilityRibbons() {
       <button
         type="button"
         onClick={() => setPaused((p) => !p)}
-        aria-pressed={paused}
         className="absolute right-4 bottom-3 rounded-full border border-ink/10 bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm motion-reduce:hidden lg:right-[60px] lg:bottom-5"
       >
         {paused ? "Play animation" : "Pause animation"}

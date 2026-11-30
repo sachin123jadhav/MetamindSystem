@@ -5,13 +5,14 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 - **Raster images** are the original image fills embedded in the `.fig` (byte-identical, not re-encoded). `next/image` serves resized WebP at runtime (Next default formats).
 - **SVGs** were rendered from the layers' own vector geometry. Text inside illustrations is converted to outlines, so those images carry descriptive `alt` text in the components.
 - "no-bg" means the layer's frosted-glass background was left out of the SVG and is drawn in CSS instead (real `backdrop-filter` blur can't live inside an SVG image).
+- The hero sparkles are drawn in code (`hero-sparkles.tsx`) from the three variants of the "Hero Sparkles (hover)" component, so they can animate.
 - No temporary Figma URLs are used anywhere.
 
 | Figma node | Layer | Local file | Format | Size (px) | Notes | Bytes |
 |---|---|---|---|---|---|---|
 | `2221:1072` | Logo (reversed) | `public/assets/brand/logo-reversed.svg` | SVG | 210x60 |  | 43379 |
 | `2240:1986` | Logo (original) | `public/assets/brand/logo.svg` | SVG | 210x60 |  | 43379 |
-| `2221:1028` | Hero Sparkles (hover) | `public/assets/hero/sparkles.svg` | SVG | 1040x732 | no-bg | 3198 |
+| `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop) | `public/assets/hero/hero-ai-core.webm` | WebM (VP9) | 1920x832, 10 s, 150 frames | The paint's `animatedImage` GIF (5.4 MB), re-encoded to VP9 at 1.2 Mbps with exact per-frame timing and the colour range written into the file. Desktop only | 1530827 |
 | `2221:1257` | Backdrop | `public/assets/sections/why-backdrop.svg` | SVG | 1920x890 |  | 79130 |
 | `2240:1473` | Backdrop | `public/assets/sections/about-backdrop.svg` | SVG | 1920x790 |  | 658 |
 | `2240:1663` | Backdrop | `public/assets/sections/testimonials-backdrop.svg` | SVG | 1920x940 |  | 658 |
