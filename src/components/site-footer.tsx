@@ -31,7 +31,7 @@ function CtaBand() {
       ))}
       <div className="lg:-mt-2">
         <p className="text-xs leading-[normal] font-semibold tracking-[0.1em] text-[#dde2ff]">READY WHEN YOU ARE</p>
-        <h2 className="mt-2.5 font-display text-[32px] leading-[1.09] font-bold text-white sm:text-[44px]">Let’s put AI to work for your business.</h2>
+        <h2 className="mt-2.5 font-heading text-[32px] leading-[1.09] font-bold text-white sm:text-[44px]">Let’s put AI to work for your business.</h2>
         <p className="mt-2 text-base leading-[normal] text-[#dde2ff]">From a discovery workshop to production — talk to our AI experts today.</p>
       </div>
       <div className="mt-7 flex flex-wrap gap-3.5 lg:mt-0">
@@ -55,7 +55,7 @@ function CtaBand() {
 
 function FooterHeading({ children }: { children: string }) {
   return (
-    <h2 className="font-display text-xl leading-[26px] font-bold text-white">
+    <h2 className="font-heading text-xl leading-[26px] font-bold text-white">
       {children}
       <span aria-hidden className="bg-brand-gradient mt-1 block h-0.5 w-6" />
     </h2>
@@ -83,8 +83,8 @@ export function SiteFooter() {
         <CtaBand />
       </div>
       <div className="container-site relative pt-[51px] pb-[110px] lg:pb-[165px]">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[420px_180px_210px_230px_1fr] lg:gap-0">
-          <div className="sm:col-span-2 lg:col-span-1">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.3fr)] lg:gap-8 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.45fr)] xl:gap-6 min-[1400px]:grid-cols-[420px_180px_210px_230px_1fr] min-[1400px]:gap-0">
+          <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <a href={routes.home} aria-label="Metamind Systems home" className="flex w-fit rounded-2xl bg-white px-[18px] py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
               <Image src="/assets/brand/logo.svg" alt="" width={210} height={60} unoptimized />
             </a>
@@ -147,7 +147,7 @@ export function SiteFooter() {
               {contacts.map((c) => (
                 <li key={c.label} className="flex items-center gap-3.5">
                   <Icon name={c.icon} size={40} className="shrink-0" />
-                  <span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">
                     <span className="block text-xs leading-[normal] font-medium text-on-dark-muted">{c.label}</span>
                     {c.href ? (
                       <a href={c.href} className="mt-[3px] block text-sm leading-[normal] font-semibold text-white hover:underline">

@@ -110,7 +110,7 @@ function ContactCard() {
     <div className="relative isolate overflow-hidden rounded-[28px] bg-ink p-6 sm:p-8">
       <span aria-hidden className="absolute -top-[140px] -right-[120px] -z-10 size-[300px] rounded-full bg-brand/22" />
       <span aria-hidden className="absolute -top-[60px] -right-[60px] -z-10 size-40 rounded-full bg-violet/22" />
-      <h3 className="font-display text-[30px] leading-[normal] font-bold text-white">Still have questions?</h3>
+      <h3 className="font-heading text-[30px] leading-[normal] font-bold text-white">Still have questions?</h3>
       <p className="mt-0.5 text-sm leading-[21px] text-on-dark">Tell us about your project — our AI experts will get back to you.</p>
 
       <form noValidate onSubmit={onSubmit} className="mt-[27px]" aria-describedby={`${id}-status`}>
@@ -231,7 +231,7 @@ export function FaqContact() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
             <SectionChip>FAQ</SectionChip>
             <SplitHeading id="faq-title" first="Questions," second="Answered." className="mt-[17px]" />
@@ -240,7 +240,7 @@ export function FaqContact() {
             Everything you need to know about working with Metamind on AI — from models and data security to how a project starts.
           </p>
         </div>
-        <div className="reveal mt-12 grid items-start gap-6 lg:mt-[76px] lg:grid-cols-[740px_1fr] lg:gap-[60px]">
+        <div className="reveal mt-12 grid items-start gap-6 lg:mt-[76px] lg:grid-cols-[minmax(0,740px)_minmax(360px,1fr)] lg:gap-8 xl:gap-[60px]">
           <Faq />
           <div id="contact">
             <ContactCard />

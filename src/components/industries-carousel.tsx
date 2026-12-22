@@ -74,7 +74,7 @@ export function IndustriesCarousel() {
               <span aria-hidden className="bg-hero-button size-[18px] rounded-full shadow-[0_0_0_1px_#c9d3ff,inset_0_0_0_5px_#ffffff]" />
               <span className="font-display text-[15px] leading-[normal] font-semibold tracking-[0.03em] text-[#16181d] uppercase">Industries We Serve</span>
             </p>
-            <h2 id="industries-title" className="mt-[15px] font-display text-[36px] leading-[1.12] font-semibold tracking-[-0.5px] text-ink md:text-[46px] xl:text-[58px]">
+            <h2 id="industries-title" className="mt-[15px] font-heading text-[36px] leading-[1.12] font-semibold tracking-[-0.5px] text-ink md:text-[46px] xl:text-[58px]">
               <span className="block">Applied AI Built for Every Sector,</span>
               <span className="-mt-1.5 block font-accent font-medium tracking-normal text-indigo italic">Delivered With Evidence</span>
             </h2>
@@ -164,7 +164,7 @@ export function IndustriesCarousel() {
                 <Image src={`/assets/industries/icon-${ind.slug}.svg`} alt="" width={56} height={56} unoptimized className="max-w-none" />
               </span>
               <div className="absolute inset-x-7 bottom-7 transition-[translate] duration-[350ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/card:-translate-y-1.5">
-                <h3 className="font-display text-[26px] leading-[33px] font-semibold text-white sm:text-[30px] sm:whitespace-nowrap">{ind.title}</h3>
+                <h3 className="font-heading text-[24px] leading-[1.2] font-semibold text-white sm:text-[26px]">{ind.title}</h3>
                 <div className="mt-2 flex items-end justify-between gap-4">
                   <p className="max-w-[262px] font-body text-[15px] leading-[22px] text-[#c9d0e8] transition-colors duration-[350ms] group-hover/card:text-white">{ind.body}</p>
                   <span className="relative mb-[-2px] size-[52px] shrink-0">

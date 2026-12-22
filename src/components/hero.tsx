@@ -15,19 +15,20 @@ export function Hero() {
         fill
         preload
         sizes="100vw"
-        className="-z-10 object-cover object-[72%_center] opacity-30 lg:object-center lg:opacity-100"
+        className="-z-10 object-cover object-[72%_center] opacity-30 xl:object-center xl:opacity-100"
       />
       <HeroMedia />
       <HeroSparkles />
       <div className="container-site pt-[120px] pb-[110px] lg:pt-[150px] lg:pb-[122px]">
-        <div className="flex max-w-[695px] flex-col gap-[19px] lg:pl-6">
+        <div className="@container flex max-w-[695px] flex-col gap-[19px] lg:pl-6">
           <p className="flex animate-rise items-center gap-3 font-display text-[17px] font-semibold uppercase leading-[1.6] text-hero-eyebrow">
             <span aria-hidden className="h-0.5 w-10 animate-[rise_0.9s_cubic-bezier(0.33,1,0.68,1)_both] bg-hero-eyebrow" />
             {hero.eyebrow}
           </p>
-          <h1 id="hero-title" className="text-hero-gradient animate-rise font-display [animation-delay:80ms] text-[40px] font-bold uppercase leading-[1.02] sm:text-[52px] lg:text-[66px]">
+          {/* Always the three authored lines. Size follows the column width (cqi) so the longest line (about 13.2 em) fits in 3 lines, also in the Arial fallback (fonts.ts). */}
+          <h1 id="hero-title" className="text-hero-gradient animate-rise font-heading [animation-delay:80ms] text-[min(52px,7.4cqi)] font-bold uppercase leading-[1.1]">
             {hero.title.map((line, i) => (
-              <span key={i} className="lg:block">
+              <span key={i} className="block">
                 {line}
                 {i < hero.title.length - 1 ? " " : ""}
               </span>
@@ -65,7 +66,7 @@ export function ImpactStrip() {
           <span aria-hidden className="absolute top-10 left-[330px] size-[120px] rounded-full bg-white/10" />
           <Icon name="impact-ai" size={52} className="relative shrink-0" />
           <div className="relative">
-            <p className="max-w-[250px] font-display text-2xl font-bold leading-[26px] text-white">{impact.title}</p>
+            <p className="max-w-[250px] font-heading text-2xl font-bold leading-[26px] text-white">{impact.title}</p>
             <p className="mt-2 text-sm leading-[normal] text-[#dde2ff]">{impact.subtitle}</p>
           </div>
         </div>

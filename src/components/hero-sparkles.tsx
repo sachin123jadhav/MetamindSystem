@@ -68,7 +68,7 @@ export function HeroSparkles() {
   }, [state, hovering]);
 
   return (
-    <div ref={layer} aria-hidden className="pointer-events-none absolute top-[100px] left-0 -z-10 hidden h-[732px] w-[1040px] lg:block">
+    <div ref={layer} aria-hidden className="pointer-events-none absolute top-[100px] left-0 -z-10 hidden h-[732px] w-[1040px] xl:block">
       {SPARKLES.map((s, i) => {
         const [size, rot, op] = s[state];
         return (

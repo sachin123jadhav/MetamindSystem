@@ -19,7 +19,7 @@ export function WhyAiLab() {
             {whyTiles.map((t) => (
               <li key={t.title} className={`group/tile rounded-[20px] border border-white/10 bg-white/4 p-5 hover:bg-white/[0.07] sm:min-h-[199px] ${hoverLiftDark}`}>
                 <Icon name={t.icon} size={46} className="transition-transform duration-300 group-hover/tile:scale-110 motion-reduce:scale-100" />
-                <h3 className="mt-4 font-display text-[21px] leading-[normal] font-semibold text-white">{t.title}</h3>
+                <h3 className="mt-4 font-heading text-[21px] leading-[normal] font-semibold text-white">{t.title}</h3>
                 <p className="mt-[5px] max-w-[232px] font-body text-sm leading-[21px] text-[#9aa4c9]">{t.body}</p>
               </li>
             ))}

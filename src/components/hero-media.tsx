@@ -6,8 +6,8 @@ import { useMotionPaused } from "./ai-motion";
 /**
  * Figma "AI Hero Video – vector + Healthcare AI (GIF loop)": the 10 s, 150-frame GIF from the file,
  * re-encoded to VP9 WebM (1.5 MB instead of 5.4 MB). The static first frame (rendered by the parent
- * as a normal image) stays underneath, so the hero looks identical before the video plays, on
- * mobile, with reduced motion or data saver, and in browsers that can't play WebM.
+ * as a normal image) stays underneath, so the hero looks identical before the video plays, below
+ * 1280 px (where the art is dimmed behind the text), with reduced motion or data saver, and in browsers that can't play WebM.
  */
 export function HeroMedia() {
   const video = useRef<HTMLVideoElement>(null);
@@ -16,7 +16,7 @@ export function HeroMedia() {
   const userPaused = useMotionPaused(); // site-wide "Pause animations" toggle
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
     const update = () => {

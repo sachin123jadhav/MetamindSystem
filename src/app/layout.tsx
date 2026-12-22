@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { inter, nunito, playfair, rajdhani } from "./fonts";
+import { inter, montserrat, nunito, playfair, rajdhani } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${rajdhani.variable} ${nunito.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="en" className={`${rajdhani.variable} ${montserrat.variable} ${nunito.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

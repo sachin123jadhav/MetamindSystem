@@ -6,7 +6,7 @@ export function Capabilities() {
   return (
     <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
             <SectionChip>Capabilities</SectionChip>
             <SplitHeading id="capabilities-title" first="What We Do —" second="End-to-End AI Services" className="mt-[17px]" />
@@ -34,7 +34,7 @@ export function Capabilities() {
                   {c.n}
                   <span aria-hidden className="h-0.5 w-7 bg-brand/40" />
                 </p>
-                <h3 className="mt-1.5 font-display text-[30px] leading-[38px] font-bold text-ink">{c.title}</h3>
+                <h3 className="mt-1.5 font-heading text-[30px] leading-[38px] font-bold text-ink">{c.title}</h3>
                 <p className="mt-2.5 font-body text-[15px] leading-6 text-muted">{c.body}</p>
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${c.title} focus areas`}>
                   {c.chips.map((chip) => (

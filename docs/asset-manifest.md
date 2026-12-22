@@ -10,8 +10,10 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 
 | Figma node | Layer | Local file | Format | Size (px) | Notes | Bytes |
 |---|---|---|---|---|---|---|
-| `2221:1072` | Logo (reversed) | `public/assets/brand/logo-reversed.svg` | SVG | 210x60 |  | 43379 |
+| `2221:1072` | Logo (reversed), unused since the header went white on 2026-12-22 | `public/assets/brand/logo-reversed.svg` | SVG | 210x60 |  | 43379 |
 | `2240:1986` | Logo (original) | `public/assets/brand/logo.svg` | SVG | 210x60 |  | 43379 |
+| — (owner file `PRINTMEDIA/LOGO.svg`, CorelDRAW 2021) | Logo (print master, full colour), used in the header since 2026-12-22 | `public/assets/brand/logo-print.svg` | SVG | 7906.69x2271.26 viewBox |  | 35712 |
+| — (derived 2026-12-22) | Nav chevron and search icon, dark variants for the white header | `public/assets/icons/nav-chevron-dark.svg`, `public/assets/icons/search-dark.svg` | SVG | 8x4, 52x52 |  | — |
 | `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop) | `public/assets/hero/hero-ai-core.webm` | WebM (VP9) | 1920x832, 10 s, 150 frames | The paint's `animatedImage` GIF (5.4 MB), re-encoded to VP9 at 1.2 Mbps with exact per-frame timing and the colour range written into the file. Desktop only | 1530827 |
 | `2221:1257` | Backdrop | `public/assets/sections/why-backdrop.svg` | SVG | 1920x890 |  | 79130 |
 | `2240:1473` | Backdrop | `public/assets/sections/about-backdrop.svg` | SVG | 1920x790 |  | 658 |
@@ -108,7 +110,8 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 ## Fonts (`src/app/fonts/`, SIL Open Font License, from Fontsource 5.3.0)
 | Family | Weights | Used for |
 |---|---|---|
-| Rajdhani | 600, 700 | Display headings, eyebrows, numbers |
+| Montserrat | 600, 700 | All titles: headings h1–h4 and the impact-strip title (owner decision 2026-12-22, replaces Rajdhani for titles; Fontsource 5.3.1) |
+| Rajdhani | 600, 700 | Eyebrows, numbers, hero buttons, ribbons, the "AI · ANALYSING" chip, the testimonial counter, the footer wordmark |
 | Nunito | 400 | Body paragraphs |
 | Inter | 400, 500, 600, 700 | UI text: nav, buttons, chips, cards, form, footer |
 | Playfair Display | 500 italic | Accent second line of light-section headings |

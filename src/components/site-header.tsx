@@ -1,36 +1,48 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type HTMLAttributes } from "react";
 import { nav, routes, type NavItem } from "@/content/site";
 import { showDraftContent } from "@/lib/flags";
 import { Icon } from "./ui";
 
 const items = showDraftContent ? nav : nav.filter((i) => i.href !== routes.blog);
 
-function Dropdown({ item, open, onToggle, onClose }: { item: NavItem; open: boolean; onToggle: () => void; onClose: () => void }) {
+/** Handlers each nav <li> passes on so the sliding hover pill can follow pointer and keyboard. */
+type TrackProps = Pick<HTMLAttributes<HTMLLIElement>, "onMouseEnter" | "onFocus">;
+
+function Dropdown({ item, open, onToggle, onClose, track }: { item: NavItem; open: boolean; onToggle: () => void; onClose: () => void; track: TrackProps }) {
   const id = useId();
   return (
-    <li className="relative">
+    <li className="relative" {...track}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className="flex h-10 items-center gap-2 rounded-full px-5 text-[15px] font-medium tracking-[-0.01em] text-on-dark-soft transition-colors hover:text-white"
+        className={`relative flex h-10 items-center gap-2 rounded-full px-5 text-[15px] font-medium tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 hover:text-ink ${
+          open ? "bg-white text-ink shadow-[0_2px_8px_rgba(11,21,48,0.08)]" : "text-header-text"
+        }`}
       >
         {item.label}
-        <Icon name="nav-chevron" size={[8, 4]} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+        <Icon name="nav-chevron-dark" size={[8, 4]} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <ul
         id={id}
         hidden={!open}
-        className="absolute top-[calc(100%+14px)] left-1/2 min-w-60 -translate-x-1/2 rounded-2xl border border-white/14 bg-navy/90 p-2 shadow-[0_24px_60px_rgba(11,21,48,0.45)] backdrop-blur-xl"
+        className="absolute top-[calc(100%+26px)] left-1/2 w-max min-w-60 -translate-x-1/2 animate-dropdown-in rounded-2xl border border-ink/8 bg-white p-2 shadow-[0_24px_60px_rgba(11,21,48,0.18)]"
       >
         {item.children?.map((c) => (
           <li key={c.label}>
-            <a href={c.href} onClick={onClose} className="block rounded-xl px-4 py-2.5 text-sm font-medium text-on-dark-soft hover:bg-white/8 hover:text-white">
+            <a
+              href={c.href}
+              onClick={onClose}
+              className="group/item flex items-center justify-between gap-6 rounded-xl px-4 py-2.5 text-sm font-medium text-header-text transition-colors hover:bg-header-hover hover:text-ink"
+            >
               {c.label}
+              <span aria-hidden className="text-brand opacity-0 transition-[opacity,translate] duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-100">
+                →
+              </span>
             </a>
           </li>
         ))}
@@ -41,15 +53,23 @@ function Dropdown({ item, open, onToggle, onClose }: { item: NavItem; open: bool
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  // Size transitions start only after the first scroll check, so a page loaded mid-scroll does not visibly shrink.
+  const [sized, setSized] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Sliding hover pill: keeps its last position while hidden so it glides in from where it was.
+  const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
+    const raf = requestAnimationFrame(() => setSized(true));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -72,106 +92,156 @@ export function SiteHeader() {
     };
   }, []);
 
+  const moveTo = (li: HTMLLIElement) => setPill({ left: li.offsetLeft, width: li.offsetWidth, visible: true });
+  const track: TrackProps = {
+    onMouseEnter: (e) => moveTo(e.currentTarget),
+    // Only when focus lands on the item itself, not inside its open dropdown panel.
+    onFocus: (e) => {
+      if (e.target.parentElement === e.currentTarget) moveTo(e.currentTarget);
+    },
+  };
+  const hidePill = () => setPill((p) => ({ ...p, visible: false }));
+  const onNavBlur = (e: FocusEvent<HTMLUListElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hidePill();
+  };
+
+  const lift = scrolled || mobileOpen;
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300 ${
-        scrolled || mobileOpen ? "bg-navy/80 shadow-[0_10px_30px_rgba(4,7,26,0.35)] backdrop-blur-xl" : "bg-transparent"
-      }`}
-    >
-      <div className="relative flex h-[76px] items-center justify-between px-5 lg:h-[100px] lg:px-[60px]">
-        <a href={routes.home} className="relative z-10 shrink-0" aria-label="Metamind Systems home">
-          <Image src="/assets/brand/logo-reversed.svg" alt="" width={210} height={60} preload unoptimized className="h-[43px] w-auto lg:h-[60px]" />
-        </a>
+    <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 lg:px-10 lg:pt-4">
+      {/* Island: a 1px rotating gradient ring around a white capsule. */}
+      <div
+        className={`island-ring pointer-events-auto relative mx-auto max-w-[1400px] rounded-[26px] p-px ${sized ? "transition-shadow duration-300" : ""} ${
+          lift ? "shadow-[0_16px_44px_rgba(6,10,34,0.28)]" : "shadow-[0_18px_50px_rgba(4,7,26,0.4)]"
+        }`}
+      >
+        <div className="rounded-[25px] bg-white">
+          <div
+            className={`relative flex h-16 items-center justify-between pr-2.5 pl-4 lg:pr-3 lg:pl-6 ${sized ? "transition-[height] duration-300" : ""} ${
+              scrolled ? "lg:h-[68px]" : "lg:h-20"
+            }`}
+          >
+            <a href={routes.home} className="relative z-10 shrink-0 rounded-lg" aria-label="Metamind Systems home">
+              <Image
+                src="/assets/brand/logo-print.svg"
+                alt=""
+                width={210}
+                height={60}
+                preload
+                unoptimized
+                className={`h-[38px] w-auto ${sized ? "transition-[height] duration-300" : ""} ${scrolled ? "lg:h-[42px]" : "lg:h-[50px]"}`}
+              />
+            </a>
 
-        <nav ref={navRef} aria-label="Main" className="absolute top-[27px] left-1/2 hidden -translate-x-1/2 lg:block">
-          <ul className="flex items-center gap-0.5 rounded-full border border-white/14 bg-white/6 p-1.5 backdrop-blur-[24px]">
-            {items.map((item, i) =>
-              item.children ? (
-                <Dropdown
-                  key={item.label}
-                  item={item}
-                  open={openMenu === item.label}
-                  onToggle={() => setOpenMenu((m) => (m === item.label ? null : item.label))}
-                  onClose={() => setOpenMenu(null)}
+            <nav ref={navRef} aria-label="Main" className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+              <ul
+                onMouseLeave={hidePill}
+                onBlur={onNavBlur}
+                className="relative flex items-center gap-0.5 rounded-full border border-ink/10 bg-header-pill p-1.5 shadow-[inset_0_1px_2px_rgba(11,21,48,0.06)]"
+              >
+                <span
+                  aria-hidden
+                  style={{ left: pill.left, width: pill.width }}
+                  className={`pointer-events-none absolute inset-y-1.5 rounded-full bg-white shadow-[0_2px_10px_rgba(11,21,48,0.1)] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                    pill.visible ? "opacity-100" : "opacity-0"
+                  }`}
                 />
-              ) : (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    aria-current={i === 0 ? "page" : undefined}
-                    className={`flex h-10 items-center rounded-full px-5 text-[15px] tracking-[-0.01em] transition-colors ${
-                      i === 0
-                        ? "bg-brand-gradient font-semibold text-white shadow-[0_6px_18px_rgba(58,75,255,0.45)]"
-                        : "font-medium text-on-dark-soft hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
-
-        <div className="relative z-10 flex items-center gap-3">
-          {showDraftContent && (
-            <button
-              type="button"
-              aria-label="Search (not yet available)"
-              title="Search is not available yet"
-              disabled
-              className="hidden size-[52px] items-center justify-center rounded-full border border-white/14 bg-white/6 backdrop-blur-[24px] lg:flex"
-            >
-              <Icon name="search" size={52} />
-            </button>
-          )}
-          <a
-            href={routes.contact}
-            className="group hidden items-center gap-3.5 rounded-full bg-white py-1.5 pr-1.5 pl-6 text-[15px] font-semibold tracking-[-0.01em] text-[#0b1148] shadow-[0_8px_24px_rgba(46,75,255,0.35)] transition-transform hover:-translate-y-0.5 sm:flex"
-          >
-            Contact Us
-            <Icon name="arrow-circle-40" size={40} className="transition-transform group-hover:rotate-45" />
-          </a>
-          <button
-            type="button"
-            className="flex size-11 items-center justify-center rounded-full border border-white/14 bg-white/6 text-white lg:hidden"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((o) => !o)}
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              {mobileOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!mobileOpen} className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-navy px-5 pt-2 pb-6 lg:hidden">
-        <ul className="flex flex-col">
-          {items.map((item) => (
-            <li key={item.label} className="border-b border-white/8">
-              <a href={item.href} onClick={() => setMobileOpen(false)} className="block py-3.5 text-base font-medium text-white">
-                {item.label}
-              </a>
-              {item.children && (
-                <ul className="pb-3 pl-3">
-                  {item.children.map((c) => (
-                    <li key={c.label}>
-                      <a href={c.href} onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm text-on-dark-soft">
-                        {c.label}
+                {items.map((item, i) =>
+                  item.children ? (
+                    <Dropdown
+                      key={item.label}
+                      item={item}
+                      open={openMenu === item.label}
+                      onToggle={() => setOpenMenu((m) => (m === item.label ? null : item.label))}
+                      onClose={() => setOpenMenu(null)}
+                      track={track}
+                    />
+                  ) : (
+                    <li key={item.label} className="relative" {...track}>
+                      <a
+                        href={item.href}
+                        aria-current={i === 0 ? "page" : undefined}
+                        className={`relative flex h-10 items-center rounded-full px-5 text-[15px] tracking-[-0.01em] ${
+                          i === 0
+                            ? "bg-brand-gradient font-semibold text-white shadow-[0_6px_18px_rgba(58,75,255,0.45)]"
+                            : "font-medium text-header-text transition-colors duration-200 hover:text-ink"
+                        }`}
+                      >
+                        {item.label}
                       </a>
                     </li>
-                  ))}
-                </ul>
+                  ),
+                )}
+              </ul>
+            </nav>
+
+            <div className="relative z-10 flex items-center gap-2.5">
+              {showDraftContent && (
+                <button
+                  type="button"
+                  aria-label="Search (not yet available)"
+                  title="Search is not available yet"
+                  disabled
+                  className="hidden size-[52px] items-center justify-center rounded-full border border-ink/8 bg-header-pill lg:flex"
+                >
+                  <Icon name="search-dark" size={52} />
+                </button>
               )}
-            </li>
-          ))}
-        </ul>
-        <a href={routes.contact} onClick={() => setMobileOpen(false)} className="mt-5 flex items-center justify-center rounded-full bg-white py-3 text-[15px] font-semibold text-[#0b1148]">
-          Contact Us
-        </a>
-      </nav>
+              <a
+                href={routes.contact}
+                className="group hidden items-center gap-3.5 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_24px_rgba(11,21,48,0.22)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(46,75,255,0.4)] sm:flex"
+              >
+                Contact Us
+                <Icon name="arrow-circle-40" size={40} className="transition-transform duration-300 group-hover:rotate-45" />
+              </a>
+              <button
+                type="button"
+                className="flex size-11 items-center justify-center rounded-full border border-ink/10 bg-header-pill text-ink lg:hidden"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                onClick={() => setMobileOpen((o) => !o)}
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  {mobileOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile: the menu opens inside the island, as a card that drops from the capsule. */}
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            hidden={!mobileOpen}
+            className="max-h-[calc(100dvh-104px)] animate-dropdown-in overflow-y-auto border-t border-ink/8 px-5 pt-2 pb-5 lg:hidden"
+          >
+            <ul className="flex flex-col">
+              {items.map((item) => (
+                <li key={item.label} className="border-b border-ink/8 last:border-b-0">
+                  <a href={item.href} onClick={() => setMobileOpen(false)} className="block py-3.5 text-base font-medium text-ink">
+                    {item.label}
+                  </a>
+                  {item.children && (
+                    <ul className="pb-3 pl-3">
+                      {item.children.map((c) => (
+                        <li key={c.label}>
+                          <a href={c.href} onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm text-header-text">
+                            {c.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <a href={routes.contact} onClick={() => setMobileOpen(false)} className="mt-4 flex items-center justify-center rounded-full bg-ink py-3 text-[15px] font-semibold text-white">
+              Contact Us
+            </a>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }

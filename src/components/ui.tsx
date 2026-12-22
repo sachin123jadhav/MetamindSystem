@@ -51,7 +51,7 @@ export function SplitHeading({
   className?: string;
 }) {
   return (
-    <h2 id={id} className={`font-display text-[36px] font-bold leading-[1.075] md:text-[46px] xl:text-[54px] ${tone === "dark" ? "text-white" : "text-ink"} ${className}`}>
+    <h2 id={id} className={`font-heading text-[32px] font-bold leading-[1.1] md:text-[42px] xl:text-[48px] ${tone === "dark" ? "text-white" : "text-ink"} ${className}`}>
       <span className="block">{first}</span>
       <span
         className={`block pb-1 ${

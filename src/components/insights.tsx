@@ -36,7 +36,7 @@ export function Insights() {
                 <time dateTime={f.iso} className="text-[13px] leading-[normal] font-medium text-on-dark-soft">
                   {f.date}
                 </time>
-                <h3 className="mt-2 font-display text-[28px] leading-[1.11] font-bold text-white sm:text-4xl">
+                <h3 className="mt-2 font-heading text-[28px] leading-[1.11] font-bold text-white sm:text-4xl">
                   <a href={routes.blog} className="after:absolute after:inset-0">
                     {f.title}
                   </a>
@@ -57,7 +57,7 @@ export function Insights() {
                   <time dateTime={p.iso} className="mt-[17px] block text-[13px] leading-[normal] font-medium text-subtle">
                     {p.date}
                   </time>
-                  <h3 className="mt-2 max-w-[330px] font-display text-[28px] leading-8 font-bold text-ink">{p.title}</h3>
+                  <h3 className="mt-2 max-w-[330px] font-heading text-[28px] leading-8 font-bold text-ink">{p.title}</h3>
                   <a href={routes.blog} className="group mt-8 inline-flex items-center gap-2 text-sm leading-[normal] font-semibold text-brand after:absolute after:inset-0">
                     Read article
                     <Icon name="arrow-right-blue" size={[13, 10]} className="transition-transform group-hover:translate-x-0.5" />

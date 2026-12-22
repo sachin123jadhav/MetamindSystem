@@ -5,7 +5,7 @@ export function ModelTiers() {
   return (
     <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface py-20 lg:py-[120px]">
       <div className="container-site">
-        <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
+        <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
             <SectionChip large>Who we work with</SectionChip>
             <SplitHeading id="tiers-title" first="Three Model Tiers," second="One Delivery Method" className="mt-4" />
@@ -25,7 +25,7 @@ export function ModelTiers() {
           {tiers.map((t) => (
             <li
               key={t.n}
-              className={`group/tier relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 lg:h-[480px] ${t.dark ? "transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(46,75,255,0.4)] motion-reduce:hover:translate-y-0" : hoverLiftLight} ${
+              className={`group/tier relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 xl:h-[480px] ${t.dark ? "transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(46,75,255,0.4)] motion-reduce:hover:translate-y-0" : hoverLiftLight} ${
                 t.dark ? "border-brand/50 bg-ink shadow-[0_24px_48px_rgba(46,75,255,0.28)]" : "border-line bg-white shadow-[0_12px_32px_rgba(11,21,48,0.06)]"
               }`}
             >
@@ -45,7 +45,7 @@ export function ModelTiers() {
               <p className={`text-[13px] leading-[normal] font-semibold tracking-[0.04em] ${t.badge ? "mt-[17px]" : "mt-[30px]"} ${t.dark ? "text-on-dark-muted" : "text-subtle"}`}>
                 {t.tier}
               </p>
-              <h3 className={`mt-1 font-display text-[34px] leading-[normal] font-bold ${t.dark ? "text-white" : "text-ink"}`}>{t.title}</h3>
+              <h3 className={`mt-1 font-heading text-[34px] leading-[normal] font-bold ${t.dark ? "text-white" : "text-ink"}`}>{t.title}</h3>
               <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${t.title} models`}>
                 {t.providers.map((p) => (
                   <li

@@ -14,7 +14,7 @@ type Product = (typeof products)[number];
 function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
   const t = tones[p.tone];
   return (
-    <li className={`group/product relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${hoverLiftDark} ${wide ? "sm:col-span-2 lg:min-h-[262px]" : "lg:min-h-[272px]"}`}>
+    <li className={`group/product relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${hoverLiftDark} ${wide ? "sm:col-span-2 xl:min-h-[262px]" : "xl:min-h-[272px]"}`}>
       <span aria-hidden className={`absolute -top-[110px] -right-[110px] -z-10 size-[260px] rounded-full opacity-10 transition-transform duration-500 group-hover/product:scale-125 ${t.disc}`} />
       <span aria-hidden className={`absolute -top-[60px] -right-[60px] -z-10 size-[150px] rounded-full opacity-14 ${t.disc}`} />
       <div className="flex items-start justify-between">
@@ -23,7 +23,7 @@ function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
       </div>
       <div className={wide ? "flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between" : ""}>
         <div>
-          <h4 className={`mt-4 font-display leading-[normal] font-bold text-white ${wide ? "text-[32px]" : "text-[26px]"}`}>{p.name}</h4>
+          <h4 className={`mt-4 font-heading leading-[normal] font-bold text-white ${wide ? "text-[32px]" : "text-[26px]"}`}>{p.name}</h4>
           <div className={`flex flex-wrap items-center gap-2 ${wide ? "mt-1.5" : "mt-1.5"}`}>
             <span className={`rounded-full px-[11px] py-[5px] text-[11px] leading-[normal] font-semibold ${t.pill}`}>{p.tag}</span>
             {wide && <FeaturePill p={p} />}
@@ -66,7 +66,7 @@ export function AboutProducts() {
     <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy py-20 lg:py-[120px]">
       <Image src="/assets/sections/about-backdrop.svg" alt="" width={1920} height={790} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
       <NeuralField />
-      <div className="container-site grid items-start gap-14 lg:grid-cols-[580px_1fr] xl:gap-[120px]">
+      <div className="container-site grid items-start gap-14 xl:grid-cols-[580px_1fr] xl:gap-[120px]">
         <div className="reveal">
           <Eyebrow>About Metamind</Eyebrow>
           <SplitHeading id="about-title" first="Engineering Intelligence." second="Enabling Innovation." tone="dark" accent="rajdhani" className="mt-[13px]" />
@@ -98,7 +98,7 @@ export function AboutProducts() {
           </div>
         </div>
 
-        <div id="products" className="lg:-mt-[30px]">
+        <div id="products" className="xl:-mt-[30px]">
           <h3 className="text-xs leading-[normal] font-semibold tracking-[0.1em] text-on-dark-muted uppercase">Our AI-powered products</h3>
           <ul className="reveal mt-[15px] grid gap-4 sm:grid-cols-2">
             {products.map((p, i) => (
