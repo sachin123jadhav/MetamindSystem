@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Decorative SVG from /public/assets/icons. Pass `alt` only when the icon carries meaning. */
@@ -83,7 +84,7 @@ export function ArrowPill({
   className?: string;
 }) {
   return (
-    <a
+    <Link
       href={href}
       className={`group inline-flex shrink-0 items-center gap-3.5 rounded-full py-1.5 pr-1.5 pl-[26px] font-semibold leading-[normal] transition-transform duration-200 hover:-translate-y-0.5 ${
         variant === "dark" ? "bg-ink text-white" : "bg-white text-ink"
@@ -91,8 +92,13 @@ export function ArrowPill({
     >
       {children}
       <Icon name={arrow} size={size} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-    </a>
+    </Link>
   );
+}
+
+/** Light band the footer's CTA card overlaps by 102px. Goes last on every page. */
+export function FooterSpacer({ white = false }: { white?: boolean }) {
+  return <div aria-hidden className={`h-[102px] ${white ? "bg-white" : "bg-surface"}`} />;
 }
 
 /** Card hover: lift + glow (dark sections use a cyan glow, light sections a brand-blue shadow). */

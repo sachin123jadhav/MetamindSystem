@@ -13,9 +13,9 @@ export function Capabilities() {
           </div>
           <div className="lg:pt-[76px]">
             <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
-              Engineered for performance, data security and long-term reliability — from research to production and beyond.
+              From research to production and beyond, engineered for performance, data security and long-term reliability.
             </p>
-            <ArrowPill href={routes.services} className="mt-[22px] text-[15px]">
+            <ArrowPill href={routes.allServices} className="mt-[22px] text-[15px]">
               View All Services
             </ArrowPill>
           </div>

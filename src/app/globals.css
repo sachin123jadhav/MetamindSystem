@@ -45,8 +45,8 @@
   --color-hero-eyebrow: #9db0ff;
 
   /* Figma ribbons move 60 px/s; the track is 4 sets long and loops at -50% (2 sets). */
-  --animate-marquee: marquee 65.53s linear infinite; /* front: 2 × 1966 px */
-  --animate-marquee-reverse: marquee-reverse 52.3s linear infinite; /* back: 2 × 1569 px */
+  --animate-marquee: marquee 79.05s linear infinite; /* front: 4743 px */
+  --animate-marquee-reverse: marquee-reverse 63.58s linear infinite; /* back: 3815 px */
   --animate-twinkle: twinkle 4s ease-in-out infinite;
   /* Figma "AI / Live pulse (loop)": ring 8 → 30 px fading out, 1.1 s ease-out-cubic, 0.3 s rest */
   --animate-live-pulse: live-pulse 1.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
@@ -98,6 +98,13 @@
   }
 }
 
+/* Room for the full-size hero: phones and tablets, or a window at least 800px high. */
+@custom-variant tall {
+  @media (width < 64rem) or (height >= 800px) {
+    @slot;
+  }
+}
+@custom-variant short (@media (height < 800px));
 @utility container-site {
   margin-inline: auto;
   width: 100%;
@@ -225,6 +232,128 @@ body {
   }
 }
 
+/* Hero height from 1024px: fits the window so the stats strip under it (132px, overlapping by 60px) shows
+   without scrolling, down to 540px on short laptops and never taller than the 832px Figma frame.
+   The `tall` variant restores the roomier text, button and card sizes. */
+.hero {
+  --hero-h: clamp(540px, 100svh - 76px, 832px);
+  --u: max(100vw / 1920, var(--hero-h) / 832);
+  --card-w: 280px;
+}
+@media (min-height: 800px) {
+  .hero {
+    --card-w: 306px;
+  }
+}
+
+/* Hero cards (hero-cards.tsx): a slow float from xl, a line that redraws itself, and bars that breathe. */
+@media (min-width: 80rem) {
+  .hero-float {
+    animation: hero-float 7s ease-in-out var(--float-delay, 0s) infinite;
+  }
+}
+.hero-trace {
+  stroke-dasharray: 100;
+  animation: hero-trace 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.hero-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: hero-bar 3.4s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+/* Without the animation (paused or reduced motion) the line is fully drawn. */
+@keyframes hero-trace {
+  0% { stroke-dashoffset: 100; }
+  45%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes hero-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.6); }
+}
+
+/* Hero backdrop motion (hero-fx.tsx). Rest states are invisible or still, so reduced motion shows a calm hero. */
+.hero-fx-glow {
+  position: absolute;
+  width: 70%;
+  height: 120%;
+  will-change: transform;
+  animation: hero-fx-drift 18s ease-in-out infinite alternate;
+}
+.hero-fx-pulse {
+  position: absolute;
+  width: calc(640 * var(--u));
+  height: calc(640 * var(--u));
+  margin: calc(-320 * var(--u));
+  border: 1.5px solid var(--color-cyan);
+  border-radius: 50%;
+  opacity: 0;
+  animation: hero-fx-pulse 4.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.hero-fx-spin {
+  animation: hero-fx-spin 26s linear infinite;
+}
+.hero-fx-spin-back {
+  animation: hero-fx-spin 40s linear infinite reverse;
+}
+.hero-fx-stream {
+  stroke-dasharray: 7 200;
+  stroke-dashoffset: 8;
+  opacity: 0;
+  animation: hero-fx-stream 3.5s cubic-bezier(0.5, 0, 0.8, 0.6) infinite;
+}
+@keyframes hero-fx-drift {
+  from { transform: translate(-6%, -4%) scale(1); }
+  to { transform: translate(14%, 10%) scale(1.2); }
+}
+@keyframes hero-fx-pulse {
+  0% { transform: scale(0.28); opacity: 0; }
+  15% { opacity: 0.55; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes hero-fx-spin {
+  to { rotate: 1turn; }
+}
+@keyframes hero-fx-stream {
+  0% { stroke-dashoffset: 8; opacity: 0; }
+  12%, 60% { opacity: 1; }
+  75%, 100% { stroke-dashoffset: -93; opacity: 0; }
+}
+/* A band of light crosses the hero title, then rests. At rest the band is outside the text. */
+.hero-shine {
+  background-image: linear-gradient(100deg, transparent 42%, #46d3ff 50%, transparent 58%), linear-gradient(90deg, #ffffff 0%, #a9b8ff 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  background-repeat: no-repeat;
+  animation: hero-shine 7s ease-in-out infinite;
+}
+@keyframes hero-shine {
+  0% { background-position: 100% 0, 0 0; }
+  30%, 100% { background-position: 0% 0, 0 0; }
+}
+.hero-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-110%);
+  animation: hero-sheen 5s ease-in-out 2s infinite;
+}
+@keyframes hero-sheen {
+  0% { transform: translateX(-110%); }
+  25%, 100% { transform: translateX(260%); }
+}
+
+.hero[data-offscreen] *,
+.hero[data-offscreen] *::after {
+  animation-play-state: paused;
+}
+
 /* Site-wide "Pause animations" toggle (WCAG 2.2.2). */
 html[data-motion="paused"] *,
 html[data-motion="paused"] *::before,
@@ -234,10 +363,18 @@ html[data-motion="paused"] *::after {
 /* Never freeze content half-revealed or decoration mid-pulse: show the rest state instead. */
 html[data-motion="paused"] .reveal,
 html[data-motion="paused"] .shimmer,
-html[data-motion="paused"] [class*="animate-rise"],
-html[data-motion="paused"] .animate-dropdown-in,
-html[data-motion="paused"] [class*="animate-[rise"] {
+html[data-motion="paused"] .hero-trace,
+html[data-motion="paused"] .hero-shine,
+html[data-motion="paused"] .hero-sheen::after,
+html[data-motion="paused"] .hero-fx-pulse,
+html[data-motion="paused"] .hero-fx-stream,
+html[data-motion="paused"] .animate-dropdown-in {
   animation: none !important;
+}
+/* One-shot entrances finish instead: removing them would replay them, from invisible, on "Play animations". */
+html[data-motion="paused"] [class*="animate-rise"],
+html[data-motion="paused"] [class*="animate-[rise"] {
+  animation-play-state: running !important;
 }
 html[data-motion="paused"] .animate-scan-sweep,
 html[data-motion="paused"] .animate-live-pulse {

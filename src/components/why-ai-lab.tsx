@@ -10,10 +10,10 @@ export function WhyAiLab() {
       <NeuralField />
       <div className="container-site grid items-start gap-14 lg:grid-cols-[560px_1fr] xl:gap-[140px]">
         <div className="reveal">
-          <Eyebrow>Why AI Lab India</Eyebrow>
+          <Eyebrow>Why Metamind AI Lab</Eyebrow>
           <SplitHeading id="why-title" first="Production-Grade AI," second="Built Around Your Needs" tone="dark" accent="rajdhani" className="mt-3" />
           <p className="mt-[18px] max-w-[560px] font-body text-[17px] leading-7 text-on-dark">
-            We design, build and run AI systems that solve real business problems — each task routed to the right model, measured against a baseline, and scaled only when the evidence says so.
+            We design, build and run AI systems that solve real business problems. Each task goes to the right model, is measured against a baseline, and scales only when the evidence says so.
           </p>
           <ul className="mt-9 grid gap-x-4 gap-y-[13px] sm:grid-cols-2">
             {whyTiles.map((t) => (
@@ -28,7 +28,7 @@ export function WhyAiLab() {
         <div className="reveal relative mx-auto w-full max-w-[710px] lg:-mt-10 lg:-mr-10">
         <Image
           src="/assets/sections/model-router.svg"
-          alt="Model Router illustration: an incoming task (clinical notes summary, healthcare) routed to the Indian Sovereign tier, alongside Global Frontier and Open-Weight, then through the delivery method Teach, Baseline, Pilot, Evidence and Scale."
+          alt="A clinical-notes summary task is routed to an Indian sovereign model, then moves through Metamind AI Lab’s five delivery stages: Teach, Baseline, Pilot, Evidence, Scale."
           width={710}
           height={787}
           unoptimized

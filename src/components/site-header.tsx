@@ -1,18 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type FocusEvent, type HTMLAttributes } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState, type FocusEvent, type HTMLAttributes, type MouseEvent as ReactMouseEvent } from "react";
 import { nav, routes, type NavItem } from "@/content/site";
 import { showDraftContent } from "@/lib/flags";
 import { Icon } from "./ui";
 
 const items = showDraftContent ? nav : nav.filter((i) => i.href !== routes.blog);
 
+const activeClass = "bg-brand-gradient font-semibold text-white shadow-[0_6px_18px_rgba(58,75,255,0.45)]";
+
 /** Handlers each nav <li> passes on so the sliding hover pill can follow pointer and keyboard. */
 type TrackProps = Pick<HTMLAttributes<HTMLLIElement>, "onMouseEnter" | "onFocus">;
 
-function Dropdown({ item, open, onToggle, onClose, track }: { item: NavItem; open: boolean; onToggle: () => void; onClose: () => void; track: TrackProps }) {
+function Dropdown({ item, open, current, onToggle, onClose, track }: { item: NavItem; open: boolean; current: string; onToggle: () => void; onClose: () => void; track: TrackProps }) {
   const id = useId();
+  const active = !!item.children?.some((c) => c.href === current);
   return (
     <li className="relative" {...track}>
       <button
@@ -20,12 +25,12 @@ function Dropdown({ item, open, onToggle, onClose, track }: { item: NavItem; ope
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`relative flex h-10 items-center gap-2 rounded-full px-5 text-[15px] font-medium tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 hover:text-ink ${
-          open ? "bg-white text-ink shadow-[0_2px_8px_rgba(11,21,48,0.08)]" : "text-header-text"
+        className={`relative flex h-10 items-center gap-2 rounded-full px-5 text-[15px] tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 ${
+          active ? activeClass : open ? "bg-white font-medium text-ink shadow-[0_2px_8px_rgba(11,21,48,0.08)]" : "font-medium text-header-text hover:text-ink"
         }`}
       >
         {item.label}
-        <Icon name="nav-chevron-dark" size={[8, 4]} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <Icon name={active ? "nav-chevron" : "nav-chevron-dark"} size={[8, 4]} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <ul
         id={id}
@@ -34,16 +39,17 @@ function Dropdown({ item, open, onToggle, onClose, track }: { item: NavItem; ope
       >
         {item.children?.map((c) => (
           <li key={c.label}>
-            <a
+            <Link
               href={c.href}
               onClick={onClose}
-              className="group/item flex items-center justify-between gap-6 rounded-xl px-4 py-2.5 text-sm font-medium text-header-text transition-colors hover:bg-header-hover hover:text-ink"
+              aria-current={c.href === current ? "page" : undefined}
+              className="group/item flex items-center justify-between gap-6 rounded-xl px-4 py-2.5 text-sm font-medium text-header-text transition-colors hover:bg-header-hover hover:text-ink aria-[current=page]:bg-header-hover aria-[current=page]:text-brand"
             >
               {c.label}
               <span aria-hidden className="text-brand opacity-0 transition-[opacity,translate] duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-100">
                 →
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -52,6 +58,7 @@ function Dropdown({ item, open, onToggle, onClose, track }: { item: NavItem; ope
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // Size transitions start only after the first scroll check, so a page loaded mid-scroll does not visibly shrink.
   const [sized, setSized] = useState(false);
@@ -84,9 +91,16 @@ export function SiteHeader() {
     const onClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
     };
+    // The header stays mounted across routes, so Back and Forward must close its menus too.
+    const onPopState = () => {
+      setOpenMenu(null);
+      setMobileOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
     return () => {
+      window.removeEventListener("popstate", onPopState);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
     };
@@ -105,10 +119,17 @@ export function SiteHeader() {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hidePill();
   };
 
+  // Following any header link, including the logo and Contact Us, closes both menus.
+  const onLinkClick = (e: ReactMouseEvent<HTMLElement>) => {
+    if (!(e.target as HTMLElement).closest("a")) return;
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
+
   const lift = scrolled || mobileOpen;
 
   return (
-    <header className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 lg:px-10 lg:pt-4">
+    <header onClick={onLinkClick} className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 lg:px-10 lg:pt-4">
       {/* Island: a 1px rotating gradient ring around a white capsule. */}
       <div
         className={`island-ring pointer-events-auto relative mx-auto max-w-[1400px] rounded-[26px] p-px ${sized ? "transition-shadow duration-300" : ""} ${
@@ -121,7 +142,7 @@ export function SiteHeader() {
               scrolled ? "lg:h-[68px]" : "lg:h-20"
             }`}
           >
-            <a href={routes.home} className="relative z-10 shrink-0 rounded-lg" aria-label="Metamind Systems home">
+            <Link href={routes.home} className="relative z-10 shrink-0 rounded-lg" aria-label="Metamind Systems home">
               <Image
                 src="/assets/brand/logo-print.svg"
                 alt=""
@@ -131,7 +152,7 @@ export function SiteHeader() {
                 unoptimized
                 className={`h-[38px] w-auto ${sized ? "transition-[height] duration-300" : ""} ${scrolled ? "lg:h-[42px]" : "lg:h-[50px]"}`}
               />
-            </a>
+            </Link>
 
             <nav ref={navRef} aria-label="Main" className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
               <ul
@@ -146,29 +167,30 @@ export function SiteHeader() {
                     pill.visible ? "opacity-100" : "opacity-0"
                   }`}
                 />
-                {items.map((item, i) =>
+                {items.map((item) =>
                   item.children ? (
                     <Dropdown
                       key={item.label}
                       item={item}
                       open={openMenu === item.label}
+                      current={pathname}
                       onToggle={() => setOpenMenu((m) => (m === item.label ? null : item.label))}
                       onClose={() => setOpenMenu(null)}
                       track={track}
                     />
                   ) : (
                     <li key={item.label} className="relative" {...track}>
-                      <a
+                      <Link
                         href={item.href}
-                        aria-current={i === 0 ? "page" : undefined}
+                        aria-current={item.href === pathname ? "page" : undefined}
                         className={`relative flex h-10 items-center rounded-full px-5 text-[15px] tracking-[-0.01em] ${
-                          i === 0
-                            ? "bg-brand-gradient font-semibold text-white shadow-[0_6px_18px_rgba(58,75,255,0.45)]"
+                          item.href === pathname
+                            ? activeClass
                             : "font-medium text-header-text transition-colors duration-200 hover:text-ink"
                         }`}
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     </li>
                   ),
                 )}
@@ -187,13 +209,13 @@ export function SiteHeader() {
                   <Icon name="search-dark" size={52} />
                 </button>
               )}
-              <a
+              <Link
                 href={routes.contact}
                 className="group hidden items-center gap-3.5 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_24px_rgba(11,21,48,0.22)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(46,75,255,0.4)] sm:flex"
               >
                 Contact Us
                 <Icon name="arrow-circle-40" size={40} className="transition-transform duration-300 group-hover:rotate-45" />
-              </a>
+              </Link>
               <button
                 type="button"
                 className="flex size-11 items-center justify-center rounded-full border border-ink/10 bg-header-pill text-ink lg:hidden"
@@ -219,16 +241,16 @@ export function SiteHeader() {
             <ul className="flex flex-col">
               {items.map((item) => (
                 <li key={item.label} className="border-b border-ink/8 last:border-b-0">
-                  <a href={item.href} onClick={() => setMobileOpen(false)} className="block py-3.5 text-base font-medium text-ink">
+                  <Link href={item.href} onClick={() => setMobileOpen(false)} className="block py-3.5 text-base font-medium text-ink">
                     {item.label}
-                  </a>
+                  </Link>
                   {item.children && (
                     <ul className="pb-3 pl-3">
                       {item.children.map((c) => (
                         <li key={c.label}>
-                          <a href={c.href} onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm text-header-text">
+                          <Link href={c.href} onClick={() => setMobileOpen(false)} aria-current={c.href === pathname ? "page" : undefined} className="block py-1.5 text-sm text-header-text aria-[current=page]:font-semibold aria-[current=page]:text-brand">
                             {c.label}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -236,9 +258,9 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <a href={routes.contact} onClick={() => setMobileOpen(false)} className="mt-4 flex items-center justify-center rounded-full bg-ink py-3 text-[15px] font-semibold text-white">
+            <Link href={routes.contact} onClick={() => setMobileOpen(false)} className="mt-4 flex items-center justify-center rounded-full bg-ink py-3 text-[15px] font-semibold text-white">
               Contact Us
-            </a>
+            </Link>
           </nav>
         </div>
       </div>

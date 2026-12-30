@@ -1,82 +1,93 @@
 /**
- * Homepage content, copied verbatim from the Figma frame "metamind Option 3".
- * Items marked OWNER in docs/owner-decisions.md still need owner confirmation.
+ * Shared and homepage content. Copy is verbatim from "Metamind website content – designer copy.docx"
+ * (2026-12-30), except the company name (always "Metamind Systems") and the products, which follow the owner's later product list; inner-page copy is in pages.ts. Open questions: docs/owner-decisions.md.
  */
 
-/** In-page anchors used until the matching standalone pages exist (see docs/owner-decisions.md). */
+/** Section links start with "/" so they also work from the inner pages. */
 export const routes = {
-  home: "#top",
-  about: "#about",
-  services: "#capabilities",
-  products: "#products",
-  industries: "#industries",
-  tiers: "#model-tiers",
-  blog: "#insights",
-  faq: "#faq",
-  contact: "#contact",
+  home: "/",
+  about: "/#about",
+  services: "/#capabilities",
+  products: "/#products",
+  industries: "/#industries",
+  blog: "/#insights",
+  contact: "/#contact",
+  /** The footer's Services column: the one place that lists every service page. */
+  allServices: "#all-services",
+  team: "/team",
+  careers: "/careers",
+  privacy: "/privacy-policy",
+  terms: "/terms-of-use",
 } as const;
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
 export const services = [
-  "AI & Machine Learning",
-  "LLM Integration",
-  "Intelligent Automation",
-  "Software Product Development",
-  "Digital Transformation",
-  "Cyber Security",
+  { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
+  { label: "LLM Integration", href: "/services/llm-integration" },
+  { label: "Intelligent Automation", href: "/services/intelligent-automation" },
+  { label: "Software Product Development", href: "/services/software-product-development" },
+  { label: "Digital Transformation", href: "/services/digital-transformation" },
+  { label: "Cyber Security", href: "/services/cyber-security" },
+  { label: "e-Governance", href: "/services/e-governance" },
 ];
 
 export const productLinks = [
-  { label: "AyushCare", tag: "Health", tone: "mint" },
-  { label: "WorkFusion HRMS", tag: "HR", tone: "lavender" },
-  { label: "DMS", tag: "Docs", tone: "cyan" },
+  { label: "WorkFusion HRMS", href: "/products/workfusion-hrms", tag: "HR", tone: "lavender" },
+  { label: "Vaarta", href: "/products/vaarta", tag: "Comms", tone: "mint" },
+  { label: "DMS", href: "/products/dms", tag: "Docs", tone: "cyan" },
+  { label: "Mini ERP", href: "/products/mini-erp", tag: "ERP", tone: "periwinkle" },
 ] as const;
 
 export const nav: NavItem[] = [
   { label: "Home", href: routes.home },
   { label: "About", href: routes.about },
-  { label: "Services", href: routes.services, children: services.map((label) => ({ label, href: routes.services })) },
-  { label: "Products", href: routes.products, children: productLinks.map((p) => ({ label: p.label, href: routes.products })) },
+  { label: "Services", href: routes.services, children: services },
+  { label: "Products", href: routes.products, children: productLinks.map(({ label, href }) => ({ label, href })) },
   { label: "Blog", href: routes.blog },
 ];
 
 export const hero = {
-  eyebrow: "Making your life easier",
-  title: ["Applied AI, delivered", "with evidence — not", "just demonstrations."],
-  body: "AI Lab India designs, builds and operates production AI systems across eight industries — routed to the right model for the job, delivered through a method that proves value before it scales.",
+  eyebrow: "Applied AI Lab · Pune, India",
+  title: ["Applied AI, delivered with evidence —", "not just demonstrations."],
+  body: "Metamind Systems designs, builds and runs production AI for government, healthcare and enterprise across nine industries. Every task goes to the right model, whether global, Indian sovereign or self-hosted, and every pilot is measured against a baseline before it scales.",
   primary: { label: "Explore Our Solutions", href: routes.services },
   secondary: { label: "Talk to Our Experts", href: routes.contact },
+  cards: [
+    { key: "ml", title: "Machine Learning", note: "Predictive models" },
+    { key: "health", title: "Healthcare AI", note: "Clinical insights & triage" },
+    { key: "data", title: "Data Engineering", note: "Pipelines at scale" },
+  ] as const,
 };
 
 export const impact = {
   title: "Innovation Meets Intelligence",
   subtitle: "Engineered for impact",
   stats: [
-    { value: "6", label: "Industries", note: "we serve" },
+    { value: "9", label: "Industries", note: "we serve" },
     { value: "3", label: "AI model tiers", note: "one method" },
     { value: "5", label: "Delivery stages", note: "evidence before scale" },
-    { value: "3", label: "AI products", note: "AyushCare · HRMS · DMS" },
+    { value: "3", label: "AI products", note: "AyushCare · WorkFusion HRMS · DMS" },
   ],
 };
 
 export const industries = [
-  { slug: "healthcare", title: "Healthcare", body: "Clinical decision support, medical imaging and patient-flow AI built for accuracy and compliance.", alt: "Clinician holding a smartphone" },
-  { slug: "fintech", title: "FinTech & BFSI", body: "Fraud detection, credit scoring and intelligent KYC that cut risk while speeding up decisions.", alt: "Financial candlestick chart on a dark screen" },
-  { slug: "cybersecurity", title: "Cybersecurity", body: "AI-driven threat detection and anomaly monitoring that protect your systems, data and users.", alt: "Close-up of a glowing circuit board" },
-  { slug: "manufacturing", title: "Engineering & Industrial AI", body: "Predictive maintenance, visual quality inspection and process optimisation on the factory floor.", alt: "Engineer working with industrial equipment" },
-  { slug: "agritech", title: "AgriTech", body: "Crop-health analytics, yield forecasting and advisory AI that reach farmers in their own language.", alt: "Farm field" },
-  { slug: "government", title: "Government & Public Sector", body: "Sovereign, multilingual AI for citizen services and defence-adjacent work, deployable air-gapped.", alt: "Government building" },
-  { slug: "retail", title: "Retail & E-commerce", body: "Demand forecasting, personalised recommendations and conversational commerce that lift revenue.", alt: "Retail shopping scene" },
+  { slug: "healthcare", title: "Healthcare", body: "AI-assisted triage, clinical summaries and connected care, built with doctor-in-the-loop safeguards and India’s digital health standards.", alt: "Clinician holding a smartphone" },
+  { slug: "fintech", title: "FinTech & BFSI", body: "Fraud detection, document-heavy KYC and credit analytics that cut risk and speed up decisions, with audit trails regulators can follow.", alt: "Financial candlestick chart on a dark screen" },
+  { slug: "cybersecurity", title: "Cybersecurity", body: "AI-driven threat monitoring, phishing and fake-website detection, and anomaly alerts that protect your systems, data and users.", alt: "Close-up of a glowing circuit board" },
+  { slug: "manufacturing", title: "Engineering & Industrial AI", body: "Predictive maintenance, visual quality inspection and process optimisation for plants, utilities and manufacturing.", alt: "Engineer working with industrial equipment" },
+  { slug: "agritech", title: "AgriTech", body: "Crop-health analytics, yield forecasting and advisory assistants that speak to farmers in their own language.", alt: "Farm field" },
+  { slug: "government", title: "Government & Public Sector", body: "Sovereign, multilingual AI for citizen services, records and large public events, deployable fully air-gapped.", alt: "Government building" },
+  { slug: "retail", title: "Retail & E-commerce", body: "Demand forecasting, personalised recommendations and conversational commerce that lift conversion and cut stock-outs.", alt: "Retail shopping scene" },
   { slug: "logistics", title: "Logistics & Supply Chain", body: "Route optimisation, warehouse vision and inventory intelligence for faster, leaner operations.", alt: "Warehouse and logistics operations" },
-  { slug: "education", title: "Education & EdTech", body: "Adaptive learning, AI tutors and assessment analytics that personalise every learner’s journey.", alt: "Student learning with a laptop" },
+  { slug: "education", title: "Education & EdTech", body: "Adaptive learning, AI tutors, assessment analytics and Gen AI training that personalise every learner’s journey.", alt: "Student learning with a laptop" },
 ];
 
 export const whyTiles = [
-  { icon: "why-applied", title: "Applied, not theoretical", body: "Every engagement runs on evidence, not demos — a pilot earns the right to scale." },
-  { icon: "why-model-agnostic", title: "Model-agnostic by design", body: "Each task is routed to the right model: global frontier, Indian sovereign or self-hosted." },
-  { icon: "why-india-first", title: "India-first, world-ready", body: "Built on India’s sovereign AI ecosystem, delivered with global discipline." },
-  { icon: "why-fast-launches", title: "Fast launches", body: "Certified AI engineers take you from discovery workshop to production launch." },
+  { icon: "why-applied", title: "Applied, not theoretical", body: "Every engagement starts with a baseline and a time-boxed pilot. If the pilot doesn’t beat the baseline, we tell you before you spend more." },
+  { icon: "why-model-agnostic", title: "Model-agnostic by design", body: "We aren’t tied to any one AI vendor. Each task goes to a global, Indian sovereign or self-hosted model, based on accuracy, cost and where your data is allowed to go." },
+  { icon: "why-india-first", title: "India-first, world-ready", body: "Built for Indian languages, Indian data laws and Indian public systems, and delivered with global discipline from offices in Pune and Texas." },
+  { icon: "why-fast-launches", title: "Fast, governed launches", body: "Our AI-assisted engineering process takes you from discovery workshop to production quickly, with a review at every stage." },
 ];
 
 export const ribbons = {
@@ -86,6 +97,7 @@ export const ribbons = {
     { icon: "ribbon-sovereign-ai", label: "Sovereign AI" },
     { icon: "ribbon-document-ai", label: "Document AI" },
     { icon: "ribbon-generative-ai", label: "Generative AI" },
+    { icon: "ribbon-e-governance", label: "e-Governance" },
   ],
   front: [
     { icon: "ribbon-machine-learning", label: "Machine Learning" },
@@ -93,6 +105,7 @@ export const ribbons = {
     { icon: "ribbon-intelligent-automation", label: "Intelligent Automation" },
     { icon: "ribbon-computer-vision", label: "Computer Vision" },
     { icon: "ribbon-data-engineering", label: "Data Engineering" },
+    { icon: "ribbon-indian-language-ai", label: "Indian Language AI" },
   ],
 };
 
@@ -100,19 +113,19 @@ export const tiers = [
   {
     n: "01", tier: "Tier 1", title: "Global Frontier", icon: "tier-global", dark: false,
     providers: ["Anthropic", "OpenAI", "Google"],
-    body: "Accessed via cloud marketplace for unclassified, enterprise-grade work.",
-    bestFor: ["Cloud marketplace", "Enterprise-grade", "Unclassified data"],
+    body: "The most capable models available, accessed through enterprise cloud platforms. Best for complex reasoning and analysis on non-sensitive data.",
+    bestFor: ["Enterprise workloads", "Unclassified data", "Complex reasoning"],
   },
   {
     n: "02", tier: "Tier 2", title: "Indian Sovereign", icon: "tier-sovereign", dark: true, badge: "Our default",
     providers: ["BharatGen", "Sarvam"],
-    body: "Our default for government, multilingual and defence-adjacent work.",
-    bestFor: ["Government", "Multilingual", "Defence-adjacent"],
+    body: "Built in India for Indian languages, with data kept in the country. Our default for government, citizen-facing and multilingual work.",
+    bestFor: ["Government", "Indian languages", "Data in India"],
   },
   {
     n: "03", tier: "Tier 3", title: "Open-Weight", icon: "tier-open-weight", dark: false,
     providers: ["Self-hosted models"],
-    body: "Air-gapped, classified-ready deployment where no external call is acceptable.",
+    body: "Runs entirely inside your network, with no call to any outside service. For confidential, classified-ready and defence-adjacent work.",
     bestFor: ["Air-gapped", "Classified-ready", "No external calls"],
   },
 ];
@@ -125,20 +138,33 @@ export const aboutFeatures = [
 ];
 
 export const products = [
-  { key: "ayushcare", name: "AyushCare", icon: "product-ayushcare", spark: "spark-green", tag: "Healthcare", feature: "AI-assisted care", tone: "mint", body: "AI health platform connecting patients, doctors, AYUSH practitioners, labs, pharmacies and hospitals." },
-  { key: "hrms", name: "WorkFusion HRMS", icon: "product-hrms", spark: "spark-violet", tag: "HR & Workforce", feature: "AI workforce insights", tone: "lavender", body: "People, attendance, payroll and performance in one platform." },
-  { key: "dms", name: "DMS", icon: "product-dms", spark: "spark-cyan", tag: "Document Management", feature: "AI search & auto-tagging", tone: "cyan", body: "Capture, organise and find any document in seconds." },
+  { key: "hrms", href: "/products/workfusion-hrms", name: "WorkFusion HRMS", icon: "product-hrms", spark: "spark-violet", tag: "HR & Workforce", feature: "Smart attendance", tone: "lavender", body: "Attendance, leave, timelogs and payslips in one configurable HR platform, with face and location-based attendance on mobile." },
+  { key: "vaarta", href: "/products/vaarta", name: "Vaarta", icon: "product-vaarta", spark: "spark-green", tag: "Secure Communication", feature: "Private by design", tone: "mint", body: "Audio calls, video calls and chat in one app for desktop and mobile. Vaarta runs on your own server, so your organisation’s conversations stay under your control." },
+  { key: "dms", href: "/products/dms", name: "DMS", icon: "product-dms", spark: "spark-cyan", tag: "Document Management", feature: "Smart search & tagging", tone: "cyan", body: "Capture, classify and find any document in seconds, in a secure, compliant repository." },
+  { key: "miniErp", href: "/products/mini-erp", name: "Mini ERP", icon: "product-mini-erp", spark: "spark-periwinkle", tag: "Business Operations", feature: "All-in-one suite", tone: "periwinkle", body: "HRMS, project management and secure communication combined into one integrated ERP for growing teams, deployable on your own server." },
 ] as const;
 
 export const capabilities = [
-  { n: "01", title: "Applied R&D", art: "capability-applied-rd", body: "Turning foundation models into vertical-specific, evidence-tested capability: fine-tuning, retrieval and agentic layers, evaluation harnesses, domain guardrails.", chips: ["Fine-tuning", "Retrieval (RAG)", "Agentic layers", "Evaluation", "Guardrails"], artAlt: "Diagram of an AI stack: foundation model, fine-tuning, retrieval and agentic layer, with guardrails and evaluation" },
-  { n: "02", title: "Vertical Delivery", art: "capability-vertical-delivery", body: "Dedicated delivery pods pair domain specialists with engineers, using one shared method across every industry we serve.", chips: ["Delivery pods", "Domain specialists", "AI engineers", "One shared method"], artAlt: "Diagram of a delivery pod linking domain specialists with engineers" },
-  { n: "03", title: "Platform & Governance", art: "capability-platform-governance", body: "A reusable evaluation harness, monitoring and renewal engine, plus India-governed oversight — so capability compounds instead of resetting each time.", chips: ["Evaluation harness", "Monitoring", "Renewal engine", "India-governed"], artAlt: "Chart of an evaluation score rising over time under monitoring" },
+  { n: "01", title: "Applied R&D", art: "capability-applied-rd", body: "We turn general-purpose AI models into dependable tools for one industry and one job: fine-tuning on your domain, connecting models to your own documents and data, building AI agents, and setting the guardrails and tests that keep answers accurate and safe.", chips: ["Fine-tuning", "Retrieval (RAG)", "AI agents", "Evaluation", "Guardrails"], artAlt: "Diagram of an AI stack: foundation model, fine-tuning, retrieval and agentic layer, with guardrails and evaluation" },
+  { n: "02", title: "Vertical Delivery", art: "capability-vertical-delivery", body: "Each project is run by a small team that pairs a domain specialist with AI engineers. Every team follows the same proven method, so quality doesn’t depend on which industry you are in.", chips: ["Delivery teams", "Domain specialists", "AI engineers", "One shared method"], artAlt: "Diagram of a delivery pod linking domain specialists with engineers" },
+  { n: "03", title: "Platform & Governance", art: "capability-platform-governance", body: "AI quality slips unless someone watches it. Every deployment gets a reusable test suite, live monitoring and re-tuning when results drift, with oversight governed in India.", chips: ["Evaluation suite", "Monitoring", "Re-tuning", "India-governed"], artAlt: "Chart of an evaluation score rising over time under monitoring" },
 ];
+
+export const trackRecord = {
+  /** `tags` are highlights picked out of each card's own text, not extra claims. */
+  cards: [
+    { key: "mou", title: "BEL – Persistent – Metamind MoU", tags: ["Defence", "Healthcare", "Telecom", "Energy", "Smart cities"], body: "A three-way MoU with Bharat Electronics Limited and Persistent Systems to build AI, data analytics, machine learning and cyber security solutions for defence, healthcare, telecom, energy and smart cities, for India, the US and Latin America." },
+    { key: "training", title: "Gen AI Skills training for BEL", tags: ["Bengaluru", "Ghaziabad"], body: "We designed and delivered a Gen AI Skills training programme for BEL employees across functions, in Bengaluru and Ghaziabad." },
+    { key: "kumbh", title: "Prayagraj Maha Kumbh 2025", tags: ["Cyber threat monitoring", "AI face matching", "Multilingual support"], body: "Digital solutions for one of the world’s largest gatherings: cyber threat monitoring, a digital lost-and-found system with AI face matching and multilingual support, and ICT-based sanitation and tentage monitoring." },
+    { key: "land", title: "E-Mahabhoomi, Government of Maharashtra", tags: ["Land records", "Digitisation"], body: "Land records digitisation for the Government of Maharashtra, executed together with our sister concern." },
+  ] as const,
+  /** Names only, as supplied. No logo files have been provided. */
+  clients: ["BEL", "Persistent Systems", "Government of Maharashtra", "Government of Delhi", "Kumbh Prayagraj 2025", "Samarthgad Foundation & Schools"],
+};
 
 /** Figma placeholders. Rendered only in draft preview (see src/lib/flags.ts). */
 export const testimonials = {
-  featured: { quote: "[Client quote — two or three lines on the outcome Metamind delivered: what changed, how fast, and why it mattered to the team.]", name: "[Client name]", role: "[Role, Company]", initials: "CN", project: "[Project / product]" },
+  featured: { quote: "[Client quote — two or three lines on the outcome Metamind Systems delivered: what changed, how fast, and why it mattered to the team.]", name: "[Client name]", role: "[Role, Company]", initials: "CN", project: "[Project / product]" },
   cards: [
     { quote: "[Short client quote — one or two lines about results or the working experience.]", name: "[Client name]", role: "[Role, Company]", initials: "CN", tone: "brand" },
     { quote: "[Short client quote — one or two lines about results or the working experience.]", name: "[Client name]", role: "[Role, Company]", initials: "CN", tone: "violet" },
@@ -147,15 +173,17 @@ export const testimonials = {
 };
 
 export const faqs = [
-  { q: "What AI and data analytics solutions do you offer?", a: "We work across machine learning, LLM integration, computer vision, intelligent automation and data engineering — shaped around your business and industry-specific requirements." },
-  { q: "Can you build custom software products?", a: "Yes. Alongside custom solutions, we build and run our own AI-powered products — AyushCare for digital health, WorkFusion HRMS and our DMS for document management." },
-  { q: "Which industries do you serve?", a: "Healthcare, FinTech & BFSI, cybersecurity, engineering & industrial, agritech, government, retail & e-commerce, logistics and education." },
-  { q: "Which AI models do you use?", a: "We are model-agnostic. Each task is routed to the right tier — global frontier, Indian sovereign, or self-hosted open-weight — instead of betting your data on one vendor." },
-  { q: "How do you keep our data secure?", a: "Sensitive work can run on Indian sovereign models or fully self-hosted, air-gapped deployments where no external call is acceptable, with India-governed oversight." },
-  { q: "How do we start a project?", a: "Every engagement follows one method: teach, baseline, pilot, evidence, then scale. A pilot earns the right to grow — or we say so honestly." },
+  { q: "What AI and data analytics solutions do you offer?", a: "We build machine learning models, LLM-based assistants and AI agents, document AI, computer vision, intelligent automation and the data pipelines behind them. Common examples are document search, multilingual assistants, fraud and anomaly detection, forecasting and AI-assisted healthcare triage, each shaped around your industry, data and compliance needs." },
+  { q: "Can you build custom software products?", a: "Yes. Custom software is where Metamind Systems started: web and mobile applications, SaaS platforms, e-commerce and e-governance systems. Today we build most products in Python with AI built in from the start, and we can also build on our own products, WorkFusion HRMS and DMS, when that is faster for you." },
+  { q: "Which industries do you serve?", a: "Healthcare, FinTech and BFSI, cybersecurity, engineering and industrial, agriculture, government and public sector, retail and e-commerce, logistics, and education. Our deepest experience is in government and public-sector work, including with the Government of Maharashtra and in partnership with BEL." },
+  { q: "Which AI models do you use?", a: "We use three tiers: global frontier models (such as Anthropic, OpenAI and Google), Indian sovereign models (such as BharatGen and Sarvam), and open-weight models hosted on your own servers. We choose per task based on accuracy, cost, language and where your data may go. For government and multilingual work, Indian sovereign models are our default." },
+  { q: "How do you keep our data secure?", a: "You decide where your data may go, and we design within that boundary. For sensitive work we run models on-premise or fully air-gapped, so no data leaves your network. We follow India’s Digital Personal Data Protection Act, use role-based access and audit logs, and keep data in India where required." },
+  { q: "How do we start a project?", a: "With a discovery workshop. We agree one problem worth solving and how to measure it, record today’s baseline and run a short pilot. You see the results against the baseline before deciding whether to scale." },
+  { q: "Can you run AI on our own servers without the internet?", a: "Yes. Using open-weight models, we can deploy AI entirely inside your data centre or on an air-gapped network, with no calls to any outside service." },
+  { q: "Do you work with clients outside India?", a: "Yes. Our office in Texas supports clients in North America, and our MoU with BEL and Persistent Systems also covers Latin America." },
 ];
 
-export const interests = ["AI solution", "AyushCare", "WorkFusion HRMS", "DMS"];
+export const interests = ["AI solution", "WorkFusion HRMS", "Vaarta", "DMS", "Mini ERP", "e-Governance project", "AI training for teams", "Partnership", "Careers"];
 
 export const nextSteps = ["Discovery workshop", "Baseline & pilot", "Evidence, then scale"];
 
@@ -163,7 +191,7 @@ export const nextSteps = ["Discovery workshop", "Baseline & pilot", "Evidence, t
 export const posts = {
   featured: { title: "What Makes a Great AI Partner? 7 Questions to Ask", date: "Apr 27, 2026", iso: "2026-04-27", tag: "AI Productivity", image: "/assets/insights/featured.jpg", alt: "Team members joining hands" },
   more: [
-    { title: "LLM FAQs: Insights from Metamind Engineers", date: "Apr 27, 2026", iso: "2026-04-27", tag: "AI Solutions", image: "/assets/insights/post-llm-faqs.jpg", alt: "Engineer working at a laptop in an office" },
+    { title: "LLM FAQs: Insights from Metamind Systems Engineers", date: "Apr 27, 2026", iso: "2026-04-27", tag: "AI Solutions", image: "/assets/insights/post-llm-faqs.jpg", alt: "Engineer working at a laptop in an office" },
     { title: "How AI Agents Boost Customer Support ROI", date: "Apr 27, 2026", iso: "2026-04-27", tag: "AI Agents", image: "/assets/insights/post-ai-agents.jpg", alt: "Person using a laptop" },
   ],
 };
@@ -171,8 +199,8 @@ export const posts = {
 export const contact = {
   phone: { label: "+91 20 26059659", href: "tel:+912026059659" },
   email: { label: "info@metamindsystem.com", href: "mailto:info@metamindsystem.com" },
-  india: "Kothrud, Pune – 411038",
-  usa: "TX, USA",
+  india: "Govind, Plot No. 7C, Sr. No. 91/1, Lane No. 13D, Shree Ganesh Krupa Society, Kothrud, Pune, Maharashtra 411038, India",
+  usa: "Texas, USA",
 };
 
 /** Social profile URLs are unconfirmed (owner decision). Icons render only when a URL is set. */
@@ -182,12 +210,12 @@ export const social: { linkedin: string | null; instagram: string | null } = {
 };
 
 export const footer = {
-  blurb: "Metamind Systems Pvt. Ltd. is an IT company building AI-powered products and custom solutions that help businesses work smarter.",
+  blurb: "Metamind Systems Pvt. Ltd. is a Pune-based applied AI company building AI-powered products, custom software and e-governance solutions for government, PSUs and enterprises.",
+  tagline: "Imagine · Inspire · Innovate",
   company: [
     { label: "About Us", href: routes.about },
-    { label: "Careers", href: null },
-    { label: "Team", href: null },
-    { label: "Blog", href: routes.blog },
+    { label: "Team", href: routes.team },
+    { label: "Careers", href: routes.careers },
     { label: "Contact Us", href: routes.contact },
   ],
   copyright: "© 2026 Metamind Systems Private Limited. All rights reserved.",

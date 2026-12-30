@@ -41,12 +41,13 @@ export function MotionToggle() {
     <button
       type="button"
       onClick={() => setMotionPaused(!paused)}
-      className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-white/20 bg-navy/80 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(4,7,26,0.35)] backdrop-blur-md transition-colors hover:bg-navy motion-reduce:hidden"
+      className="group fixed bottom-4 left-4 z-40 flex min-h-[34px] min-w-[34px] items-center justify-center gap-2 rounded-full border border-white/20 bg-navy/80 px-2.5 py-2 lg:tall:px-3.5 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(4,7,26,0.35)] backdrop-blur-md transition-colors hover:bg-navy motion-reduce:hidden"
     >
       <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
         {paused ? <path d="M3 1.5v9l7.5-4.5z" /> : <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" />}
       </svg>
-      {paused ? "Play animations" : "Pause animations"}
+      {/* Icon only on phones, tablets and short laptops, where the label would cover the stats strip. It opens on hover and keyboard focus. */}
+      <span className="max-lg:sr-only short:sr-only group-hover:not-sr-only group-focus-visible:not-sr-only">{paused ? "Play animations" : "Pause animations"}</span>
     </button>
   );
 }
@@ -241,15 +242,6 @@ export function ModelRouterFlow() {
           <animate attributeName="x" dur="2.6s" repeatCount="indefinite" values="58;476" />
         </rect>
       </g>
-    </svg>
-  );
-}
-
-/** Pulse over the "● Live" dot inside vitals-preview.svg (214×130). */
-export function VitalsLiveOverlay() {
-  return (
-    <svg aria-hidden viewBox="0 0 214 130" className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden">
-      <circle cx="161.5" cy="20" r="2.6" fill="#34e3b0" className="origin-center animate-live-pulse [transform-box:fill-box]" />
     </svg>
   );
 }

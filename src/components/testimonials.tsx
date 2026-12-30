@@ -26,7 +26,7 @@ export function Testimonials() {
             <Eyebrow>Testimonials</Eyebrow>
             <SplitHeading id="testimonials-title" first="Trusted by Teams" second="Building With AI" tone="dark" className="mt-[13px]" />
             <p className="mt-[22px] max-w-[420px] font-body text-[17px] leading-7 text-on-dark">
-              Outcomes from organisations running Metamind’s AI products and custom solutions — in their own words.
+              Outcomes from organisations running Metamind Systems’ AI products and custom solutions — in their own words.
             </p>
             <div className="mt-10 flex items-center gap-3.5">
               <button type="button" aria-label="Previous testimonial" onClick={() => setIndex((i) => (i + total - 1) % total)} className="rounded-full">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { routes, tiers } from "@/content/site";
 import { Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
@@ -7,17 +8,17 @@ export function ModelTiers() {
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
-            <SectionChip large>Who we work with</SectionChip>
+            <SectionChip large>How we choose models</SectionChip>
             <SplitHeading id="tiers-title" first="Three Model Tiers," second="One Delivery Method" className="mt-4" />
           </div>
           <div className="lg:pt-20">
             <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
-              We route every task to the right model — global frontier, Indian sovereign, or self-hosted open-weight — instead of betting your data on one vendor.
+              We route every task to the right model instead of betting your data on one vendor. You decide where your data may go; we pick the best model within that boundary.
             </p>
-            <a href={routes.contact} className="group mt-[18px] flex w-fit items-center gap-2 text-[15px] leading-[normal] font-semibold text-brand hover:underline">
+            <Link href={routes.contact} className="group mt-[18px] flex w-fit items-center gap-2 text-[15px] leading-[normal] font-semibold text-brand hover:underline">
               Not sure which tier fits? Talk to our experts
               <Icon name="arrow-right-blue" size={[13, 10]} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -25,7 +26,7 @@ export function ModelTiers() {
           {tiers.map((t) => (
             <li
               key={t.n}
-              className={`group/tier relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 xl:h-[480px] ${t.dark ? "transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(46,75,255,0.4)] motion-reduce:hover:translate-y-0" : hoverLiftLight} ${
+              className={`group/tier relative isolate overflow-hidden rounded-[28px] border-[1.5px] p-8 xl:min-h-[480px] ${t.dark ? "transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] [will-change:translate] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(46,75,255,0.4)] motion-reduce:hover:translate-y-0" : hoverLiftLight} ${
                 t.dark ? "border-brand/50 bg-ink shadow-[0_24px_48px_rgba(46,75,255,0.28)]" : "border-line bg-white shadow-[0_12px_32px_rgba(11,21,48,0.06)]"
               }`}
             >

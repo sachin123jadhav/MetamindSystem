@@ -7,6 +7,9 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 - "no-bg" means the layer's frosted-glass background was left out of the SVG and is drawn in CSS instead (real `backdrop-filter` blur can't live inside an SVG image).
 - The hero sparkles are drawn in code (`hero-sparkles.tsx`) from the three variants of the "Hero Sparkles (hover)" component, so they can animate.
 - No temporary Figma URLs are used anywhere.
+- Two icons are not from Figma: `ribbon-indian-language-ai.svg` and `ribbon-e-governance.svg` (40x40), drawn in the ribbon set's style on 2026-12-30 for the two tags added by the content document.
+- Three more icons are not from Figma: `product-vaarta.svg` and `product-mini-erp.svg` (48x48) and `spark-periwinkle.svg` (10x10), drawn in the product set's style on 2026-12-30.
+- The hero video and still image were edited on 2026-12-30: the cards drawn into it were removed (see `owner-decisions.md`), so they are no longer byte-identical to the Figma fill.
 
 | Figma node | Layer | Local file | Format | Size (px) | Notes | Bytes |
 |---|---|---|---|---|---|---|
@@ -14,7 +17,7 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `2240:1986` | Logo (original) | `public/assets/brand/logo.svg` | SVG | 210x60 |  | 43379 |
 | — (owner file `PRINTMEDIA/LOGO.svg`, CorelDRAW 2021) | Logo (print master, full colour), used in the header since 2026-12-22 | `public/assets/brand/logo-print.svg` | SVG | 7906.69x2271.26 viewBox |  | 35712 |
 | — (derived 2026-12-22) | Nav chevron and search icon, dark variants for the white header | `public/assets/icons/nav-chevron-dark.svg`, `public/assets/icons/search-dark.svg` | SVG | 8x4, 52x52 |  | — |
-| `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop) | `public/assets/hero/hero-ai-core.webm` | WebM (VP9) | 1920x832, 10 s, 150 frames | The paint's `animatedImage` GIF (5.4 MB), re-encoded to VP9 at 1.2 Mbps with exact per-frame timing and the colour range written into the file. Desktop only | 1530827 |
+| `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop), edited 2026-12-30, see note above | `public/assets/hero/hero-ai-core-bg.webm` | WebM (VP9) | 1920x832, 10 s, 150 frames | The paint's `animatedImage` GIF (5.4 MB), re-encoded to VP9 at 1.2 Mbps with exact per-frame timing and the colour range written into the file. Desktop only | 901494 |
 | `2221:1257` | Backdrop | `public/assets/sections/why-backdrop.svg` | SVG | 1920x890 |  | 79130 |
 | `2240:1473` | Backdrop | `public/assets/sections/about-backdrop.svg` | SVG | 1920x790 |  | 658 |
 | `2240:1663` | Backdrop | `public/assets/sections/testimonials-backdrop.svg` | SVG | 1920x940 |  | 658 |
@@ -22,7 +25,6 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `2240:1567` | Illustration | `public/assets/sections/capability-applied-rd.svg` | SVG | 384x210 |  | 34763 |
 | `2240:1598` | Illustration | `public/assets/sections/capability-vertical-delivery.svg` | SVG | 384x210 |  | 27675 |
 | `2240:1630` | Illustration | `public/assets/sections/capability-platform-governance.svg` | SVG | 384x210 |  | 29509 |
-| `2240:1519` | Vitals preview | `public/assets/sections/vitals-preview.svg` | SVG | 214x130 |  | 19390 |
 | `2214:66` | SVG | `public/assets/icons/arrow-up-right-sm.svg` | SVG | 14x14 |  | 590 |
 | `2214:70` | SVG | `public/assets/icons/arrow-right-sm.svg` | SVG | 14x14 |  | 594 |
 | `2221:1118` | Carousel / Prev | `public/assets/icons/carousel-prev.svg` | SVG | 60x60 |  | 1518 |
@@ -61,7 +63,6 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `2240:1487` | icon | `public/assets/icons/feature-realtime.svg` | SVG | 30x30 |  | 1596 |
 | `2240:1491` | icon | `public/assets/icons/feature-automation.svg` | SVG | 30x30 |  | 2220 |
 | `2240:1495` | icon | `public/assets/icons/feature-secure.svg` | SVG | 30x30 |  | 1579 |
-| `2240:1508` | icon | `public/assets/icons/product-ayushcare.svg` | SVG | 48x48 |  | 2611 |
 | `2240:1531` | icon | `public/assets/icons/product-hrms.svg` | SVG | 48x48 |  | 2523 |
 | `2240:1545` | icon | `public/assets/icons/product-dms.svg` | SVG | 48x48 |  | 1980 |
 | `2240:1510` | Arrow | `public/assets/icons/product-arrow.svg` | SVG | 40x40 |  | 1410 |
@@ -93,7 +94,7 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `2221:1209` | Icon | `public/assets/industries/icon-retail.svg` | SVG | 56x56 | no-bg | 2696 |
 | `2221:1222` | Icon | `public/assets/industries/icon-logistics.svg` | SVG | 56x56 | no-bg | 2551 |
 | `2221:1236` | Icon | `public/assets/industries/icon-education.svg` | SVG | 56x56 | no-bg | 2052 |
-| `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop, 1920x832) | `public/assets/hero/hero-ai-core.png` | PNG | — | image c8196cee21 | 280614 |
+| `2214:982` | AI Hero Video – vector + Healthcare AI (GIF loop, 1920x832), edited 2026-12-30, see note above | `public/assets/hero/hero-ai-core-bg.png` | PNG | — | image c8196cee21 | 168518 |
 | `2221:1124` | 01 Healthcare | `public/assets/industries/healthcare.jpg` | JPG | — | image bf7c8f3703 | 101205 |
 | `2221:1136` | 02 FinTech | `public/assets/industries/fintech.jpg` | JPG | — | image e30e00e614 | 77501 |
 | `2221:1149` | 03 Cybersecurity | `public/assets/industries/cybersecurity.jpg` | JPG | — | image 888a9d57d4 | 209479 |

@@ -79,7 +79,7 @@ export function IndustriesCarousel() {
               <span className="-mt-1.5 block font-accent font-medium tracking-normal text-indigo italic">Delivered With Evidence</span>
             </h2>
             <p className="mt-7 max-w-[600px] font-body text-[17px] leading-[1.6] text-muted">
-              Production AI systems across the sectors where accuracy, compliance and scale matter most.
+              Production AI for the sectors where accuracy, compliance and scale matter most, shaped by domain experts and measured against real outcomes.
             </p>
           </div>
           <div className="flex gap-3.5">
