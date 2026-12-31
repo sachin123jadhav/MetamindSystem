@@ -4,7 +4,7 @@
  * Never answers prices, integrations or anything else the site does not state; it points to the team instead.
  */
 import { industriesOverview, industryPages } from "@/content/industries";
-import { aboutPage, board, careersPage, kumbhPage, productPages, servicePages, teamPage } from "@/content/pages";
+import { aboutPage, board, careersPage, kumbhPage, landRecordsPage, productPages, servicePages, teamPage } from "@/content/pages";
 import { contact, customers, faqs, hero, industries, partnership, products, routes, services, tiers, trackRecord } from "@/content/site";
 import { workfusion } from "@/content/workfusion";
 
@@ -20,7 +20,7 @@ const hrms = { label: "WorkFusion HRMS page", href: "/products/workfusion-hrms" 
 export const starters = ["What services do you offer?", "Tell me about your products", "Which industries do you serve?", "Where are your offices?"] as const;
 
 /** Words for each service, industry and product beyond those in its own name. */
-const serviceKeys = ["ai artificial intelligence machine learning ml predictive forecasting computer vision model", "llm rag chatbot assistant agent gpt language model", "automation workflow rpa process document extraction", "software custom web website mobile app application saas development develop build ecommerce", "digital transformation legacy migration cloud modernise", "cyber security cybersecurity threat phishing siem", "egovernance governance citizen portal land records gis"];
+const serviceKeys = ["ai artificial intelligence machine learning ml predictive forecasting computer vision model", "llm rag chatbot assistant agent gpt language model", "automation workflow rpa process document extraction", "software custom web website mobile app application saas development develop build ecommerce", "digital transformation legacy migration cloud modernise", "cyber security cybersecurity threat phishing siem", "egovernance governance citizen portal"];
 const industryKeys: Record<(typeof industries)[number]["slug"], string> = {
   healthcare: "healthcare health hospital doctor clinic medical patient",
   fintech: "fintech bfsi bank banking finance financial insurance kyc fraud",
@@ -46,7 +46,8 @@ const entries: Entry[] = [
   { title: "Customers", keys: "customer client customers clients worked association", topic: "company", text: "Some of our customers and associations:", points: customers.list.map((c) => c.name), links: [{ label: "About us", href: routes.about }], next: ["What did you do for Kumbh 2025?", "Tell me about the BEL MoU"] },
   { title: "BEL and Persistent MoU", keys: "bel bharat electronics persistent mou partnership partner defence", topic: "company", text: partnership.body, links: [{ label: "About us", href: routes.about }] },
   { title: "Maha Kumbh 2025", keys: "kumbh mahakumbh prayagraj lost found sanitation pilgrim", topic: "company", text: trackRecord.cards.find((c) => c.key === "kumbh")!.body, points: ["Cyber threat mitigation", kumbhPage.sanitation.title.join(" "), kumbhPage.lostFound.title.join(" ")], links: [{ label: "Kumbh 2025 page", href: routes.kumbh }] },
-  { title: "Past projects", keys: "project projects portfolio case study track record experience mahabhoomi maharashtra land", topic: "company", text: "Highlights of our work:", points: trackRecord.cards.map((c) => `${c.title}: ${c.body}`) },
+  { title: "Digitisation of Land Records", keys: "land record mahabhoomi emahabhoomi maharashtra gis", topic: "company", text: landRecordsPage.body, points: landRecordsPage.goals.list.map((g) => `${g.title}: ${g.body}`), links: [{ label: "Land records page", href: routes.landRecords }] },
+  { title: "Past projects", keys: "project projects portfolio case study track record experience", topic: "company", text: "Highlights of our work:", points: trackRecord.cards.map((c) => `${c.title}: ${c.body}`) },
   { title: "Prices", keys: "price", topic: "price", text: "Prices aren’t listed on our website. Our team can give you a quote for what you need.", links: [talk, call, mail] },
   { title: "Book a demo", keys: "demo trial book presentation", topic: "contact", text: "You can book a product demo with our team from the contact page.", links: [{ label: "Book a demo", href: routes.contactForm }, call] },
   { title: "Brochure and video", keys: "brochure pdf video download", topic: "hrms", text: "The WorkFusion HRMS page has a product video and a brochure to download.", links: [{ label: "Watch the video", href: "/products/workfusion-hrms#demo" }] },
@@ -61,7 +62,7 @@ const entries: Entry[] = [
   { title: "All industries", keys: "industry sector serve", topic: "industries", text: "We serve nine industries:", points: industries.map((x) => x.title), links: [{ label: industriesOverview.seo.title.split(" | ")[0], href: routes.industries }], next: ["What do you do for healthcare?", "How do you help government?"] },
   ...industries.map((x): Entry => ({ title: x.title, keys: `${x.title} ${industryKeys[x.slug]}`, topic: "industries", text: x.body, points: industryPages[x.slug].useCases.map((u) => u.title), links: [{ label: `${x.title} page`, href: routes.industry(x.slug) }], next: ["Which other industries do you serve?", "How do we start a project?"] })),
 
-  { title: "All products", keys: "product", topic: "products", text: "We have four products:", points: products.map((p) => `${p.name}: ${p.body}`), links: products.map((p) => ({ label: p.name, href: p.href })), next: ["What can WorkFusion HRMS do?", "What is Vaarta?"] },
+  { title: "All products", keys: "product", topic: "products", text: "We have four products:", points: products.map((p) => `${p.name}: ${p.body}`), links: [{ label: "All products", href: routes.products }, ...products.map((p) => ({ label: p.name, href: p.href }))], next: ["What can WorkFusion HRMS do?", "What is Vaarta?"] },
   { title: "WorkFusion HRMS", keys: "workfusion hrms hr human resource", topic: "hrms", text: workfusion.body, points: workfusion.features.map((f) => f.title), links: [hrms, { label: "Watch the video", href: "/products/workfusion-hrms#demo" }], next: ["Is there a mobile app?", "How does face recognition work?", "Can managers approve from one place?"] },
   ...(["vaarta", "dms", "miniErp"] as const).map((k): Entry => ({ title: productPages[k].name, keys: `${productPages[k].name} ${productKeys[k]}`, topic: k, text: products.find((p) => p.key === k)!.body, points: productPages[k].features, links: [{ label: `${productPages[k].name} page`, href: products.find((p) => p.key === k)!.href }], next: ["How can I book a demo?", "What other products do you have?"] })),
   ...workfusion.features.map((f): Entry => ({ title: f.title, keys: `${f.key === "roles" ? "custom role permission" : f.tag} ${f.key === "geofence" ? "gps radius location" : ""} ${f.key === "time" ? "timesheet timer" : ""}`, topic: "hrms", text: f.body, points: f.points, links: [hrms] })),
@@ -80,7 +81,7 @@ const stem = (w: string) => (w.length > 4 ? w.replace(/ies$/, "y").replace(/(?<=
 const words = (text: string) =>
   text
     .toLowerCase()
-    .replace(/e-(governance|commerce)/g, "e$1")
+    .replace(/\be[- ](governance|commerce|mahabhoomi)/g, "e$1")
     .split(/[^a-z0-9]+/)
     .filter((w) => w && !stopWords.has(w))
     .map((w) => same[w] ?? same[stem(w)] ?? stem(w));

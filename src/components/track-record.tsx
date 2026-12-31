@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { trackRecord } from "@/content/site";
 import { SectionChip, SplitHeading, hoverLiftLight } from "./ui";
@@ -86,7 +87,12 @@ function RecordCard({ card }: { card: Card }) {
         </span>
         {dark && <PartnerLink />}
       </div>
-      <h3 className={`mt-6 font-heading font-bold ${dark ? "text-[26px] leading-[1.2] text-white sm:text-[32px]" : "text-2xl leading-[1.25] text-ink"} ${card.key === "land" ? "sm:max-w-[440px]" : ""}`}>{card.title}</h3>
+      <h3 className={`mt-6 font-heading font-bold ${dark ? "text-[26px] leading-[1.2] text-white sm:text-[32px]" : "text-2xl leading-[1.25] text-ink"} ${card.key === "land" ? "sm:max-w-[440px]" : ""}`}>
+        {/* The link covers the whole card. */}
+        <Link href={card.href} className={`after:absolute after:inset-0 after:rounded-[26px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
+          {card.title}
+        </Link>
+      </h3>
       <p className={`mt-3 mb-6 font-body text-base leading-[26px] ${dark ? "max-w-[600px] text-on-dark" : "text-muted"} ${card.key === "land" ? "sm:max-w-[400px]" : ""}`}>{card.body}</p>
       <ul aria-label={`${card.title} highlights`} className="mt-auto flex flex-wrap gap-2">
         {card.tags.map((tag) => (
@@ -95,6 +101,10 @@ function RecordCard({ card }: { card: Card }) {
           </li>
         ))}
       </ul>
+      <span aria-hidden className={`mt-6 flex items-center gap-2 text-[15px] font-semibold ${dark ? "text-cyan" : "text-brand"}`}>
+        Know More
+        <span className="transition-[translate] duration-300 group-hover/record:translate-x-1.5 motion-reduce:transition-none">→</span>
+      </span>
     </li>
   );
 }

@@ -121,6 +121,11 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `public/assets/customers/delhi.png` | Same, with a stray orange line in one corner removed |
 | `public/assets/customers/persistent.png` | The symbol cut from `partnership/logo-persistent.png` |
 
+## Land records (from metamindsystem.com, 2026-12-31, not from Figma)
+| Asset | Source on the live site |
+|---|---|
+| `public/assets/land-records/digital-mapping.jpg` | `Digitisation-of-Land-Records.7a7a58d0.jpg` from metamindsystem.com/digital-mapping, 1013x673, re-saved smaller |
+
 ## Kumbh 2025 (from metamindsystem.com, 2026-12-31, not from Figma)
 | Asset | Source on the live site |
 |---|---|

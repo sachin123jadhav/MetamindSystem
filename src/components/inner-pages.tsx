@@ -100,7 +100,7 @@ export function ProductPage({ page }: { page: ProductPageContent }) {
   const actions = secondary?.href ? [primary, { label: secondary.label, href: secondary.href }] : [primary];
   return (
     <>
-      <PageHero section="Products" name={page.name} title={page.title} tagline={page.tagline} body={page.body} icon={page.icon} actions={actions} />
+      <PageHero section="Products" sectionHref={routes.products} name={page.name} title={page.title} tagline={page.tagline} body={page.body} icon={page.icon} actions={actions} />
       <CardListSection id="features-title" heading={page.featuresHeading} items={page.features} />
       {page.trust && (
         <div className="bg-surface pb-8 lg:pb-12">

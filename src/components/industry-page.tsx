@@ -78,16 +78,19 @@ export function IndustryPage({ slug }: { slug: Slug }) {
             <SplitHeading id="record-title" first="From our" second="track record" />
             <ul className={`reveal mt-6 grid gap-5 lg:mt-8 ${records.length > 1 ? "lg:grid-cols-2" : ""}`}>
               {records.map((r) => (
-                <li key={r.key} className="relative isolate overflow-hidden rounded-[28px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
+                <li key={r.key} className={`group/record relative isolate flex flex-col overflow-hidden rounded-[28px] border-[1.5px] border-line bg-surface p-6 sm:p-8 ${hoverLiftLight}`}>
                   <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-[linear-gradient(180deg,var(--color-cyan),var(--color-brand),var(--color-violet))]" />
-                  <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink sm:text-2xl">{r.title}</h3>
-                  <p className="mt-3 max-w-[860px] font-body text-base leading-[26px] text-muted">{r.body}</p>
-                  {r.key === "kumbh" && (
-                    <Link href={routes.kumbh} className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-brand focus-visible:outline-brand! hover:underline">
-                      Read about Kumbh 2025
-                      <span aria-hidden>→</span>
+                  <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink sm:text-2xl">
+                    {/* The link covers the whole card. */}
+                    <Link href={r.href} className="after:absolute after:inset-0 after:rounded-[26px] focus-visible:outline-brand!">
+                      {r.title}
                     </Link>
-                  )}
+                  </h3>
+                  <p className="mt-3 max-w-[860px] font-body text-base leading-[26px] text-muted">{r.body}</p>
+                  <span aria-hidden className="mt-auto flex items-center gap-2 pt-5 text-[15px] font-semibold text-brand">
+                    Know More
+                    <span className="transition-[translate] duration-300 group-hover/record:translate-x-1.5 motion-reduce:transition-none">→</span>
+                  </span>
                 </li>
               ))}
             </ul>

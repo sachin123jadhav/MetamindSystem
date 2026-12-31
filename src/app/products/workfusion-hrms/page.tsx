@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { FooterSpacer, SplitHeading, hoverLiftDark, hoverLiftLight } from "@/components/ui";
 import { AccessMock, HomeMock, PhoneMock, TimeMock } from "@/components/workfusion-mocks";
 import { pageMetadata } from "@/content/pages";
+import { routes } from "@/content/site";
 import { workfusion } from "@/content/workfusion";
 
 export const metadata = pageMetadata(workfusion);
@@ -35,7 +36,7 @@ export default function WorkFusionPage() {
   const { demo, stats, features, extras, modules, screens, buyers, reports, faqs } = workfusion;
   return (
     <>
-      <PageHero section="Products" name={workfusion.title} title={workfusion.title} tagline={workfusion.tagline} body={workfusion.body} actions={workfusion.actions} visual={<HomeMock />} />
+      <PageHero section="Products" sectionHref={routes.products} name={workfusion.title} title={workfusion.title} tagline={workfusion.tagline} body={workfusion.body} actions={workfusion.actions} visual={<HomeMock />} />
 
       <section id="demo" aria-labelledby="demo-title" className="relative isolate bg-surface py-8 lg:py-12">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34%_60%_at_8%_50%,rgba(70,211,255,0.16),transparent),radial-gradient(38%_60%_at_92%_50%,rgba(124,92,255,0.16),transparent)]" />

@@ -9,7 +9,7 @@ export const routes = {
   /** Same address as on the live site, so existing links keep working. */
   about: "/about",
   services: "/services",
-  products: "/#products",
+  products: "/products",
   industries: "/industries",
   industry: (slug: string) => `/industries/${slug}`,
   blog: "/#insights",
@@ -20,6 +20,8 @@ export const routes = {
   team: "/team",
   /** Same address as on the live site, so existing links keep working. */
   kumbh: "/kumbh2025",
+  /** Same address as on the live site, so existing links keep working. */
+  landRecords: "/digital-mapping",
   careers: "/careers",
   privacy: "/privacy-policy",
   terms: "/terms-of-use",
@@ -78,7 +80,7 @@ export const nav: NavItem[] = [
     all: { label: "All Industries", href: routes.industries },
   },
   { label: "Services", href: routes.services, children: services, all: { label: "All Services", href: routes.services } },
-  { label: "Products", href: routes.products, children: productLinks.map(({ label, href }) => ({ label, href })) },
+  { label: "Products", href: routes.products, children: productLinks.map(({ label, href }) => ({ label, href })), all: { label: "All Products", href: routes.products } },
   { label: "Blog", href: routes.blog },
 ];
 
@@ -86,13 +88,13 @@ export const hero = {
   eyebrow: "Applied Metamind AI Lab · Pune, India",
   title: ["Applied AI, delivered with evidence —", "not just demonstrations."],
   body: "Metamind Systems designs, builds and runs production AI for government, healthcare and enterprise across nine industries. Every task goes to the right model, whether global, Indian sovereign or self-hosted, and every pilot is measured against a baseline before it scales.",
-  primary: { label: "Explore Our Solutions", href: routes.services },
+  primary: { label: "Explore Our Services", href: routes.services },
   secondary: { label: "Talk to Our Experts", href: routes.contactForm },
   cards: [
-    { key: "ml", title: "Machine Learning", note: "Predictive models" },
-    { key: "health", title: "Healthcare AI", note: "Clinical insights & triage" },
-    { key: "data", title: "Data Engineering", note: "Pipelines at scale" },
-    { key: "cyber", title: "Cyber Security", note: "Threat monitoring" },
+    { key: "ml", title: "Machine Learning", note: "Predictive models", href: "/services/ai-machine-learning" },
+    { key: "health", title: "Healthcare AI", note: "Clinical insights & triage", href: "/industries/healthcare" },
+    { key: "data", title: "Data Engineering", note: "Pipelines at scale", href: "/services/ai-machine-learning" },
+    { key: "cyber", title: "Cyber Security", note: "Threat monitoring", href: "/services/cyber-security" },
   ] as const,
 };
 
@@ -224,12 +226,12 @@ export const capabilities = [
 ];
 
 export const trackRecord = {
-  /** `tags` are highlights picked out of each card's own text, not extra claims. */
+  /** `tags` are highlights picked out of each card's own text, not extra claims. `href`: the page that says more. */
   cards: [
-    { key: "mou", title: "BEL – Persistent – Metamind MoU", tags: ["Defence", "Healthcare", "Telecom", "Energy", "Smart cities"], body: "A three-way MoU with Bharat Electronics Limited and Persistent Systems to build AI, data analytics, machine learning and cyber security solutions for defence, healthcare, telecom, energy and smart cities, for India, the US and Latin America." },
-    { key: "training", title: "Gen AI Skills training for BEL", tags: ["Bengaluru", "Ghaziabad"], body: "We designed and delivered a Gen AI Skills training programme for BEL employees across functions, in Bengaluru and Ghaziabad." },
-    { key: "kumbh", title: "Prayagraj Maha Kumbh 2025", tags: ["Cyber threat monitoring", "AI face matching", "Multilingual support"], body: "Digital solutions for one of the world’s largest gatherings: cyber threat monitoring, a digital lost-and-found system with AI face matching and multilingual support, and ICT-based sanitation and tentage monitoring." },
-    { key: "land", title: "E-Mahabhoomi, Government of Maharashtra", tags: ["Land records", "Digitisation"], body: "Land records digitisation for the Government of Maharashtra, executed together with our sister concern." },
+    { key: "mou", href: "/about#mou", title: "BEL – Persistent – Metamind MoU", tags: ["Defence", "Healthcare", "Telecom", "Energy", "Smart cities"], body: "A three-way MoU with Bharat Electronics Limited and Persistent Systems to build AI, data analytics, machine learning and cyber security solutions for defence, healthcare, telecom, energy and smart cities, for India, the US and Latin America." },
+    { key: "training", href: "/services/digital-transformation", title: "Gen AI Skills training for BEL", tags: ["Bengaluru", "Ghaziabad"], body: "We designed and delivered a Gen AI Skills training programme for BEL employees across functions, in Bengaluru and Ghaziabad." },
+    { key: "kumbh", href: routes.kumbh, title: "Prayagraj Maha Kumbh 2025", tags: ["Cyber threat monitoring", "AI face matching", "Multilingual support"], body: "Digital solutions for one of the world’s largest gatherings: cyber threat monitoring, a digital lost-and-found system with AI face matching and multilingual support, and ICT-based sanitation and tentage monitoring." },
+    { key: "land", href: routes.landRecords, title: "E-Mahabhoomi, Government of Maharashtra", tags: ["Land records", "Digitisation"], body: "Land records digitisation for the Government of Maharashtra, executed together with our sister concern." },
   ] as const,
 };
 

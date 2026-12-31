@@ -105,6 +105,37 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="mou" aria-labelledby="mou-title" className="bg-white py-8 lg:py-12">
+        <div className="container-site grid gap-8 lg:grid-cols-2 xl:gap-16">
+          <div>
+            <SplitHeading id="mou-title" first="Our MoU with" second="BEL and Persistent" />
+            <p className="mt-5 font-body text-[17px] leading-7 text-muted">{partnership.body}</p>
+            <p className="mt-4 font-body text-[17px] leading-7 text-muted">{partnership.reach.body}</p>
+            <ul aria-label="Areas of the MoU" className="mt-5 flex flex-wrap gap-2.5">
+              {partnership.domains.map((d) => (
+                <li key={d} className="rounded-full border border-brand/20 bg-surface px-4 py-2 text-sm leading-[normal] font-semibold text-brand">
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="reveal rounded-[28px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
+            <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{partnership.signing.title}</h3>
+            <ul className="mt-4 flex flex-col divide-y divide-line">
+              {partnership.signing.people.map((p) => (
+                <li key={p.name} className="py-3.5">
+                  <p className="text-[17px] leading-[1.4] font-semibold text-ink">{p.name}</p>
+                  <p className="mt-0.5 text-[15px] leading-[1.5] text-muted">
+                    {p.role}, {p.org}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[15px] leading-[1.6] text-muted">{partnership.signing.witnesses}</p>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="values-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
         <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
         <div className="container-site">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { hero } from "@/content/site";
 
@@ -80,7 +81,7 @@ export function HeroCards() {
           <li key={c.key} style={{ animationDelay: `${700 + i * 180}ms` }} className={`animate-rise xl:absolute xl:w-(--card-w) ${places[c.key]}`}>
             <div className="hero-float h-full">
               {/* 1px gradient edge around a dark glass panel */}
-              <div className={`h-full rounded-[22px] bg-linear-to-br to-white/10 p-px ${l.edge} ${l.glow}`}>
+              <Link href={c.href} className={`block h-full rounded-[22px] bg-linear-to-br to-white/10 p-px transition-[scale] duration-300 hover:scale-[1.04] motion-reduce:hover:scale-100 ${l.edge} ${l.glow}`}>
                 <div className="flex h-full items-center gap-3.5 rounded-[21px] lg:gap-2.5 tall:gap-3.5 bg-navy-deep/95 p-3.5 lg:p-3 tall:p-3.5">
                   <span aria-hidden className={`flex size-12 shrink-0 lg:size-10 tall:size-12 items-center justify-center rounded-[14px] bg-linear-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${l.tile}`}>
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -95,7 +96,7 @@ export function HeroCards() {
                     {l.visual}
                   </svg>
                 </div>
-              </div>
+              </Link>
             </div>
           </li>
         );

@@ -34,6 +34,16 @@ export const servicesOverview = {
   body: "From research to production and beyond, engineered for performance, data security and long-term reliability.",
 };
 
+/** New text (2026-12-31), summing up the product cards in site.ts. */
+export const productsOverview = {
+  seo: {
+    title: "All Products | Metamind Systems",
+    description: "WorkFusion HRMS, Vaarta, DMS and Mini ERP: products from Metamind Systems for HR, communication, documents and business operations.",
+  },
+  title: "Our Products",
+  body: "Four products for everyday work: HR, secure communication, documents and business operations.",
+};
+
 export const servicePages = {
   aiMachineLearning: {
     name: "AI & Machine Learning",
@@ -347,6 +357,33 @@ export const contactPage = {
   map: {
     embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d236.46196982419744!2d73.80053554935675!3d18.51120146169766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf00529e5193%3A0x7c8146d6f7d0e747!2sMetamind%20Systems%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin",
     link: "https://www.google.com/maps/search/?api=1&query=Metamind%20Systems%20Pvt.%20Ltd.%2C%20Kothrud%2C%20Pune%20411038",
+  },
+};
+
+/** From metamindsystem.com/digital-mapping (2026-12-31). Changed: the announcement wording, promises are written as aims, and the text is split into cards. */
+export const landRecordsPage = {
+  seo: {
+    title: "GIS Digital Mapping & Digitisation of Land Records | Metamind Systems",
+    description: "GIS based digitisation of land records with the Government of Maharashtra, for accurate digital mapping, easier citizen access and transparent land administration.",
+  },
+  name: "Digitisation of Land Records",
+  title: "GIS - Digitisation of Land Records",
+  body: "A collaboration between Metamind Systems and the Government of Maharashtra to modernise and streamline land record management across the state.",
+  photo: { src: "/assets/land-records/digital-mapping.jpg", alt: "Tablet showing a digital plot map, lying on printed land survey maps with a scale ruler" },
+  goals: {
+    title: ["One digital record", "for everyone involved"],
+    body: "The project aims to make land records accurate, transparent and accessible for all stakeholders.",
+    list: [
+      { title: "Less paperwork", glyph: "layers", body: "A comprehensive, user-friendly database is meant to reduce paperwork and administrative delays." },
+      { title: "Easy access for citizens", glyph: "people", body: "The aim is to give citizens easy access to their land information and so help to minimise disputes." },
+      { title: "Trust in the system", glyph: "check", body: "Transparent records are meant to strengthen trust in the land administration system." },
+    ],
+  },
+  gis: {
+    title: ["Precise mapping", "with GIS"],
+    body: "The project is designed to use geographic information systems (GIS) for precise mapping and data accuracy. It is meant to support:",
+    points: ["Better decisions for government officials and landowners", "Sustainable urban planning and development", "Future growth in Maharashtra"],
+    close: "Our commitment is to make land management more efficient, and governance more transparent and accountable, for the people of Maharashtra.",
   },
 };
 
