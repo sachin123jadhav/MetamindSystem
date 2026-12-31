@@ -27,7 +27,7 @@ function Dropdown({ item, open, docked, current, onToggle, onClose, track }: { i
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`relative flex items-center gap-2 rounded-full tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 ${docked ? "h-8 px-4 pointer-coarse:h-11 text-sm" : "h-10 px-5 text-[15px]"} ${
+        className={`relative flex items-center gap-2 rounded-full whitespace-nowrap tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 ${docked ? "h-8 px-3 xl:px-4 pointer-coarse:h-11 text-sm" : "h-10 px-3 text-sm xl:px-5 xl:text-[15px]"} ${
           active ? activeClass : open ? "bg-white font-medium text-ink shadow-[0_2px_8px_rgba(11,21,48,0.08)]" : "font-medium text-header-text hover:text-ink"
         }`}
       >
@@ -215,7 +215,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={item.href === pathname ? "page" : undefined}
-                        className={`relative flex items-center rounded-full tracking-[-0.01em] ${docked ? "h-8 px-4 text-sm pointer-coarse:h-11" : "h-10 px-5 text-[15px]"} ${
+                        className={`relative flex items-center rounded-full tracking-[-0.01em] ${docked ? "h-8 px-4 text-sm pointer-coarse:h-11" : "h-10 px-3 text-sm xl:px-5 xl:text-[15px]"} ${
                           item.href === pathname
                             ? activeClass
                             : "font-medium text-header-text transition-colors duration-200 hover:text-ink"
@@ -274,7 +274,7 @@ export function SiteHeader() {
             <ul className="flex flex-col">
               {items.map((item) => (
                 <li key={item.label} className="border-b border-ink/8 last:border-b-0">
-                  <Link href={item.href} onClick={() => setMobileOpen(false)} className="block py-3.5 text-base font-medium text-ink">
+                  <Link href={item.href} onClick={() => setMobileOpen(false)} aria-current={!item.children && item.href === pathname ? "page" : undefined} className="block py-3.5 text-base font-medium text-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand">
                     {item.label}
                   </Link>
                   {item.children && (

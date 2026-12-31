@@ -62,7 +62,7 @@ export const industries = [
 ] as const;
 
 export const nav: NavItem[] = [
-  // No Home item: the logo links to the homepage (owner, 2026-12-31).
+  { label: "Home", href: routes.home },
   {
     label: "About Us",
     href: routes.about,
