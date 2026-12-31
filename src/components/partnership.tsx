@@ -6,7 +6,7 @@ import { ArrowPill, Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui
 export function Partnership() {
   const { photo, logos, reach, signing } = partnership;
   return (
-    <section id="partnership" aria-labelledby="partnership-title" className="relative isolate overflow-hidden pt-20 pb-10 lg:pt-[110px]">
+    <section id="partnership" aria-labelledby="partnership-title" className="relative isolate overflow-hidden py-8 lg:py-12">
       <div aria-hidden className="absolute top-48 -right-40 -z-10 size-[620px] rounded-full bg-violet/14 blur-[120px]" />
       <div aria-hidden className="absolute top-[320px] -left-60 -z-10 size-[520px] rounded-full bg-cyan/14 blur-[120px]" />
 
@@ -59,7 +59,7 @@ export function Partnership() {
           </div>
         </div>
 
-        <div className="reveal mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
+        <div className="reveal mt-8 grid gap-5 lg:mt-10 lg:grid-cols-12">
           <div className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-navy p-7 sm:p-8 lg:col-span-4">
             <span aria-hidden className="absolute -right-16 -bottom-24 -z-10 size-72 rounded-full bg-brand/50 blur-[70px]" />
             <h3 className="font-heading text-xl leading-[1.3] font-bold text-white">{reach.title}</h3>

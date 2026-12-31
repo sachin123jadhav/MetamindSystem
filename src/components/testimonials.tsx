@@ -17,7 +17,7 @@ export function Testimonials() {
   const f = items[index];
 
   return (
-    <section aria-labelledby="testimonials-title" className="relative isolate overflow-hidden bg-navy py-20 lg:pt-[120px] lg:pb-[84px]">
+    <section aria-labelledby="testimonials-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
       <Image src="/assets/sections/testimonials-backdrop.svg" alt="" width={1920} height={940} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
       <NeuralField />
       <div className="container-site">
@@ -89,7 +89,7 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="mt-[70px] flex flex-col gap-6 border-t border-white/8 pt-6 lg:flex-row lg:items-center lg:gap-0">
+        <div className="mt-10 flex flex-col gap-6 border-t border-white/8 pt-6 lg:flex-row lg:items-center lg:gap-0">
           <p className="w-[130px] shrink-0 text-xs leading-[normal] font-semibold tracking-[0.1em] text-on-dark-muted">TRUSTED BY</p>
           <ul className="grid flex-1 grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: testimonials.logos }, (_, i) => (

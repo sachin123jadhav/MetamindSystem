@@ -12,7 +12,7 @@ export default function KumbhPage() {
   const { banner, cyber, objectives, sanitation, lostFound } = kumbhPage;
   return (
     <>
-      <PageHero name={kumbhPage.name} title={kumbhPage.title} body={kumbhPage.body} actions={[{ label: "Talk to Our Experts", href: routes.contact }]} />
+      <PageHero name={kumbhPage.name} title={kumbhPage.title} body={kumbhPage.body} actions={[{ label: "Talk to Our Experts", href: routes.contactForm }]} />
 
       {/* The photo straddles the dark hero and the light page. */}
       <div className="bg-[linear-gradient(180deg,var(--color-navy)_0,var(--color-navy)_90px,var(--color-surface)_90px)] lg:bg-[linear-gradient(180deg,var(--color-navy)_0,var(--color-navy)_160px,var(--color-surface)_160px)]">
@@ -23,10 +23,10 @@ export default function KumbhPage() {
         </div>
       </div>
 
-      <section aria-labelledby="solutions-title" className="bg-surface pt-16 lg:pt-24">
+      <section aria-labelledby="solutions-title" className="bg-surface pt-8 lg:pt-12">
         <div className="container-site">
           <SplitHeading id="solutions-title" first={kumbhPage.intro[0]} second={kumbhPage.intro[1]} className="reveal" />
-          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
             <div className="reveal lg:col-span-7">
               <h3 className="font-heading text-[26px] leading-[1.25] font-bold text-ink sm:text-[30px]">{cyber.title}</h3>
               {cyber.body.map((p) => (
@@ -51,7 +51,7 @@ export default function KumbhPage() {
         </div>
       </section>
 
-      <section aria-labelledby="objectives-title" className="bg-surface py-16 lg:py-24">
+      <section aria-labelledby="objectives-title" className="bg-surface py-8 lg:py-12">
         <div className="container-site">
           <h2 id="objectives-title" className="reveal font-heading text-[32px] leading-[1.1] font-bold text-ink md:text-[42px]">
             Objectives
@@ -79,7 +79,7 @@ export default function KumbhPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sanitation-title" className="relative isolate overflow-hidden bg-navy py-16 lg:py-24">
+      <section aria-labelledby="sanitation-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
         <div aria-hidden className="absolute -top-40 -right-40 -z-10 size-[620px] rounded-full bg-brand/30 blur-[140px]" />
         <div className="container-site">
           <SplitHeading id="sanitation-title" first={sanitation.title[0]} second={sanitation.title[1]} tone="dark" className="reveal" />
@@ -96,7 +96,7 @@ export default function KumbhPage() {
         </div>
       </section>
 
-      <section aria-labelledby="lost-found-title" className="bg-surface py-16 lg:py-24">
+      <section aria-labelledby="lost-found-title" className="bg-surface py-8 lg:py-12">
         <div className="container-site grid items-center gap-12 xl:grid-cols-2 xl:gap-16">
           <div className="reveal relative aspect-video overflow-hidden rounded-[28px] shadow-[0_30px_70px_-24px_rgba(11,21,48,0.45)]">
             <Image src={lostFound.photo.src} alt={lostFound.photo.alt} fill sizes="(min-width: 1280px) 628px, 100vw" className="object-cover" />

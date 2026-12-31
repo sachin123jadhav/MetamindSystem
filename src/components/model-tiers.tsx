@@ -4,7 +4,7 @@ import { Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 export function ModelTiers() {
   return (
-    <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface py-20 lg:py-[120px]">
+    <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface pt-4 pb-8 lg:pt-6 lg:pb-12">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -15,14 +15,14 @@ export function ModelTiers() {
             <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
               We route every task to the right model instead of betting your data on one vendor. You decide where your data may go; we pick the best model within that boundary.
             </p>
-            <Link href={routes.contact} className="group mt-[18px] flex w-fit items-center gap-2 text-[15px] leading-[normal] font-semibold text-brand hover:underline">
+            <Link href={routes.contactForm} className="group mt-[18px] flex w-fit items-center gap-2 text-[15px] leading-[normal] font-semibold text-brand hover:underline">
               Not sure which tier fits? Talk to our experts
               <Icon name="arrow-right-blue" size={[13, 10]} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
 
-        <ul className="reveal mt-12 grid gap-6 md:grid-cols-2 lg:mt-[57px] lg:grid-cols-3">
+        <ul className="reveal mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {tiers.map((t) => (
             <li
               key={t.n}

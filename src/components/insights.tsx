@@ -7,7 +7,7 @@ import { ArrowPill, Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui
 export function Insights() {
   const f = posts.featured;
   return (
-    <section id="insights" aria-labelledby="insights-title" className="bg-white pt-20 pb-[140px] lg:pt-[120px] lg:pb-[205px]">
+    <section id="insights" aria-labelledby="insights-title" className="bg-white py-8 lg:py-12">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
@@ -24,7 +24,7 @@ export function Insights() {
           </div>
         </div>
 
-        <div className="reveal mt-12 grid gap-6 lg:mt-12 lg:grid-cols-2">
+        <div className="reveal mt-8 grid gap-6 lg:mt-10 lg:grid-cols-2">
           <article className="group/post relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-7 lg:min-h-[520px]">
             <Image src={f.image} alt={f.alt} fill sizes="(min-width: 1024px) 648px, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/post:scale-105 motion-reduce:scale-100" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(6,10,34,0.10)_0%,rgba(6,10,34,0.15)_45%,rgba(6,10,34,0.92)_100%)]" />

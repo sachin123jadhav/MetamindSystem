@@ -25,7 +25,7 @@ function Track({ items, separator, reverse }: { items: Item[]; separator: string
 
 export function CapabilityRibbons() {
   return (
-    <section aria-label="What we work on" className="group relative h-[220px] overflow-hidden bg-surface lg:h-[300px]">
+    <section aria-label="What we work on" className="group relative h-[140px] overflow-hidden bg-surface lg:h-[210px]">
       <div aria-hidden className="absolute top-1/2 left-1/2 flex h-[84px] w-[2300px] -translate-x-1/2 -translate-y-1/2 rotate-3 items-center overflow-hidden bg-ink">
         <Track items={ribbons.back} separator="ribbon-separator-violet" reverse />
       </div>

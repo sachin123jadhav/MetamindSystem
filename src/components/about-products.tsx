@@ -49,7 +49,7 @@ function FeaturePill({ p }: { p: Product }) {
 
 export function AboutProducts() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy py-20 lg:py-[120px]">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
       <Image src="/assets/sections/about-backdrop.svg" alt="" width={1920} height={790} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
       <NeuralField />
       <div className="container-site grid items-start gap-14 xl:grid-cols-[580px_1fr] xl:gap-[120px]">
@@ -89,7 +89,7 @@ export function AboutProducts() {
           </div>
         </div>
 
-        <div id="products" className="xl:-mt-[30px]">
+        <div id="products" className="xl:-mt-2">
           <h3 className="text-xs leading-[normal] font-semibold tracking-[0.1em] text-on-dark-muted uppercase">Our products</h3>
           <ul className="reveal mt-[15px] grid gap-4 sm:grid-cols-2">
             {products.map((p) => (

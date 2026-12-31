@@ -101,7 +101,7 @@ function RecordCard({ card }: { card: Card }) {
 
 export function TrackRecord() {
   return (
-    <section aria-labelledby="track-record-title" className="bg-white py-20 lg:py-[120px]">
+    <section aria-labelledby="track-record-title" className="bg-white py-8 lg:py-12">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -113,27 +113,11 @@ export function TrackRecord() {
           </p>
         </div>
 
-        <ul className="reveal mt-12 grid gap-6 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-12">
+        <ul className="reveal mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-12">
           {trackRecord.cards.map((c) => (
             <RecordCard key={c.key} card={c} />
           ))}
         </ul>
-
-        <div className="reveal mt-14 lg:mt-16">
-          <h3 className="flex items-center gap-5 text-center text-xs leading-[normal] font-semibold tracking-[0.1em] text-subtle uppercase">
-            <span aria-hidden className="h-px flex-1 bg-linear-to-r from-transparent to-brand/30" />
-            Clients and associations
-            <span aria-hidden className="h-px flex-1 bg-linear-to-l from-transparent to-brand/30" />
-          </h3>
-          {/* 1px gaps over the line colour draw the dividers. */}
-          <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3 xl:grid-cols-6">
-            {trackRecord.clients.map((c) => (
-              <li key={c} className="flex min-h-[96px] items-center justify-center bg-white px-4 py-5 text-center font-heading text-[15px] leading-[1.35] font-semibold text-balance text-ink">
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

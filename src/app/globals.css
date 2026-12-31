@@ -205,6 +205,16 @@ body {
   to { --ring-angle: 360deg; }
 }
 
+/* Light running along the line that joins the customer logos. */
+@media (prefers-reduced-motion: no-preference) {
+  .customer-link {
+    animation: customer-link 5s linear infinite;
+  }
+}
+@keyframes customer-link {
+  to { stroke-dashoffset: -100; }
+}
+
 /* The header is white: cyan is 1.75:1 there, so use the brand blue for its focus ring. */
 .site-header :focus-visible {
   outline-color: var(--color-brand);
@@ -368,6 +378,7 @@ html[data-motion="paused"] .hero-shine,
 html[data-motion="paused"] .hero-sheen::after,
 html[data-motion="paused"] .hero-fx-pulse,
 html[data-motion="paused"] .hero-fx-stream,
+html[data-motion="paused"] .customer-link,
 html[data-motion="paused"] .animate-dropdown-in {
   animation: none !important;
 }

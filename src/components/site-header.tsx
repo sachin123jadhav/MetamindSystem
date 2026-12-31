@@ -8,16 +8,18 @@ import { nav, routes, type NavItem } from "@/content/site";
 import { showDraftContent } from "@/lib/flags";
 import { Icon } from "./ui";
 
-const items = showDraftContent ? nav : nav.filter((i) => i.href !== routes.blog);
+const items: NavItem[] = showDraftContent ? nav : nav.filter((i) => i.href !== routes.blog);
 
 const activeClass = "bg-brand-gradient font-semibold text-white shadow-[0_6px_18px_rgba(58,75,255,0.45)]";
 
 /** Handlers each nav <li> passes on so the sliding hover pill can follow pointer and keyboard. */
 type TrackProps = Pick<HTMLAttributes<HTMLLIElement>, "onMouseEnter" | "onFocus">;
 
-function Dropdown({ item, open, current, onToggle, onClose, track }: { item: NavItem; open: boolean; current: string; onToggle: () => void; onClose: () => void; track: TrackProps }) {
+function Dropdown({ item, open, docked, current, onToggle, onClose, track }: { item: NavItem; open: boolean; docked: boolean; current: string; onToggle: () => void; onClose: () => void; track: TrackProps }) {
   const id = useId();
-  const active = !!item.children?.some((c) => c.href === current);
+  const active = item.all?.href === current || !!item.children?.some((c) => c.href === current);
+  // Long lists open in two columns, so they fit short windows.
+  const wide = (item.children?.length ?? 0) > 8;
   return (
     <li className="relative" {...track}>
       <button
@@ -25,7 +27,7 @@ function Dropdown({ item, open, current, onToggle, onClose, track }: { item: Nav
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className={`relative flex h-10 items-center gap-2 rounded-full px-5 text-[15px] tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 ${
+        className={`relative flex items-center gap-2 rounded-full tracking-[-0.01em] transition-[color,background-color,box-shadow] duration-200 ${docked ? "h-8 px-4 pointer-coarse:h-11 text-sm" : "h-10 px-5 text-[15px]"} ${
           active ? activeClass : open ? "bg-white font-medium text-ink shadow-[0_2px_8px_rgba(11,21,48,0.08)]" : "font-medium text-header-text hover:text-ink"
         }`}
       >
@@ -35,7 +37,7 @@ function Dropdown({ item, open, current, onToggle, onClose, track }: { item: Nav
       <ul
         id={id}
         hidden={!open}
-        className="absolute top-[calc(100%+26px)] left-1/2 w-max min-w-60 -translate-x-1/2 animate-dropdown-in rounded-2xl border border-ink/8 bg-white p-2 shadow-[0_24px_60px_rgba(11,21,48,0.18)]"
+        className={`${docked ? "top-[calc(100%+18px)]" : "top-[calc(100%+26px)]"} ${wide ? "grid w-[540px] grid-cols-2" : "w-max min-w-60"} absolute left-1/2 -translate-x-1/2 animate-dropdown-in rounded-2xl border border-ink/8 bg-white p-2 shadow-[0_24px_60px_rgba(11,21,48,0.18)]`}
       >
         {item.children?.map((c) => (
           <li key={c.label}>
@@ -52,6 +54,21 @@ function Dropdown({ item, open, current, onToggle, onClose, track }: { item: Nav
             </Link>
           </li>
         ))}
+        {item.all && (
+          <li className={`mt-2 border-t border-ink/8 pt-2 ${wide ? "col-span-2" : ""}`}>
+            <Link
+              href={item.all.href}
+              onClick={onClose}
+              aria-current={item.all.href === current ? "page" : undefined}
+              className="bg-brand-gradient group/all aria-[current=page]:ring-2 aria-[current=page]:ring-ink flex items-center justify-between gap-6 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(46,75,255,0.7)] transition-shadow hover:shadow-[0_12px_26px_-8px_rgba(46,75,255,0.95)]"
+            >
+              {item.all.label}
+              <span aria-hidden className="transition-[translate] duration-200 group-hover/all:translate-x-1">
+                →
+              </span>
+            </Link>
+          </li>
+        )}
       </ul>
     </li>
   );
@@ -59,7 +76,8 @@ function Dropdown({ item, open, current, onToggle, onClose, track }: { item: Nav
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  // At the top of the page the header floats as an island; once scrolling starts it docks as a slim full-width bar.
+  const [docked, setDocked] = useState(false);
   // Size transitions start only after the first scroll check, so a page loaded mid-scroll does not visibly shrink.
   const [sized, setSized] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -67,9 +85,10 @@ export function SiteHeader() {
   // Sliding hover pill: keeps its last position while hidden so it glides in from where it was.
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false });
   const navRef = useRef<HTMLElement>(null);
+  const pillItem = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setDocked(window.scrollY > 24);
     onScroll();
     const raf = requestAnimationFrame(() => setSized(true));
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -106,7 +125,21 @@ export function SiteHeader() {
     };
   }, []);
 
-  const moveTo = (li: HTMLLIElement) => setPill({ left: li.offsetLeft, width: li.offsetWidth, visible: true });
+  // Docking resizes the nav, so the pill is measured again to stay behind its item.
+  useEffect(() => {
+    if (!navRef.current) return;
+    const observer = new ResizeObserver(() => {
+      const li = pillItem.current;
+      if (li) setPill((p) => ({ ...p, left: li.offsetLeft, width: li.offsetWidth }));
+    });
+    observer.observe(navRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const moveTo = (li: HTMLLIElement) => {
+    pillItem.current = li;
+    setPill({ left: li.offsetLeft, width: li.offsetWidth, visible: true });
+  };
   const track: TrackProps = {
     onMouseEnter: (e) => moveTo(e.currentTarget),
     // Only when focus lands on the item itself, not inside its open dropdown panel.
@@ -126,20 +159,18 @@ export function SiteHeader() {
     setMobileOpen(false);
   };
 
-  const lift = scrolled || mobileOpen;
-
   return (
-    <header onClick={onLinkClick} className="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 lg:px-10 lg:pt-4">
-      {/* Island: a 1px rotating gradient ring around a white capsule. */}
+    <header onClick={onLinkClick} className={`site-header pointer-events-none fixed inset-x-0 top-0 z-50 ${sized ? "transition-[padding] duration-300 ease-out" : ""} ${docked ? "" : "px-3 pt-3 sm:px-5 lg:px-10 lg:pt-4"}`}>
+      {/* Island: a 1px rotating gradient ring around a white capsule. Docked, only the ring's bottom edge shows, as a line. */}
       <div
-        className={`island-ring pointer-events-auto relative mx-auto max-w-[1400px] rounded-[26px] p-px ${sized ? "transition-shadow duration-300" : ""} ${
-          lift ? "shadow-[0_16px_44px_rgba(6,10,34,0.28)]" : "shadow-[0_18px_50px_rgba(4,7,26,0.4)]"
+        className={`island-ring pointer-events-auto relative mx-auto ${sized ? "transition-[max-width,border-radius,padding,box-shadow] duration-300 ease-out" : ""} ${
+          docked ? "max-w-[100vw] rounded-none pb-px shadow-[0_8px_24px_rgba(6,10,34,0.14)]" : "max-w-[1400px] rounded-[26px] p-px shadow-[0_18px_50px_rgba(4,7,26,0.4)]"
         }`}
       >
-        <div className="rounded-[25px] bg-white">
+        <div className={`bg-white ${sized ? "transition-[border-radius] duration-300 ease-out" : ""} ${docked ? "rounded-none" : "rounded-[25px]"}`}>
           <div
-            className={`relative flex h-16 items-center justify-between pr-2.5 pl-4 lg:pr-3 lg:pl-6 ${sized ? "transition-[height] duration-300" : ""} ${
-              scrolled ? "lg:h-[68px]" : "lg:h-20"
+            className={`relative mx-auto flex items-center justify-between ${sized ? "transition-[height,padding,max-width] duration-300 ease-out" : ""} ${
+              docked ? "h-[52px] max-w-[1368px] px-6 lg:h-14" : "h-16 max-w-[1400px] pr-2.5 pl-4 lg:h-20 lg:pr-3 lg:pl-6"
             }`}
           >
             <Link href={routes.home} className="relative z-10 shrink-0 rounded-lg" aria-label="Metamind Systems home">
@@ -150,7 +181,7 @@ export function SiteHeader() {
                 height={60}
                 preload
                 unoptimized
-                className={`h-[38px] w-auto ${sized ? "transition-[height] duration-300" : ""} ${scrolled ? "lg:h-[42px]" : "lg:h-[50px]"}`}
+                className={`w-auto ${sized ? "transition-[height] duration-300 ease-out" : ""} ${docked ? "h-8 lg:h-9" : "h-[38px] lg:h-[50px]"}`}
               />
             </Link>
 
@@ -158,14 +189,14 @@ export function SiteHeader() {
               <ul
                 onMouseLeave={hidePill}
                 onBlur={onNavBlur}
-                className="relative flex items-center gap-0.5 rounded-full border border-ink/10 bg-header-pill p-1.5 shadow-[inset_0_1px_2px_rgba(11,21,48,0.06)]"
+                className={`relative flex items-center gap-0.5 rounded-full border border-ink/10 bg-header-pill shadow-[inset_0_1px_2px_rgba(11,21,48,0.06)] ${docked ? "p-1" : "p-1.5"}`}
               >
                 <span
                   aria-hidden
                   style={{ left: pill.left, width: pill.width }}
-                  className={`pointer-events-none absolute inset-y-1.5 rounded-full bg-white shadow-[0_2px_10px_rgba(11,21,48,0.1)] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${
+                  className={`pointer-events-none absolute rounded-full bg-white shadow-[0_2px_10px_rgba(11,21,48,0.1)] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.33,1,0.68,1)] ${
                     pill.visible ? "opacity-100" : "opacity-0"
-                  }`}
+                  } ${docked ? "inset-y-1" : "inset-y-1.5"}`}
                 />
                 {items.map((item) =>
                   item.children ? (
@@ -173,6 +204,7 @@ export function SiteHeader() {
                       key={item.label}
                       item={item}
                       open={openMenu === item.label}
+                      docked={docked}
                       current={pathname}
                       onToggle={() => setOpenMenu((m) => (m === item.label ? null : item.label))}
                       onClose={() => setOpenMenu(null)}
@@ -183,7 +215,7 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={item.href === pathname ? "page" : undefined}
-                        className={`relative flex h-10 items-center rounded-full px-5 text-[15px] tracking-[-0.01em] ${
+                        className={`relative flex items-center rounded-full tracking-[-0.01em] ${docked ? "h-8 px-4 text-sm pointer-coarse:h-11" : "h-10 px-5 text-[15px]"} ${
                           item.href === pathname
                             ? activeClass
                             : "font-medium text-header-text transition-colors duration-200 hover:text-ink"
@@ -204,21 +236,22 @@ export function SiteHeader() {
                   aria-label="Search (not yet available)"
                   title="Search is not available yet"
                   disabled
-                  className="hidden size-[52px] items-center justify-center rounded-full border border-ink/8 bg-header-pill lg:flex"
+                  className={`hidden items-center justify-center overflow-hidden rounded-full border border-ink/8 bg-header-pill xl:flex ${docked ? "size-10" : "size-[52px]"}`}
                 >
                   <Icon name="search-dark" size={52} />
                 </button>
               )}
               <Link
                 href={routes.contact}
-                className="group hidden items-center gap-3.5 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_24px_rgba(11,21,48,0.22)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(46,75,255,0.4)] sm:flex"
+                aria-current={pathname === routes.contact ? "page" : undefined}
+                className={`group hidden items-center rounded-full bg-ink font-semibold tracking-[-0.01em] text-white shadow-[0_8px_24px_rgba(11,21,48,0.22)] transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(46,75,255,0.4)] sm:flex ${docked ? "gap-2.5 py-1 pr-1 pl-4 text-sm pointer-coarse:py-1.5" : "gap-3.5 py-1.5 pr-1.5 pl-6 text-[15px]"}`}
               >
                 Contact Us
-                <Icon name="arrow-circle-40" size={40} className="transition-transform duration-300 group-hover:rotate-45" />
+                <Icon name="arrow-circle-40" size={docked ? 32 : 40} className="transition-transform duration-300 group-hover:rotate-45" />
               </Link>
               <button
                 type="button"
-                className="flex size-11 items-center justify-center rounded-full border border-ink/10 bg-header-pill text-ink lg:hidden"
+                className="flex size-11 items-center justify-center rounded-full border focus-visible:outline-offset-1! border-ink/10 bg-header-pill text-ink lg:hidden"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-menu"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -245,7 +278,7 @@ export function SiteHeader() {
                     {item.label}
                   </Link>
                   {item.children && (
-                    <ul className="pb-3 pl-3">
+                    <ul className={`pb-3 pl-3 ${item.children.length > 8 ? "grid grid-cols-2 gap-x-4" : ""}`}>
                       {item.children.map((c) => (
                         <li key={c.label}>
                           <Link href={c.href} onClick={() => setMobileOpen(false)} aria-current={c.href === pathname ? "page" : undefined} className="block py-1.5 text-sm text-header-text aria-[current=page]:font-semibold aria-[current=page]:text-brand">
@@ -253,12 +286,20 @@ export function SiteHeader() {
                           </Link>
                         </li>
                       ))}
+                      {item.all && (
+                        <li className={item.children.length > 8 ? "col-span-2" : ""}>
+                          <Link href={item.all.href} onClick={() => setMobileOpen(false)} aria-current={item.all.href === pathname ? "page" : undefined} className="bg-brand-gradient aria-[current=page]:ring-2 aria-[current=page]:ring-ink mt-2 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-white">
+                            {item.all.label}
+                            <span aria-hidden>→</span>
+                          </Link>
+                        </li>
+                      )}
                     </ul>
                   )}
                 </li>
               ))}
             </ul>
-            <Link href={routes.contact} onClick={() => setMobileOpen(false)} className="mt-4 flex items-center justify-center rounded-full bg-ink py-3 text-[15px] font-semibold text-white">
+            <Link href={routes.contact} onClick={() => setMobileOpen(false)} aria-current={pathname === routes.contact ? "page" : undefined} className="mt-4 flex items-center justify-center rounded-full bg-ink py-3 text-[15px] font-semibold text-white">
               Contact Us
             </Link>
           </nav>

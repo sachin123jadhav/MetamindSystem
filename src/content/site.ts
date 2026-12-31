@@ -1,19 +1,22 @@
 /**
  * Shared and homepage content. Copy is verbatim from "Metamind website content – designer copy.docx"
- * (2026-12-30), except the company name (always "Metamind Systems") and the products, which follow the owner's later product list; `partnership` and `kumbh` come from the live site; inner-page copy is in pages.ts. Open questions: docs/owner-decisions.md.
+ * (2026-12-30), except the company name (always "Metamind Systems") and the products, which follow the owner's later product list; `partnership`, `kumbh` and `customers` come from the live site; inner-page copy is in pages.ts. Open questions: docs/owner-decisions.md.
  */
 
 /** Section links start with "/" so they also work from the inner pages. */
 export const routes = {
   home: "/",
-  about: "/#about",
-  services: "/#capabilities",
+  /** Same address as on the live site, so existing links keep working. */
+  about: "/about",
+  services: "/services",
   products: "/#products",
-  industries: "/#industries",
+  industries: "/industries",
+  industry: (slug: string) => `/industries/${slug}`,
   blog: "/#insights",
-  contact: "/#contact",
-  /** The footer's Services column: the one place that lists every service page. */
-  allServices: "#all-services",
+  /** Same address as on the live site, so existing links keep working. */
+  contact: "/contact",
+  /** Straight to the form: "Talk to Our Experts", "Book a Demo". */
+  contactForm: "/contact#contact-form",
   team: "/team",
   /** Same address as on the live site, so existing links keep working. */
   kumbh: "/kumbh2025",
@@ -22,7 +25,12 @@ export const routes = {
   terms: "/terms-of-use",
 } as const;
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+type NavLink = { label: string; href: string };
+export type NavItem = NavLink & {
+  children?: readonly NavLink[];
+  /** Prominent link at the foot of the dropdown. */
+  all?: NavLink;
+};
 
 export const services = [
   { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
@@ -32,7 +40,7 @@ export const services = [
   { label: "Digital Transformation", href: "/services/digital-transformation" },
   { label: "Cyber Security", href: "/services/cyber-security" },
   { label: "e-Governance", href: "/services/e-governance" },
-];
+] as const;
 
 export const productLinks = [
   { label: "WorkFusion HRMS", href: "/products/workfusion-hrms", tag: "HR", tone: "lavender" },
@@ -41,10 +49,35 @@ export const productLinks = [
   { label: "Mini ERP", href: "/products/mini-erp", tag: "ERP", tone: "periwinkle" },
 ] as const;
 
+export const industries = [
+  { slug: "healthcare", title: "Healthcare", body: "AI-assisted triage, clinical summaries and connected care, built with doctor-in-the-loop safeguards and India’s digital health standards.", alt: "Clinician holding a smartphone" },
+  { slug: "fintech", title: "FinTech & BFSI", body: "Fraud detection, document-heavy KYC and credit analytics that cut risk and speed up decisions, with audit trails regulators can follow.", alt: "Financial candlestick chart on a dark screen" },
+  { slug: "cybersecurity", title: "Cybersecurity", body: "AI-driven threat monitoring, phishing and fake-website detection, and anomaly alerts that protect your systems, data and users.", alt: "Close-up of a glowing circuit board" },
+  { slug: "manufacturing", title: "Engineering & Industrial AI", body: "Predictive maintenance, visual quality inspection and process optimisation for plants, utilities and manufacturing.", alt: "Engineer working with industrial equipment" },
+  { slug: "agritech", title: "AgriTech", body: "Crop-health analytics, yield forecasting and advisory assistants that speak to farmers in their own language.", alt: "Farm field" },
+  { slug: "government", title: "Government & Public Sector", body: "Sovereign, multilingual AI for citizen services, records and large public events, deployable fully air-gapped.", alt: "Parliament chamber with rows of seats" },
+  { slug: "retail", title: "Retail & E-commerce", body: "Demand forecasting, personalised recommendations and conversational commerce that lift conversion and cut stock-outs.", alt: "Retail shopping scene" },
+  { slug: "logistics", title: "Logistics & Supply Chain", body: "Route optimisation, warehouse vision and inventory intelligence for faster, leaner operations.", alt: "Warehouse and logistics operations" },
+  { slug: "education", title: "Education & EdTech", body: "Adaptive learning, AI tutors, assessment analytics and Gen AI training that personalise every learner’s journey.", alt: "Apple on a stack of books beside coloured pencils" },
+] as const;
+
 export const nav: NavItem[] = [
-  { label: "Home", href: routes.home },
-  { label: "About", href: routes.about },
-  { label: "Services", href: routes.services, children: services },
+  // No Home item: the logo links to the homepage (owner, 2026-12-31).
+  {
+    label: "About Us",
+    href: routes.about,
+    children: [
+      { label: "About Us", href: routes.about },
+      { label: "Team", href: routes.team },
+    ],
+  },
+  {
+    label: "Industries",
+    href: routes.industries,
+    children: industries.map(({ title, slug }) => ({ label: title, href: routes.industry(slug) })),
+    all: { label: "All Industries", href: routes.industries },
+  },
+  { label: "Services", href: routes.services, children: services, all: { label: "All Services", href: routes.services } },
   { label: "Products", href: routes.products, children: productLinks.map(({ label, href }) => ({ label, href })) },
   { label: "Blog", href: routes.blog },
 ];
@@ -54,7 +87,7 @@ export const hero = {
   title: ["Applied AI, delivered with evidence —", "not just demonstrations."],
   body: "Metamind Systems designs, builds and runs production AI for government, healthcare and enterprise across nine industries. Every task goes to the right model, whether global, Indian sovereign or self-hosted, and every pilot is measured against a baseline before it scales.",
   primary: { label: "Explore Our Solutions", href: routes.services },
-  secondary: { label: "Talk to Our Experts", href: routes.contact },
+  secondary: { label: "Talk to Our Experts", href: routes.contactForm },
   cards: [
     { key: "ml", title: "Machine Learning", note: "Predictive models" },
     { key: "health", title: "Healthcare AI", note: "Clinical insights & triage" },
@@ -122,18 +155,6 @@ export const kumbh = {
     { title: "ICT-Based Sanitation and Tentage Monitoring System", body: "A smart system to maintain hygiene and manage accommodations efficiently.", points: ["Live updates on sanitation, tent occupancy, and cleanliness status", "Automated issue reporting and transparent resource tracking"] },
   ],
 };
-
-export const industries = [
-  { slug: "healthcare", title: "Healthcare", body: "AI-assisted triage, clinical summaries and connected care, built with doctor-in-the-loop safeguards and India’s digital health standards.", alt: "Clinician holding a smartphone" },
-  { slug: "fintech", title: "FinTech & BFSI", body: "Fraud detection, document-heavy KYC and credit analytics that cut risk and speed up decisions, with audit trails regulators can follow.", alt: "Financial candlestick chart on a dark screen" },
-  { slug: "cybersecurity", title: "Cybersecurity", body: "AI-driven threat monitoring, phishing and fake-website detection, and anomaly alerts that protect your systems, data and users.", alt: "Close-up of a glowing circuit board" },
-  { slug: "manufacturing", title: "Engineering & Industrial AI", body: "Predictive maintenance, visual quality inspection and process optimisation for plants, utilities and manufacturing.", alt: "Engineer working with industrial equipment" },
-  { slug: "agritech", title: "AgriTech", body: "Crop-health analytics, yield forecasting and advisory assistants that speak to farmers in their own language.", alt: "Farm field" },
-  { slug: "government", title: "Government & Public Sector", body: "Sovereign, multilingual AI for citizen services, records and large public events, deployable fully air-gapped.", alt: "Government building" },
-  { slug: "retail", title: "Retail & E-commerce", body: "Demand forecasting, personalised recommendations and conversational commerce that lift conversion and cut stock-outs.", alt: "Retail shopping scene" },
-  { slug: "logistics", title: "Logistics & Supply Chain", body: "Route optimisation, warehouse vision and inventory intelligence for faster, leaner operations.", alt: "Warehouse and logistics operations" },
-  { slug: "education", title: "Education & EdTech", body: "Adaptive learning, AI tutors, assessment analytics and Gen AI training that personalise every learner’s journey.", alt: "Student learning with a laptop" },
-];
 
 export const whyTiles = [
   { icon: "why-applied", title: "Applied, not theoretical", body: "Every engagement starts with a baseline and a time-boxed pilot. If the pilot doesn’t beat the baseline, we tell you before you spend more." },
@@ -210,8 +231,21 @@ export const trackRecord = {
     { key: "kumbh", title: "Prayagraj Maha Kumbh 2025", tags: ["Cyber threat monitoring", "AI face matching", "Multilingual support"], body: "Digital solutions for one of the world’s largest gatherings: cyber threat monitoring, a digital lost-and-found system with AI face matching and multilingual support, and ICT-based sanitation and tentage monitoring." },
     { key: "land", title: "E-Mahabhoomi, Government of Maharashtra", tags: ["Land records", "Digitisation"], body: "Land records digitisation for the Government of Maharashtra, executed together with our sister concern." },
   ] as const,
-  /** Names only, as supplied. No logo files have been provided. */
-  clients: ["BEL", "Persistent Systems", "Government of Maharashtra", "Government of Delhi", "Kumbh Prayagraj 2025", "Samarthgad Foundation & Schools"],
+};
+
+/** Text and logos from the live site's homepage (2026-12-31). Persistent Systems is from the owner's content document; it is not in the live list. */
+export const customers = {
+  title: ["Some of our Happy Customers", "and Associations"],
+  body: "We proudly serve a diverse range of clients across various industries, delivering tailored solutions that drive success. Explore how we’ve helped businesses achieve their goals.",
+  /** `fill` is the logo's own background, `scale` its size inside the round frame. */
+  list: [
+    { name: "Bharat Electronics Limited (BEL)", logo: "/assets/customers/bel.png", fill: "#00aeef", scale: 0.7 },
+    { name: "Samarthgad Foundation and Schools", logo: "/assets/customers/samarthgad.png", fill: "#d7c6a8", scale: 0.84 },
+    { name: "Kumbh Prayagraj 2025", logo: "/assets/customers/kumbh-2025.png", fill: "#ffffff", scale: 1 },
+    { name: "Government of Maharashtra", logo: "/assets/customers/maharashtra.png", fill: "#ffffff", scale: 0.94 },
+    { name: "Government of Delhi", logo: "/assets/customers/delhi.png", fill: "#ffffff", scale: 0.7 },
+    { name: "Persistent Systems", logo: "/assets/customers/persistent.png", fill: "#ffffff", scale: 0.84 },
+  ],
 };
 
 /** Figma placeholders. Rendered only in draft preview (see src/lib/flags.ts). */

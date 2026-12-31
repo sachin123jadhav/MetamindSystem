@@ -36,7 +36,7 @@ function CtaBand() {
       </div>
       <div className="mt-7 flex flex-wrap gap-3.5 lg:mt-0">
         <Link
-          href={routes.contact}
+          href={routes.contactForm}
           className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-[26px] text-[15px] leading-[normal] font-semibold text-ink transition-transform hover:-translate-y-0.5"
         >
           Talk to Our Experts
@@ -82,7 +82,7 @@ export function SiteFooter() {
       <div className="container-site relative z-10 -mt-[102px]">
         <CtaBand />
       </div>
-      <div className="container-site relative pt-[51px] pb-[110px] lg:pb-[165px]">
+      <div className="container-site relative pt-10 pb-20 sm:pb-[110px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.3fr)] lg:gap-8 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.45fr)] xl:gap-6 min-[1400px]:grid-cols-[420px_180px_210px_230px_1fr] min-[1400px]:gap-0">
           <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <Link href={routes.home} aria-label="Metamind Systems home" className="flex w-fit rounded-2xl bg-white px-[18px] py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
@@ -133,7 +133,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav id="all-services" aria-label="Services" className="scroll-mt-32 lg:pt-4">
+          <nav aria-label="Services" className="lg:pt-4">
             <FooterHeading>Services</FooterHeading>
             <ul className="mt-5 flex flex-col gap-[18px]">
               {services.map((s) => (

@@ -11,7 +11,7 @@ export default function CareersPage() {
     <>
       <PageHero name="Careers" title={careersPage.title} body={careersPage.body} actions={[careersPage.apply]} />
       <CardListSection id="roles-title" heading={["Roles we", "hire for"]} items={careersPage.roles} />
-      <section aria-labelledby="why-join-title" className="bg-white py-16 lg:py-24">
+      <section aria-labelledby="why-join-title" className="bg-white py-8 lg:py-12">
         <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <SplitHeading id="why-join-title" first="Why" second="join" />

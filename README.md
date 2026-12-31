@@ -34,6 +34,7 @@ docs/               asset-manifest.md, owner-decisions.md
 ## Environment variables
 | Variable | Default | Effect |
 |---|---|---|
+| `NEXT_PUBLIC_SHOW_ASK_AI_DEMO` | unset | `1` shows the Ask AI demo (prepared answers, no AI) on a preview deploy. It always shows under `npm run dev`. Keep unset on the live site. |
 | `NEXT_PUBLIC_SHOW_DRAFT_CONTENT` | unset | `1` shows sections that aren't approved for publication yet (testimonial placeholders, blog cards, Ask AI preview, search button) and marks the page `noindex`. Use it only for design-review previews. |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | unset | URL the contact form POSTs JSON to (`name`, `email`, `organisation`, `phone`, `interest`, `message`). Success is shown only on a 2xx response. Unset: the form validates, then tells the visitor nothing was sent and gives the email and phone. |
 

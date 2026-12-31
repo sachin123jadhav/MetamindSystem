@@ -1,9 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { industries, routes } from "@/content/site";
+import { useMotionPaused } from "./ai-motion";
 import { ArrowPill, Icon } from "./ui";
+
+const AUTO_EVERY_MS = 4000;
+/** Rest after the visitor scrolls, swipes or uses the arrows. */
+const AUTO_REST_MS = 8000;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -70,40 +76,125 @@ export function IndustriesCarousel() {
   }, [measure]);
 
   const anim = useRef(0);
-  useEffect(() => () => cancelAnimationFrame(anim.current), []);
+  const lastTouched = useRef(-Infinity);
+  const gliding = useRef<"auto" | "user" | null>(null);
+  useEffect(() => {
+    const el = track.current;
+    return () => {
+      cancelAnimationFrame(anim.current);
+      gliding.current = null;
+      if (el) el.style.scrollSnapType = "";
+    };
+  }, []);
   const stopTween = () => {
+    lastTouched.current = performance.now();
     cancelAnimationFrame(anim.current);
+    gliding.current = null;
     if (track.current) track.current.style.scrollSnapType = "";
   };
-  // Figma: Prev/Next "Scroll to" a page of cards (01 → 04), 500 ms ease-in-out-cubic.
-  const scrollBy = (dir: 1 | -1) => {
+  // Only a sideways swipe takes over: stopping for a vertical one would make the cards jump as the page scrolls.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchEnd = () => {
+    touch.current = null;
+    lastTouched.current = performance.now();
+  };
+  const stepOf = (el: HTMLElement) => ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 392) + 24;
+  const glideTo = useCallback((left: number, ms: number, by: "auto" | "user") => {
     const el = track.current;
-    if (!el || (dir === 1 ? state.atEnd : state.atStart)) return;
-    const step = ((el.firstElementChild as HTMLElement | null)?.offsetWidth ?? 392) + 24;
-    const padRight = parseFloat(getComputedStyle(el).paddingRight) || 0;
-    const perPage = Math.max(1, Math.floor((el.clientWidth - padRight + 24) / step));
+    if (!el) return;
     const from = el.scrollLeft;
-    const max = el.scrollWidth - el.clientWidth;
-    const to = Math.max(0, Math.min(max, Math.round(from / step + dir * perPage) * step));
+    const to = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, left));
+    cancelAnimationFrame(anim.current);
+    gliding.current = null;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.scrollLeft = to;
       return;
     }
-    cancelAnimationFrame(anim.current);
+    gliding.current = by;
     el.style.scrollSnapType = "none";
     const start = performance.now();
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const frame = (now: number) => {
-      const t = Math.min(1, (now - start) / 500);
+      const t = Math.min(1, (now - start) / ms);
       el.scrollLeft = from + (to - from) * ease(t);
       if (t < 1) anim.current = requestAnimationFrame(frame);
-      else el.style.scrollSnapType = "";
+      else {
+        gliding.current = null;
+        el.style.scrollSnapType = "";
+      }
     };
     anim.current = requestAnimationFrame(frame);
+  }, []);
+
+  // Figma: Prev/Next "Scroll to" a page of cards (01 → 04), 500 ms ease-in-out-cubic.
+  const scrollBy = (dir: 1 | -1) => {
+    const el = track.current;
+    lastTouched.current = performance.now();
+    if (!el || (dir === 1 ? state.atEnd : state.atStart)) return;
+    const step = stepOf(el);
+    const padRight = parseFloat(getComputedStyle(el).paddingRight) || 0;
+    const perPage = Math.max(1, Math.floor((el.clientWidth - padRight + 24) / step));
+    glideTo(Math.round(el.scrollLeft / step + dir * perPage) * step, 500, "user");
+  };
+
+  // Auto-scroll: one card at a time, then back to the first. It waits while the visitor is
+  // hovering, tabbing through or has just used the carousel, and obeys "Pause animations".
+  const paused = useMotionPaused();
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // The page stays mounted, hidden, after a card is followed: without this it could come back still on hold.
+  useLayoutEffect(
+    () => () => {
+      setHovered(false);
+      setFocused(false);
+    },
+    [],
+  );
+  useEffect(() => {
+    if (hovered || focused || paused) {
+      const el = track.current;
+      // A card focused mid-move must end up in view, wherever the move had got to.
+      const card = document.activeElement?.closest("li");
+      if (el && focused && gliding.current === "auto" && card && el.contains(card)) {
+        cancelAnimationFrame(anim.current);
+        gliding.current = null;
+        el.style.scrollSnapType = "";
+        card.scrollIntoView({ block: "nearest", inline: "nearest" });
+        return;
+      }
+      // Caught mid-move: settle quickly on the nearest card.
+      if (el && gliding.current === "auto") glideTo(Math.round(el.scrollLeft / stepOf(el)) * stepOf(el), 200, "user");
+      return;
+    }
+    if (!inView) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = setInterval(() => {
+      const el = track.current;
+      if (!el || document.hidden || reduce.matches || touch.current || performance.now() - lastTouched.current < AUTO_REST_MS) return;
+      const step = stepOf(el);
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+      glideTo(atEnd ? 0 : (Math.round(el.scrollLeft / step) + 1) * step, atEnd ? 1200 : 800, "auto");
+    }, AUTO_EVERY_MS);
+    return () => clearInterval(timer);
+  }, [inView, hovered, focused, paused, glideTo]);
+  const hold = {
+    onPointerEnter: (e: PointerEvent) => e.pointerType === "mouse" && setHovered(true),
+    onPointerLeave: () => setHovered(false),
+    // Keyboard focus only: a mouse click on an arrow leaves focus there, which would stop it for good.
+    onFocus: (e: FocusEvent) => setFocused(e.target.matches(":focus-visible")),
+    onBlur: () => setFocused(false),
   };
 
   return (
-    <section id="industries" aria-labelledby="industries-title" className="overflow-x-clip pt-[78px] pb-[120px]">
+    <section id="industries" aria-labelledby="industries-title" className="overflow-x-clip pb-8 lg:pb-12">
       <div className="container-site">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -119,7 +210,7 @@ export function IndustriesCarousel() {
               Production AI for the sectors where accuracy, compliance and scale matter most, shaped by domain experts and measured against real outcomes.
             </p>
           </div>
-          <div className="flex gap-3.5">
+          <div className="flex gap-3.5" {...hold}>
             <CarouselArrow dir="prev" disabled={state.atStart} onClick={() => scrollBy(-1)} />
             <CarouselArrow dir="next" disabled={state.atEnd} onClick={() => scrollBy(1)} />
           </div>
@@ -128,13 +219,21 @@ export function IndustriesCarousel() {
         <ul
           id="industries-track"
           ref={track}
+          {...hold}
           onScroll={measure}
-          onWheel={stopTween}
-          onPointerDown={stopTween}
-          onTouchStart={stopTween}
+          onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && stopTween()}
+          onKeyDown={(e) => ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key) && stopTween()}
+          onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+          onTouchMove={(e) => {
+            const from = touch.current;
+            const t = e.touches[0];
+            if (gliding.current && from && Math.abs(t.clientX - from.x) > Math.abs(t.clientY - from.y)) stopTween();
+          }}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
           tabIndex={0}
           aria-label="Industries"
-          className="mt-12 lg:mt-[69px] mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 overflow-x-auto pr-6 [scrollbar-width:none] lg:pr-[300px] [&::-webkit-scrollbar]:hidden"
+          className="mt-8 lg:mt-10 mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 overflow-x-auto pr-6 [scrollbar-width:none] lg:pr-[300px] [&::-webkit-scrollbar]:hidden"
         >
           {industries.map((ind, i) => (
             <li
@@ -183,7 +282,7 @@ export function IndustriesCarousel() {
                 <Image src={`/assets/industries/icon-${ind.slug}.svg`} alt="" width={56} height={56} unoptimized className="max-w-none" />
               </span>
               <div className="absolute inset-x-7 bottom-7 transition-[translate] duration-[350ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/card:-translate-y-1.5">
-                <h3 className="font-heading text-[24px] leading-[1.2] font-semibold text-white sm:text-[26px]">{ind.title}</h3>
+                <h3 id={`industry-${ind.slug}`} className="font-heading text-[24px] leading-[1.2] font-semibold text-white sm:text-[26px]">{ind.title}</h3>
                 <div className="mt-2 flex items-end justify-between gap-4">
                   <p className="max-w-[262px] font-body text-[15px] leading-[22px] text-[#c9d0e8] transition-colors duration-[350ms] group-hover/card:text-white">{ind.body}</p>
                   <span className="relative mb-[-2px] size-[52px] shrink-0">
@@ -192,11 +291,13 @@ export function IndustriesCarousel() {
                   </span>
                 </div>
               </div>
+              {/* Covers the card; the focus ring is drawn inside because the card clips its edges. */}
+              <Link href={routes.industry(ind.slug)} draggable={false} aria-labelledby={`industry-${ind.slug}`} className="absolute inset-0 rounded-[inherit] outline-offset-[-8px]!" />
             </li>
           ))}
         </ul>
 
-        <div className="mt-[48px] flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4" aria-hidden>
             <span className="text-[15px] font-semibold text-ink">{pad(state.index + 1)}</span>
             <span className="relative h-1 w-[200px] overflow-hidden rounded bg-ink/10 sm:w-[280px]">

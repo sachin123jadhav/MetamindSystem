@@ -1,0 +1,135 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Board } from "@/components/board";
+import { Glyph, type GlyphName } from "@/components/glyph";
+import { OfficeLink } from "@/components/office-link";
+import { PageHero } from "@/components/page-hero";
+import { FooterSpacer, Icon, SplitHeading, hoverLiftDark, hoverLiftLight } from "@/components/ui";
+import { aboutPage, pageMetadata } from "@/content/pages";
+import { industries, partnership, productLinks, routes, services } from "@/content/site";
+
+export const metadata = pageMetadata(aboutPage);
+
+const tile = "flex size-14 items-center justify-center rounded-2xl";
+
+/** Counted from the site's own lists, except the two offices (`contact` in site.ts). */
+const facts = [
+  { value: industries.length, label: "Industries we serve", href: routes.industries },
+  { value: services.length, label: "Services", href: routes.services },
+  { value: productLinks.length, label: "Products", href: routes.products },
+  { value: 2, label: "Offices, India and US", href: "#offices-title" },
+];
+
+function HeroPhoto() {
+  const { photo } = partnership;
+  return (
+    <figure className="relative animate-rise [animation-delay:200ms]">
+      <span aria-hidden className="absolute -inset-6 -z-10 rounded-full bg-brand/30 blur-3xl" />
+      <div className="island-ring animate-none! relative isolate rounded-[28px] p-[3px]">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-[25px] bg-ink">
+          <Image src={photo.src} alt={photo.alt} fill preload sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
+        </div>
+      </div>
+      <figcaption className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/25 bg-navy/80 px-3.5 py-2 text-[13px] leading-[normal] font-semibold text-white">
+        <span aria-hidden className="size-2 rounded-full bg-cyan" />
+        {photo.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function AboutPage() {
+  const { intro, quote, mission, vision, values } = aboutPage;
+  const [lead, ...rest] = intro.paragraphs;
+  return (
+    <>
+      <PageHero name="About Us" title={aboutPage.title} tagline={aboutPage.tagline} body={aboutPage.body} visual={<HeroPhoto />} />
+
+      <div className="bg-[linear-gradient(var(--color-navy)_50%,#fff_50%)]">
+        <ul aria-label="Metamind Systems in numbers" className="container-site grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+          {facts.map((f) => (
+            <li key={f.label} className={`group/fact relative rounded-3xl border-[1.5px] border-line bg-white p-4 shadow-[0_18px_40px_-16px_rgba(11,21,48,0.3)] sm:p-6 ${hoverLiftLight}`}>
+              <Link href={f.href} className="flex flex-col after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-brand! sm:flex-row sm:items-center sm:gap-4">
+                <span className="text-brand-gradient w-fit font-display text-[44px] leading-none font-bold sm:text-[56px]">{f.value}</span>
+                <span className="mt-1 text-sm leading-[1.35] font-semibold text-ink sm:text-base">{f.label}</span>
+              </Link>
+              <Icon name="arrow-right-blue" size={14} className="absolute top-5 right-5 transition-transform group-hover/fact:translate-x-0.5 max-sm:hidden" />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section aria-labelledby="intro-title" className="bg-white py-8 lg:py-12">
+        <div className="container-site grid items-center gap-8 lg:grid-cols-2 xl:gap-16">
+          <div>
+            <SplitHeading id="intro-title" first={intro.title[0]} second={intro.title[1]} />
+            <p className="mt-5 border-l-[3px] border-brand pl-5 text-lg leading-[1.6] font-semibold text-ink">{lead}</p>
+            <div className="mt-5 flex flex-col gap-4 font-body text-[17px] leading-7 text-muted">
+              {rest.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <figure className="reveal relative isolate overflow-hidden rounded-[32px] bg-navy p-7 sm:p-10">
+            <span aria-hidden className="absolute -right-20 -bottom-28 -z-10 size-80 rounded-full bg-brand/45 blur-[80px]" />
+            <span aria-hidden className="absolute -top-24 -left-20 -z-10 size-64 rounded-full bg-violet/35 blur-[80px]" />
+            <span aria-hidden className="text-soft-gradient block h-12 font-accent text-[96px] leading-none italic">“</span>
+            <blockquote className="mt-4 font-heading text-lg leading-[1.6] font-semibold text-white sm:text-[22px]">{quote.text}</blockquote>
+            <figcaption className="mt-6 flex items-center gap-3 text-[15px] leading-[normal] font-semibold text-cyan">
+              <span aria-hidden className="h-0.5 w-[26px] bg-cyan" />
+              {quote.by}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-label="Mission and vision" className="bg-surface py-8 lg:py-12">
+        <div className="container-site grid gap-5 lg:grid-cols-12">
+          <div className={`relative isolate overflow-hidden rounded-[28px] border-[1.5px] border-line bg-white p-7 shadow-[0_14px_36px_rgba(11,21,48,0.06)] sm:p-9 lg:col-span-7 ${hoverLiftLight}`}>
+            <Glyph name="target" size={260} className="absolute -top-16 -right-16 -z-10 text-brand/6" />
+            <span className={`${tile} bg-brand-gradient text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)]`}>
+              <Glyph name="target" />
+            </span>
+            <h2 className="mt-5 font-heading text-2xl leading-[1.25] font-bold text-ink sm:text-[28px]">{mission.title}</h2>
+            <p className="mt-3 text-[17px] leading-7 font-semibold text-ink">{mission.lead}</p>
+            <p className="mt-3 font-body text-base leading-[26px] text-muted">{mission.body}</p>
+          </div>
+          <div className="bg-brand-gradient relative isolate flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-9 lg:col-span-5">
+            <Glyph name="eye" size={300} className="absolute -right-16 -bottom-20 -z-10 text-white/10" />
+            <span className={`${tile} bg-white/15 text-white`}>
+              <Glyph name="eye" />
+            </span>
+            <h2 className="mt-5 font-heading text-2xl leading-[1.25] font-bold text-white sm:text-[28px]">{vision.title}</h2>
+            <p className="mt-3 text-xl leading-[1.6] font-bold text-white">{vision.lead}</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="values-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+        <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
+        <div className="container-site">
+          <SplitHeading id="values-title" first={values.title[0]} second={values.title[1]} tone="dark" />
+          <ul className="reveal mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 xl:grid-cols-4">
+            {values.list.map((v, i) => (
+              <li key={v.title} className={`group/value relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${hoverLiftDark}`}>
+                <span aria-hidden className="absolute -top-20 -right-20 -z-10 size-48 rounded-full bg-brand/25 blur-2xl transition-[scale] duration-500 group-hover/value:scale-150" />
+                <div className="flex items-start justify-between">
+                  <span className={`${tile} bg-cyan/12 text-cyan`}>
+                    <Glyph name={v.glyph as GlyphName} />
+                  </span>
+                  <span aria-hidden className="font-display text-[44px] leading-none font-bold text-white/15">0{i + 1}</span>
+                </div>
+                <h3 className="mt-5 font-heading text-xl leading-[1.3] font-bold text-white">{v.title}</h3>
+                <p className="mt-2 font-body text-base leading-[26px] text-on-dark">{v.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Board action={{ label: "Meet the team", href: routes.team }} />
+      <OfficeLink />
+      <FooterSpacer />
+    </>
+  );
+}

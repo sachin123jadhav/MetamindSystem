@@ -22,7 +22,7 @@ const leafMirrored = "rounded-tr-[28%_26%] rounded-bl-[28%_26%] rounded-tl-2xl r
 export function KumbhSection() {
   const { video, photos } = kumbh;
   return (
-    <section id="kumbh-2025" aria-labelledby="kumbh-title" className="relative isolate overflow-hidden bg-navy py-20 lg:py-[110px]">
+    <section id="kumbh-2025" aria-labelledby="kumbh-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
       {/* The tent city, faded into the navy */}
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[760px] [mask-image:linear-gradient(180deg,#000_20%,transparent)]">
         <Image src="/assets/kumbh/tent-city.jpg" alt="" fill sizes="100vw" className="object-cover opacity-35" />
@@ -45,7 +45,7 @@ export function KumbhSection() {
           </ArrowPill>
         </div>
 
-        <div className="reveal mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_270px]">
+        <div className="reveal mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_270px]">
           <div className="rounded-[32px] bg-linear-to-br from-cyan via-brand to-violet p-[2px] shadow-[0_30px_90px_-30px_rgba(70,211,255,0.55)]">
             <VideoPopup
               id={video.id}

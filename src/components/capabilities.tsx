@@ -4,7 +4,7 @@ import { ArrowPill, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 export function Capabilities() {
   return (
-    <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-20 lg:py-[120px]">
+    <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-8 lg:py-12">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -15,13 +15,13 @@ export function Capabilities() {
             <p className="max-w-[520px] font-body text-lg leading-[29px] text-muted">
               From research to production and beyond, engineered for performance, data security and long-term reliability.
             </p>
-            <ArrowPill href={routes.allServices} className="mt-[22px] text-[15px]">
+            <ArrowPill href={routes.services} className="mt-[22px] text-[15px]">
               View All Services
             </ArrowPill>
           </div>
         </div>
 
-        <ul className="reveal mt-12 grid gap-6 md:grid-cols-2 lg:mt-[58px] lg:grid-cols-3">
+        <ul className="reveal mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {capabilities.map((c) => (
             <li key={c.n} className={`group/cap rounded-[28px] border-[1.5px] border-line bg-white p-5 shadow-[0_14px_36px_rgba(11,21,48,0.06)] lg:min-h-[538px] ${hoverLiftLight}`}>
               <div className="relative overflow-hidden rounded-[18px]">

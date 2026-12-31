@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { MotionToggle } from "@/components/ai-motion";
-import { AskAiLauncher } from "@/components/ask-ai-launcher";
+import { AskAiDemo } from "@/components/ask-ai-demo";
 import { BackToTop } from "@/components/back-to-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { showDraftContent } from "@/lib/flags";
+import { showAskAiDemo } from "@/lib/flags";
 import { inter, montserrat, nunito, playfair, rajdhani } from "./fonts";
 import "./globals.css";
 
 /** Fallback title; every page sets its own title and description. */
 export const metadata: Metadata = {
   title: "Metamind Systems",
-  robots: showDraftContent ? { index: false, follow: false } : undefined,
+  robots: showAskAiDemo ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -31,8 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MotionToggle />
-        <BackToTop raised={showDraftContent} />
-        {showDraftContent && <AskAiLauncher />}
+        <BackToTop raised={showAskAiDemo} />
+        {showAskAiDemo && <AskAiDemo />}
       </body>
     </html>
   );

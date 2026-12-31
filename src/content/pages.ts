@@ -1,6 +1,6 @@
 /**
  * Inner-page content, copied verbatim from "Metamind website content – designer copy.docx" (2026-12-30),
- * except the company name, which is always "Metamind Systems", the Vaarta and Mini ERP pages, and the Kumbh page (from the live site).
+ * except the company name, which is always "Metamind Systems", the Vaarta and Mini ERP pages, the services overview's search text, the live Cyber Security text, and the About, Team and Kumbh pages (from the live site; see each).
  * Kept apart from site.ts so this copy is not bundled into client components.
  */
 import type { Metadata } from "next";
@@ -11,7 +11,28 @@ export type Action = { label: string; href: string };
 
 export const pageMetadata = ({ seo }: { seo: Seo }): Metadata => ({ title: seo.title, description: seo.description });
 
-export type ServicePageContent = { name: string; icon: string; seo: Seo; title: string; body: string; deliver: string[] };
+export type ServicePageContent = {
+  name: string;
+  icon: string;
+  seo: Seo;
+  title: string;
+  body: string;
+  deliver: string[];
+  /** Cyber Security only: practice areas from the live page, shown before `deliver`. */
+  solutions?: { title: [string, string]; list: { title: string; points: string[] }[]; photos: { src: string; alt: string }[] };
+  /** Text shown beside three photos, just above `deliver`. */
+  approach?: { title: [string, string]; body: string; photos: { src: string; alt: string }[] };
+};
+
+/** Title and text are from the homepage's "What We Do" section (`capabilities.tsx`), in the content document. The search text is new. */
+export const servicesOverview = {
+  seo: {
+    title: "All Services | Metamind Systems",
+    description: "AI and machine learning, LLM integration, intelligent automation, software products, digital transformation, cyber security and e-governance from Metamind Systems.",
+  },
+  title: "End-to-End AI Services",
+  body: "From research to production and beyond, engineered for performance, data security and long-term reliability.",
+};
 
 export const servicePages = {
   aiMachineLearning: {
@@ -76,8 +97,36 @@ export const servicePages = {
       title: "AI-Driven Cyber Security & Threat Monitoring | Metamind Systems",
       description: "Threat monitoring, phishing and fake-website detection and security support, backed by our MoU with BEL and Persistent Systems.",
     },
-    title: "See threats early, act on them fast",
-    body: "We monitor the web, social media and your own systems for signs of attack: fake websites, phishing campaigns, impersonation and unusual activity. We designed cyber threat monitoring of this kind for Prayagraj Maha Kumbh 2025, where fraud targeting visitors was a real risk. Cyber security is also a focus area of our MoU with BEL and Persistent Systems.",
+    /** The title, the first line and `solutions` are from metamindsystem.com/cyber-security (2026-12-31); `approach` and `deliver` are from the document. */
+    title: "Cyber Security Solutions",
+    body: "Our cybersecurity solutions empower organizations with proactive protection, real-time threat detection, and compliance assurance.",
+    solutions: {
+      title: ["Key Cyber Security", "Solutions for Organizations"],
+      list: [
+        { title: "Threat Detection and Monitoring", points: ["Implement advanced threat detection systems to identify and respond to potential cyber threats in real-time.", "Utilize Security Information and Event Management (SIEM) tools to aggregate and analyze security data from across the organization."] },
+        { title: "Incident Response Planning", points: ["Develop a comprehensive incident response plan that outlines procedures for addressing security breaches.", "Conduct regular drills and simulations to ensure that all team members are familiar with their roles during a cyber incident."] },
+        { title: "Data Protection and Encryption", points: ["Employ encryption technologies to protect sensitive data both at rest and in transit.", "Implement data loss prevention (DLP) solutions to monitor and control data transfers within and outside the organization."] },
+        { title: "Employee Training and Awareness", points: ["Provide ongoing training programs to educate employees about cyber threats and safe online practices.", "Foster a culture of security awareness where employees are encouraged to report suspicious activities."] },
+        { title: "Network Security Measures", points: ["Utilize firewalls, intrusion detection systems (IDS), and intrusion prevention systems (IPS) to safeguard the network perimeter.", "Regularly update and patch systems to protect against known vulnerabilities."] },
+        { title: "Compliance and Regulatory Adherence", points: ["Ensure that your organization complies with relevant regulations such as GDPR, HIPAA, or PCI-DSS.", "Conduct regular audits to assess compliance and identify areas for improvement."] },
+        { title: "Cloud Security Solutions", points: ["Implement security measures specifically designed for cloud environments, including identity and access management (IAM) and secure configurations.", "Regularly review cloud service provider security practices to ensure they meet your organization’s standards."] },
+        { title: "Third-Party Risk Management", points: ["Assess the security posture of third-party vendors and partners to mitigate risks associated with supply chain vulnerabilities.", "Establish clear security requirements and conduct regular assessments of third-party compliance."] },
+      ],
+      photos: [
+        { src: "/assets/cyber-security/team-1.jpg", alt: "Two colleagues looking at a screen in an office at night" },
+        { src: "/assets/cyber-security/team-2.jpg", alt: "Woman working at a computer beside a desk lamp" },
+        { src: "/assets/cyber-security/team-3.jpg", alt: "Man typing behind a glowing padlock graphic" },
+      ],
+    },
+    approach: {
+      title: ["See threats early,", "act on them fast"],
+      body: "We monitor the web, social media and your own systems for signs of attack: fake websites, phishing campaigns, impersonation and unusual activity. We designed cyber threat monitoring of this kind for Prayagraj Maha Kumbh 2025, where fraud targeting visitors was a real risk. Cyber security is also a focus area of our MoU with BEL and Persistent Systems.",
+      photos: [
+        { src: "/assets/cyber-security/cloud.jpg", alt: "Laptop showing a padlock symbol" },
+        { src: "/assets/cyber-security/data.jpg", alt: "Hands on a laptop behind a shield and padlock graphic" },
+        { src: "/assets/cyber-security/malware.jpg", alt: "Malware warning sign over lines of code" },
+      ],
+    },
     deliver: ["Open-source threat monitoring", "Fake website and phishing detection", "Social media monitoring", "Anomaly detection in logs and transactions", "Vendor and third-party verification", "Surveillance solutions"],
   },
   eGovernance: {
@@ -110,29 +159,6 @@ export type ProductPageContent = {
 };
 
 export const productPages = {
-  hrms: {
-    name: "WorkFusion HRMS",
-    icon: "product-hrms",
-    seo: {
-      title: "WorkFusion HRMS – HR & Attendance Software India | Metamind Systems",
-      description: "Attendance with face and location checks, leave, timelogs and payslips in one configurable HR platform that connects to your ERP.",
-    },
-    title: "WorkFusion HRMS",
-    tagline: "Efficient. Error-free. Easy.",
-    body: "WorkFusion HRMS handles the everyday work of HR, from attendance and leave to timelogs and payslips, in one platform that adapts to how your company works. It can be configured for any industry and connects with your existing ERP.",
-    featuresHeading: ["Everything HR needs,", "in one place"],
-    features: [
-      "Mobile attendance with face recognition and location limits",
-      "Multiple punches, attendance correction and manual entry",
-      "Leave application and approval",
-      "Timelog for projects and tasks",
-      "Instant payslip generation",
-      "Holiday, visitor, outstation and employee management",
-      "Secure file management for HR documents",
-    ],
-    primary: { label: "Book a Demo", href: routes.contact },
-    secondary: { label: "Download Brochure", href: null },
-  },
   /* Vaarta and Mini ERP: built only from the owner's product-card text; full page copy is still to come. */
   vaarta: {
     name: "Vaarta",
@@ -147,7 +173,7 @@ export const productPages = {
     featuresHeading: ["Secure communication,", "in one app"],
     features: ["Audio calls", "Video calls", "Chat", "Desktop and mobile", "Runs on your own server", "Conversations under your control"],
     trust: "Vaarta runs on your own server, so your organisation’s conversations stay under your control.",
-    primary: { label: "Book a Demo", href: routes.contact },
+    primary: { label: "Book a Demo", href: routes.contactForm },
   },
   dms: {
     name: "DMS",
@@ -170,7 +196,7 @@ export const productPages = {
       "Dashboard of document activity",
     ],
     builtFor: ["Government departments", "Universities and schools", "Healthcare", "Legal firms", "Financial institutions", "Manufacturing", "Real estate", "Non-profits", "Research organisations"],
-    primary: { label: "Book a Demo", href: routes.contact },
+    primary: { label: "Book a Demo", href: routes.contactForm },
   },
   miniErp: {
     name: "Mini ERP",
@@ -184,10 +210,69 @@ export const productPages = {
     body: "HRMS, project management and secure communication combined into one integrated ERP for growing teams, deployable on your own server.",
     featuresHeading: ["One integrated ERP", "for growing teams"],
     features: ["HRMS", "Project management", "Secure communication"],
-    primary: { label: "Book a Demo", href: routes.contact },
+    primary: { label: "Book a Demo", href: routes.contactForm },
   },
 } satisfies Record<string, ProductPageContent>;
 
+/**
+ * From metamindsystem.com/about (2026-12-31), including the text behind its "Read More" buttons. The live page prints two
+ * sentences of the mission twice; here they appear once. The hero line is the live page's search description, shortened.
+ */
+export const aboutPage = {
+  seo: {
+    title: "About Metamind Systems | IT & Software Company in Pune",
+    description: "Metamind Systems Pvt. Ltd. is a technology company in Pune, India and Texas, USA delivering client-centric software and e-governance solutions.",
+  },
+  title: "About Metamind Systems",
+  tagline: "Imagine, Inspire, Innovate",
+  body: "A technology company in Pune, India and Texas, USA, delivering client-centric software and e-governance solutions.",
+  intro: {
+    title: ["Catalysts for change,", "beyond a digital platform"],
+    paragraphs: [
+      "At Metamind Systems, we go beyond being just another digital platform company. We are catalysts for change, empowering businesses to transform, innovate and connect with their audience in meaningful ways.",
+      "Metamind Systems Pvt. Ltd. is a dynamic software development company committed to driving digital transformation for businesses worldwide. With a focus on sustainable solutions, we empower organizations to thrive in the digital age. Our expertise extends to crafting innovative Software as a Product (SaaP) and Software as a Service (SaaS) solutions, particularly in the Healthcare, Education, and Fintech sectors.",
+      "We pride ourselves on delivering cutting-edge technologies that enhance operational efficiency and foster growth. At Metamind Systems, we believe in harnessing the power of technology to create meaningful impact and transformative experiences for our clients.",
+    ],
+  },
+  quote: {
+    text: "Adapting to the ever-changing technological landscape requires us to continually navigate the waters, embracing both traditional and innovative approaches. It is essential to maintain a relentless pursuit of progress without losing sight of our goal: to strive for greater achievements.",
+    by: "Co-founder & Director",
+  },
+  mission: {
+    title: "Our Mission",
+    lead: "To establish ourselves as trusted technology leaders by delivering innovative solutions that drive sustainable growth and digital excellence for our clients.",
+    body: "At the core of our values is delivering client-centric solutions that optimize productivity while adhering to service excellence. Guided by our motto, “Imagine, Inspire, Innovate” we strive to implement result-oriented strategies to shape product design and development processes. Our team of dedicated professionals combines their expertise to achieve our ultimate mission of establishing ourselves as trusted technology leaders. By leveraging the best of their skills, we work towards building our identity as a credible force in the industry.",
+  },
+  vision: {
+    title: "Our Vision",
+    lead: "To be recognized globally as a premier software (technology) solutions provider, known for our innovative approaches and commitment to delivering exceptional value.",
+  },
+  values: {
+    title: ["Our Core", "Values"],
+    list: [
+      { glyph: "bulb", title: "Innovation", body: "Embracing new technologies and creative solutions." },
+      { glyph: "layers", title: "Transparency", body: "Building lasting relationships through transparency." },
+      { glyph: "check", title: "Ownership", body: "Ensuring client success through dedicated service and on-time delivery." },
+      { glyph: "heart", title: "Customer Satisfaction", body: "Always focused on ensuring customer satisfaction and long-term success." },
+    ],
+  },
+  /** New heading; the addresses are `contact` in site.ts. */
+  offices: { title: ["Our offices", "in India and the US"] },
+};
+
+/** Shown on both the About and the Team page. Names, titles and photos are from metamindsystem.com/about (2026-12-31). */
+export const board = {
+  title: ["Board", "of Directors"],
+  people: [
+    { name: "Hrishikesh Kinikar", role: "Founder & Chairman", photo: "/assets/team/hrishikesh-kinikar.jpg" },
+    { name: "Shashank Patil", role: "Founder & Chairman", photo: "/assets/team/shashank-patil.jpg" },
+  ],
+};
+
+/**
+ * The SEO text, title and first line are from the content document. Everything else is from metamindsystem.com/team
+ * (2026-12-31), with small punctuation fixes; it replaces the document's shorter biographies.
+ */
 export const teamPage = {
   seo: {
     title: "Our Team | Metamind Systems, Pune",
@@ -195,16 +280,48 @@ export const teamPage = {
   },
   title: "The people behind Metamind Systems",
   body: "Our leadership brings decades of experience across software delivery, e-governance, industrial technology and operations, in India and the US.",
-  founders: [
-    { name: "Hrishikesh Kinikar", role: "Founder & Chairman" },
-    { name: "Shashank Patil", role: "Founder & Chairman" },
+  strength: {
+    title: ["Our Strength:", "A Skilled Team"],
+    body: "At Metamind Systems Pvt. Ltd. we believe that our greatest asset is our talented and dedicated team of software developers. Our skilled professionals are the backbone of our success, driving innovation and delivering exceptional results for our clients.",
+    images: [
+      { src: "/assets/team/software-development.jpg", alt: "Illustration of a laptop surrounded by lines of code and programming languages" },
+      { src: "/assets/team/programming-languages.jpg", alt: "Illustration of apps on a desktop screen and a phone, with the names of programming languages" },
+    ],
+  },
+  /** `tags` here and in `expertise` are picked out of each card's own text or the live page, not extra claims. */
+  members: {
+    title: ["Our Skilled", "Expert Team"],
+    list: [
+      { name: "Vikram Dhruv", role: "Chief Executive Officer - US Division", experience: "20", bio: "With over 20 years of combined experience in IT systems integration, Engineering training, and Industrial services, Vikram leads our US operations with a focus on delivering exceptional technological solutions. His extensive network across North and Latin America bridges key partnerships with enterprises, driving digital transformation across multiple sectors.", tags: ["Industrial automation integration", "Cross-border technology solutions", "IT workforce development"] },
+      { name: "Amol Shah", role: "AVP Operations & HR", experience: "22+", bio: "With an MBA in International Business and a Diploma in Human Resources, Amol leads operations and HR with over two decades of experience in strategic HR management, process optimization, and ISO standardization. His focus is on workforce efficiency, operational excellence, and fostering scalable frameworks that align with organizational goals. He is also the Point Of Contact for the organisation.", tags: ["MBA in International Business", "Diploma in HR"] },
+      { name: "Sachin Jadhav", role: "Senior Web & UI/UX Designer", experience: "16+", bio: "With expertise in HTML, CSS, and modern design tools including Figma and Photoshop, Sachin creates visually stunning, user-centric digital experiences. His comprehensive experience spans WordPress, OpenCart, Shopify, and React JS development, ensuring seamless technical execution of every design vision. For 16 years, he has blended artistic creativity with technical precision to deliver designs that captivate users while driving business results.", tags: ["Figma", "Photoshop", "WordPress", "Shopify", "React JS"] },
+      { name: "Tauseef Mallabadkar", role: "Tech Lead", experience: "14+", bio: "Experienced tech lead specializing in both backend and frontend development. Proven track record of designing scalable systems, leading cross-functional teams, and delivering high-impact digital solutions across diverse industries. Successfully contributed to e-Governance projects through on-site visits, client coordination, and meetings with senior government officials.", tags: ["Backend development", "Frontend development", "e-Governance projects"] },
+    ],
+  },
+  expertise: {
+    title: ["Expertise Across", "Diverse Technologies"],
+    body: "Our team comprises experts in a wide range of technologies and programming languages, including but not limited to:",
+    list: [
+      { glyph: "code", title: "Frontend Development", body: "Proficient in HTML, CSS, JavaScript, and modern frameworks like React, our developers create intuitive and engaging user interfaces that enhance user experience.", tags: ["HTML", "CSS", "JavaScript", "React"] },
+      { glyph: "server", title: "Backend Development", body: "With a strong command of languages such as Python, Java, and Node.js, our backend developers build robust and scalable server-side applications that power our solutions.", tags: ["Python", "Java", "Node.js"] },
+      { glyph: "phone", title: "Mobile Development", body: "Our mobile app developers are skilled in both iOS and Android platforms, ensuring that we deliver seamless and high-performing applications to meet the needs of our users.", tags: ["iOS", "Android"] },
+      { glyph: "cloud", title: "Cloud Solutions", body: "Our team is well-versed in cloud technologies, enabling us to design and implement scalable solutions that leverage the power of cloud computing.", tags: ["Cloud technologies", "Scalable solutions"] },
+    ],
+  },
+  /** New heading for the three cards below. */
+  cultureTitle: ["The way", "we work"],
+  culture: [
+    { glyph: "book", title: "Commitment to Continuous Learning", body: "In the fast-paced world of technology, staying ahead of the curve is essential. Our team is committed to continuous learning and professional development. We encourage our developers to pursue certifications and skill improvement programs. Training and knowledge sharing within the organization is highly encouraged and takes place frequently. This dedication to growth ensures that we remain at the forefront of technological advancements and best practices." },
+    { glyph: "people", title: "Collaborative Culture", body: "Collaboration is key to our success. Our skilled team works closely together, fostering an environment where ideas can flourish. We believe that the best solutions come from diverse perspectives, and our collaborative culture encourages open communication and teamwork. This synergy not only enhances our problem-solving capabilities but also leads to innovative solutions that exceed our clients’ expectations." },
+    { glyph: "check", title: "Proven Track Record", body: "Our skilled team has a proven track record of delivering high-quality software solutions on time and within budget. We take pride in our ability to understand our clients’ unique needs and translate them into effective software applications. Our commitment to excellence has earned us the trust of numerous clients across various industries." },
   ],
-  members: [
-    { name: "Vikram Dhruv", role: "Chief Executive Officer, US Division", bio: "20 years in IT systems integration, engineering training and industrial services. Leads our US operations, with a focus on industrial automation, cross-border technology delivery and IT workforce development." },
-    { name: "Amol Shah", role: "AVP, Operations & HR", bio: "22+ years in operations and HR leadership, with an MBA in International Business and a Diploma in HR. Leads HR strategy, process improvement and ISO-standard practices across the company." },
-    { name: "Tauseef Mallabadkar", role: "Tech Lead", bio: "14+ years in full-stack development, leading cross-functional teams on e-governance projects from design to delivery, including coordination with government stakeholders." },
-    { name: "Sachin Jadhav", role: "Senior Web & UI/UX Designer", bio: "16+ years designing websites and applications, from interface design in Figma to builds in React, WordPress and Shopify." },
-  ],
+  join: {
+    title: "Join Us on Our Journey",
+    body: "At Metamind Systems Pvt. Ltd., we are proud of our skilled team and the exceptional work they do. As we continue to grow and evolve, we invite you to join us on our journey. Whether you are a potential client looking for a reliable software development partner or a talented individual seeking to be part of our dynamic team, we welcome you to connect with us.",
+    closing: "Together, we can achieve great things!",
+    careers: { label: "See Careers", href: routes.careers },
+    contact: { label: "Contact Us", href: routes.contact },
+  },
 };
 
 export const careersPage = {
@@ -217,6 +334,20 @@ export const careersPage = {
   roles: ["Python developers", "AI/ML engineers", "Data engineers", "QA and test engineers", "UI/UX designers", "Business analysts"],
   why: ["Real projects with real users", "Daily work with global and Indian AI models", "Learn from leaders with 15–20+ years of experience", "Office in Kothrud, Pune"],
   apply: { label: "Apply Now", href: `${contact.email.href}?subject=Careers` },
+};
+
+/** The SEO title and the map come from metamindsystem.com/contact (2026-12-31). The visible title and intro are new, built from the details in site.ts. */
+export const contactPage = {
+  seo: {
+    title: "Contact Metamind Systems | Pune, India & Texas, USA",
+    description: "Contact Metamind Systems about AI, custom software and e-governance projects. Offices in Kothrud, Pune and Texas, USA. Call +91 20 26059659.",
+  },
+  title: "Let’s talk about your project",
+  body: "Call us, email us or send a message. Our offices are in Pune, India and Texas, USA.",
+  map: {
+    embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d236.46196982419744!2d73.80053554935675!3d18.51120146169766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf00529e5193%3A0x7c8146d6f7d0e747!2sMetamind%20Systems%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin",
+    link: "https://www.google.com/maps/search/?api=1&query=Metamind%20Systems%20Pvt.%20Ltd.%2C%20Kothrud%2C%20Pune%20411038",
+  },
 };
 
 /** From metamindsystem.com/kumbh2025 (2026-12-31). Changed: the company name, and the event dates are in the past tense. */

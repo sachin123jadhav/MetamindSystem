@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AboutProducts } from "@/components/about-products";
 import { CapabilityRibbons } from "@/components/capability-ribbons";
 import { Capabilities } from "@/components/capabilities";
+import { Customers } from "@/components/customers";
 import { FaqContact } from "@/components/faq-contact";
 import { Hero, ImpactStrip } from "@/components/hero";
 import { IndustriesCarousel } from "@/components/industries-carousel";
@@ -40,7 +41,7 @@ export default function Home() {
       <FaqContact />
       {showDraftContent && <Insights />}
       <KumbhSection />
-      <div aria-hidden className="h-12 bg-surface lg:h-20" />
+      <Customers />
       <FooterSpacer />
     </>
   );

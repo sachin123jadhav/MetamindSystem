@@ -114,12 +114,38 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `public/assets/partnership/mou-signing.jpg` | `Metamind.da137249.jpg`, 1800x1200, re-saved |
 | `public/assets/partnership/logo-metamind.png`, `logo-bel.png`, `logo-persistent.png` | `MoU.1fe976f0.jpg`, one strip cut into three; white background, so use on white only |
 
+## Customer logos (from metamindsystem.com, 2026-12-31, not from Figma)
+| Asset | Source on the live site |
+|---|---|
+| `public/assets/customers/bel.png`, `samarthgad.png`, `kumbh-2025.png`, `maharashtra.png` | The logo files of the customers slider, re-saved |
+| `public/assets/customers/delhi.png` | Same, with a stray orange line in one corner removed |
+| `public/assets/customers/persistent.png` | The symbol cut from `partnership/logo-persistent.png` |
+
 ## Kumbh 2025 (from metamindsystem.com, 2026-12-31, not from Figma)
 | Asset | Source on the live site |
 |---|---|
 | `public/assets/kumbh/tent-city.jpg` | `Magh-Mela-3.0cd23b3f.jpg`, 1280x720, re-saved smaller |
 | `public/assets/kumbh/lost-found-centre.jpg` | `Magh-Mela-1.549c656a.jpg`, 1280x720, re-saved smaller |
 | `public/assets/kumbh/inauguration-1.jpg` to `-3.jpg` | `About.916ec816.png`, one collage cut into three, only 300 px wide each. Its rounded corners are filled white, so keep the rounded frames |
+
+## Team and About photos (`public/assets/team/`, from metamindsystem.com, 2026-12-31, unchanged)
+| File | Source |
+|---|---|
+| `hrishikesh-kinikar.jpg` | `HrishikeshKinikar.de4c979e.jpg`, 400x400 |
+| `shashank-patil.jpg` | `ShashakPatil.e1dc0351.jpg`, 536x536 |
+| `software-development.jpg` | `team-2.9b95719a.jpg`, 281x315 |
+| `programming-languages.jpg` | `team-3.0321347c.jpg`, 281x314 |
+
+## WorkFusion (`public/assets/workfusion/`, 2026-12-31)
+| File | Source |
+|---|---|
+| `workfusion-promo-1080p.mp4`, `workfusion-promo-720p.mp4` | The owner's local copies; the 1080p file has the same size as the one on metamindsystem.com/workfusion. 80 seconds, captions in the picture |
+| `demo-poster.jpg` | Closing frame (1:18) of that video |
+| `workfusion-hrms-brochure.pdf` | `metamindsystem.com/assets/img/WorkFusionBrochure.pdf`, unchanged |
+| `branch-geofence.webp`, `add-employee.webp`, `add-role.webp`, `leave-type.webp`, `shift-policy.webp`, `salary-component.webp` | Screenshots in the owner's product guide PDF, re-saved as WebP. The map needs its "© OpenStreetMap contributors" credit |
+
+## Cyber Security photos (`public/assets/cyber-security/`, from metamindsystem.com/cyber-security, 2026-12-31, unchanged)
+`team-1.jpg` to `team-3.jpg` are `about-image-1` to `-3`; `cloud.jpg`, `data.jpg` and `malware.jpg` are `cyber-security-1` to `-3`. All are only about 300 px wide, so keep them small.
 
 ## Fonts (`src/app/fonts/`, SIL Open Font License, from Fontsource 5.3.0)
 | Family | Weights | Used for |

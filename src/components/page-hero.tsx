@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Action } from "@/content/pages";
 import { routes } from "@/content/site";
 import { NeuralField } from "./ai-motion";
@@ -24,13 +25,13 @@ function OrbitIcon({ icon }: { icon: string }) {
 
 const actionClass = "group inline-flex h-[55.6px] items-center gap-2 rounded-[40px] px-7 font-display text-base font-semibold leading-[1.6] text-white";
 
-/** Dark opening section of every inner page. The first action is the filled button. */
-export function PageHero({ section, name, title, tagline, body, icon, actions = [] }: { section?: string; name: string; title: string; tagline?: string; body?: string; icon?: string; actions?: Action[] }) {
+/** Dark opening section of every inner page. The first action is the filled button. `visual` takes the right-hand column instead of `icon`. */
+export function PageHero({ section, sectionHref, name, title, tagline, body, icon, visual, actions = [] }: { section?: string; sectionHref?: string; name: string; title: string; tagline?: string; body?: string; icon?: string; visual?: ReactNode; actions?: Action[] }) {
   return (
     <section id="top" aria-labelledby="page-title" className="relative isolate overflow-hidden bg-navy">
       <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
       <NeuralField />
-      <div className={`container-site grid items-center gap-14 pt-[130px] pb-20 lg:pt-[170px] lg:pb-[110px] ${icon ? "lg:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
+      <div className={`container-site grid items-center gap-14 pt-[104px] pb-10 lg:pt-[130px] lg:pb-14 ${visual ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]" : icon ? "lg:grid-cols-[minmax(0,1fr)_380px]" : ""}`}>
         <div className="max-w-[780px]">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm leading-[normal] font-medium text-on-dark">
@@ -42,7 +43,13 @@ export function PageHero({ section, name, title, tagline, body, icon, actions = 
               {section && (
                 <li className="flex gap-2.5">
                   <span aria-hidden>/</span>
-                  {section}
+                  {sectionHref ? (
+                    <Link href={sectionHref} className="hover:text-white">
+                      {section}
+                    </Link>
+                  ) : (
+                    section
+                  )}
                 </li>
               )}
               <li className="flex gap-2.5">
@@ -73,7 +80,7 @@ export function PageHero({ section, name, title, tagline, body, icon, actions = 
             </div>
           )}
         </div>
-        {icon && <OrbitIcon icon={icon} />}
+        {visual ?? (icon && <OrbitIcon icon={icon} />)}
       </div>
     </section>
   );
