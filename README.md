@@ -38,6 +38,8 @@ docs/               asset-manifest.md, owner-decisions.md
 | `NEXT_PUBLIC_SHOW_DRAFT_CONTENT` | unset | `1` shows sections that aren't approved for publication yet (testimonial placeholders, blog cards, Ask AI preview, search button) and marks the page `noindex`. Use it only for design-review previews. |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | unset | URL the contact form POSTs JSON to (`name`, `email`, `organisation`, `phone`, `interest`, `message`). Success is shown only on a 2xx response. Unset: the form validates, then tells the visitor nothing was sent and gives the email and phone. |
 
+On Vercel, a changed variable takes effect only after a new deployment. Remove `NEXT_PUBLIC_SHOW_ASK_AI_DEMO` and redeploy before connecting the real domain: it shows the demo chat and keeps the site out of search engines.
+
 Both are read at build time, so rebuild after changing them.
 
 ## Design source
