@@ -108,6 +108,19 @@ Every file in `public/assets/` and the Figma layer it came from. Source: Figma f
 | `2240:1844` | Image | `public/assets/insights/post-llm-faqs.jpg` | JPG | — | image 4064000a23 | 92325 |
 | `2240:1853` | Image | `public/assets/insights/post-ai-agents.jpg` | JPG | — | image d7e2e54be7 | 80718 |
 
+## Partnership section (from metamindsystem.com, 2026-12-31, not from Figma)
+| Asset | Source on the live site |
+|---|---|
+| `public/assets/partnership/mou-signing.jpg` | `Metamind.da137249.jpg`, 1800x1200, re-saved |
+| `public/assets/partnership/logo-metamind.png`, `logo-bel.png`, `logo-persistent.png` | `MoU.1fe976f0.jpg`, one strip cut into three; white background, so use on white only |
+
+## Kumbh 2025 (from metamindsystem.com, 2026-12-31, not from Figma)
+| Asset | Source on the live site |
+|---|---|
+| `public/assets/kumbh/tent-city.jpg` | `Magh-Mela-3.0cd23b3f.jpg`, 1280x720, re-saved smaller |
+| `public/assets/kumbh/lost-found-centre.jpg` | `Magh-Mela-1.549c656a.jpg`, 1280x720, re-saved smaller |
+| `public/assets/kumbh/inauguration-1.jpg` to `-3.jpg` | `About.916ec816.png`, one collage cut into three, only 300 px wide each. Its rounded corners are filled white, so keep the rounded frames |
+
 ## Fonts (`src/app/fonts/`, SIL Open Font License, from Fontsource 5.3.0)
 | Family | Weights | Used for |
 |---|---|---|

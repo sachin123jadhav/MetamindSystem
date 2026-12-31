@@ -24,7 +24,7 @@ Fonts are self-hosted from `src/app/fonts/` via `next/font/local`. Do not use `n
 
 ## Content safeguards
 - Copy source: the owner's "Metamind website content – designer copy.docx" (2026-12-30). Industry count is nine everywhere.
-- Use "Metamind Systems" for the company, never "Metamind" alone, and "Metamind AI Lab" for the lab (where the Figma says "AI Lab India"). Exceptions: the legal name, "Metamind DMS", the "BEL – Persistent – Metamind MoU" title and its linked labels, the logo wordmark, and the hero line "Applied AI Lab · Pune, India".
+- Use "Metamind Systems" for the company, never "Metamind" alone, and "Metamind AI Lab" for the lab (where the Figma says "AI Lab India"). Exceptions: the legal name, "Metamind DMS", the "BEL – Persistent – Metamind MoU" title and its linked labels, the logo wordmark, and the hero line "Applied Metamind AI Lab · Pune, India".
 - Testimonials are placeholders. Never publish fake testimonials or client logos.
 - Use approved articles only; do not fabricate blog cards.
 - Products are WorkFusion HRMS, Vaarta, DMS and Mini ERP (owner, 2026-12-30; overrides the document). Do not mention AyushCare on the website until the owner says so, except in the hero stats strip, where the owner asked for it.

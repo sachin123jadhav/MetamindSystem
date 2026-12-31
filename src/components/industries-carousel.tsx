@@ -7,6 +7,43 @@ import { ArrowPill, Icon } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Drawn in CSS, not exported SVGs: an <img> clips the ring and drop shadow to its square box. */
+function CarouselArrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boolean; onClick: () => void }) {
+  const next = dir === "next";
+  const tone = disabled
+    ? "cursor-default border-ink/12 text-ink/35"
+    : `cursor-pointer active:scale-95 hover:border-transparent hover:text-white hover:shadow-[0_14px_28px_-10px_rgba(46,75,255,0.6)] ${
+        next ? "border-ink bg-ink text-white shadow-[0_12px_24px_-10px_rgba(11,21,48,0.5)]" : "border-ink/15 bg-white text-ink shadow-[0_8px_20px_-12px_rgba(11,21,48,0.35)]"
+      }`;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-disabled={disabled}
+      aria-controls="industries-track"
+      aria-label={next ? "Next industries" : "Previous industries"}
+      className={`group/arrow relative isolate flex size-[52px] items-center justify-center rounded-full border-[1.5px] transition-[color,background-color,border-color,box-shadow,scale] duration-300 focus-visible:outline-brand! motion-reduce:transition-none sm:size-[60px] ${tone}`}
+    >
+      <span
+        aria-hidden
+        className={`bg-brand-gradient absolute -inset-[1.5px] -z-10 rounded-full opacity-0 transition-opacity duration-300 motion-reduce:transition-none ${disabled ? "" : "group-hover/arrow:opacity-100"}`}
+      />
+      <svg
+        aria-hidden
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`size-6 transition-[translate] duration-300 motion-reduce:transition-none ${disabled ? "" : next ? "group-hover/arrow:translate-x-1" : "group-hover/arrow:-translate-x-1"}`}
+      >
+        <path d={next ? "M4 12h16M13 5l7 7-7 7" : "M20 12H4M11 5l-7 7 7 7"} />
+      </svg>
+    </button>
+  );
+}
+
 export function IndustriesCarousel() {
   const track = useRef<HTMLUListElement>(null);
   const [state, setState] = useState({ index: 0, thumb: 1 / 3, offset: 0, atStart: true, atEnd: false });
@@ -83,26 +120,8 @@ export function IndustriesCarousel() {
             </p>
           </div>
           <div className="flex gap-3.5">
-            <button
-              type="button"
-              onClick={() => scrollBy(-1)}
-              aria-disabled={state.atStart}
-              aria-controls="industries-track"
-              aria-label="Previous industries"
-              className="rounded-full transition-opacity aria-disabled:opacity-50"
-            >
-              <Icon name="carousel-prev" size={60} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollBy(1)}
-              aria-disabled={state.atEnd}
-              aria-controls="industries-track"
-              aria-label="Next industries"
-              className="rounded-full transition-opacity aria-disabled:opacity-50"
-            >
-              <Icon name="carousel-next" size={60} />
-            </button>
+            <CarouselArrow dir="prev" disabled={state.atStart} onClick={() => scrollBy(-1)} />
+            <CarouselArrow dir="next" disabled={state.atEnd} onClick={() => scrollBy(1)} />
           </div>
         </div>
 

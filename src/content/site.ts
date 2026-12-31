@@ -1,6 +1,6 @@
 /**
  * Shared and homepage content. Copy is verbatim from "Metamind website content – designer copy.docx"
- * (2026-12-30), except the company name (always "Metamind Systems") and the products, which follow the owner's later product list; inner-page copy is in pages.ts. Open questions: docs/owner-decisions.md.
+ * (2026-12-30), except the company name (always "Metamind Systems") and the products, which follow the owner's later product list; `partnership` and `kumbh` come from the live site; inner-page copy is in pages.ts. Open questions: docs/owner-decisions.md.
  */
 
 /** Section links start with "/" so they also work from the inner pages. */
@@ -15,6 +15,8 @@ export const routes = {
   /** The footer's Services column: the one place that lists every service page. */
   allServices: "#all-services",
   team: "/team",
+  /** Same address as on the live site, so existing links keep working. */
+  kumbh: "/kumbh2025",
   careers: "/careers",
   privacy: "/privacy-policy",
   terms: "/terms-of-use",
@@ -48,7 +50,7 @@ export const nav: NavItem[] = [
 ];
 
 export const hero = {
-  eyebrow: "Applied AI Lab · Pune, India",
+  eyebrow: "Applied Metamind AI Lab · Pune, India",
   title: ["Applied AI, delivered with evidence —", "not just demonstrations."],
   body: "Metamind Systems designs, builds and runs production AI for government, healthcare and enterprise across nine industries. Every task goes to the right model, whether global, Indian sovereign or self-hosted, and every pilot is measured against a baseline before it scales.",
   primary: { label: "Explore Our Solutions", href: routes.services },
@@ -57,6 +59,7 @@ export const hero = {
     { key: "ml", title: "Machine Learning", note: "Predictive models" },
     { key: "health", title: "Healthcare AI", note: "Clinical insights & triage" },
     { key: "data", title: "Data Engineering", note: "Pipelines at scale" },
+    { key: "cyber", title: "Cyber Security", note: "Threat monitoring" },
   ] as const,
 };
 
@@ -68,6 +71,55 @@ export const impact = {
     { value: "3", label: "AI model tiers", note: "one method" },
     { value: "5", label: "Delivery stages", note: "evidence before scale" },
     { value: "3", label: "AI products", note: "AyushCare · WorkFusion HRMS · DMS" },
+  ],
+};
+
+/** Copy and images from the live site's homepage (metamindsystem.com), taken 2026-12-31 at the owner's request. */
+export const partnership = {
+  chip: "About Us",
+  title: ["Empowering Innovation", "Through AI and Analytics"],
+  body: "Bharat Electronics Limited (BEL - PSU), and Persistent Systems Ltd have signed a tripartite MoU with Metamind Systems Pvt. Ltd. to jointly develop and deliver innovative software products, solutions and service offerings in the domains of Data Analytics, Artificial Intelligence (AI), Machine Learning (ML) and Cyber Security across sectors such as Aerospace & Defence, Healthcare, Telecommunications, Energy, Smart Cities and other technology-driven industries.",
+  domains: ["Machine Learning", "Artificial Intelligence", "Data Analytics", "Cyber Security"],
+  cta: "About Us",
+  photo: { src: "/assets/partnership/mou-signing.jpg", alt: "Metamind Systems and Bharat Electronics representatives at an MoU signing", caption: "Tripartite MoU signing" },
+  logos: [
+    { src: "/assets/partnership/logo-metamind.png", alt: "Metamind", width: 574, height: 167 },
+    { src: "/assets/partnership/logo-bel.png", alt: "Bharat Electronics", width: 622, height: 167 },
+    { src: "/assets/partnership/logo-persistent.png", alt: "Persistent", width: 736, height: 167 },
+  ],
+  reach: {
+    title: "Regions of focus",
+    body: "The partnership will focus on collaborating and exploring business opportunities in India, the United States (US) and Latin America (LATAM).",
+    regions: ["India", "United States", "Latin America"],
+  },
+  signing: {
+    title: "The MoU was signed by",
+    people: [
+      { name: "Smt Durga G K", role: "Executive Director (Software)", org: "BEL" },
+      { name: "Sri Hrishikesh Kinikar", role: "Director", org: "Metamind Systems Private Limited" },
+      { name: "Sri Rajesh Gharpure", role: "Chief Delivery Officer", org: "Persistent Systems Limited" },
+    ],
+    witnesses: "In the presence of Sri Manoj Jain, Chairman & Managing Director and Sri Rajnish Sharma, Director (Bengaluru Complex), BEL.",
+  },
+};
+
+/** Homepage section, from the live site's homepage (2026-12-31); `eyebrow` and `body` are from its Kumbh page. The full page's copy is `kumbhPage` in pages.ts. */
+export const kumbh = {
+  eyebrow: "Prayagraj Maha Kumbh Mela 2025",
+  title: ["Empowering Kumbh 2025", "with Smart Digital Solutions"],
+  body: "Harnessing technology to empower tradition, safety, and efficiency at Kumbh 2025.",
+  cta: "Know More",
+  /** The video the live site opens in a popup. It belongs to a YouTube news channel; the poster is the owner's own photo. */
+  video: { id: "LYimfo_9OZ4", label: "Watch the video", title: "Inauguration of the computerized Khoya-Paya (lost and found) centre", credit: "Video: prayagraj news, YouTube", poster: "/assets/kumbh/lost-found-centre.jpg" },
+  photos: [
+    { src: "/assets/kumbh/inauguration-1.jpg", alt: "Ribbon cutting at the inauguration of the Khoya-Paya (lost and found) centre at Maha Kumbh" },
+    { src: "/assets/kumbh/inauguration-2.jpg", alt: "Guests and officials at the inauguration ribbon" },
+    { src: "/assets/kumbh/inauguration-3.jpg", alt: "Guests and officials outside the Khoya-Paya centre" },
+  ],
+  solutions: [
+    { title: "Cyber Threat Mitigation", body: "A multi-layered cybersecurity approach to protect pilgrims, digital platforms, and event integrity.", points: ["Real-time surveillance of websites, social media, and digital assets", "Verify authenticity of vendors and official donation platforms"] },
+    { title: "Digital Lost and Found System", body: "A user-friendly platform (mobile app and website) to reunite pilgrims with lost items or loved ones.", points: ["Real-time reporting and search with photo uploads and detailed descriptions", "Centralized updates and coordination with help centers and authorities"] },
+    { title: "ICT-Based Sanitation and Tentage Monitoring System", body: "A smart system to maintain hygiene and manage accommodations efficiently.", points: ["Live updates on sanitation, tent occupancy, and cleanliness status", "Automated issue reporting and transparent resource tracking"] },
   ],
 };
 

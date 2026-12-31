@@ -6,7 +6,9 @@ import { FaqContact } from "@/components/faq-contact";
 import { Hero, ImpactStrip } from "@/components/hero";
 import { IndustriesCarousel } from "@/components/industries-carousel";
 import { Insights } from "@/components/insights";
+import { KumbhSection } from "@/components/kumbh-section";
 import { ModelTiers } from "@/components/model-tiers";
+import { Partnership } from "@/components/partnership";
 import { Testimonials } from "@/components/testimonials";
 import { TrackRecord } from "@/components/track-record";
 import { FooterSpacer } from "@/components/ui";
@@ -25,6 +27,7 @@ export default function Home() {
       <Hero />
       <div className="bg-surface">
         <ImpactStrip />
+        <Partnership />
         <IndustriesCarousel />
       </div>
       <WhyAiLab />
@@ -35,7 +38,10 @@ export default function Home() {
       <Capabilities />
       {showDraftContent && <Testimonials />}
       <FaqContact />
-      {showDraftContent ? <Insights /> : <FooterSpacer />}
+      {showDraftContent && <Insights />}
+      <KumbhSection />
+      <div aria-hidden className="h-12 bg-surface lg:h-20" />
+      <FooterSpacer />
     </>
   );
 }

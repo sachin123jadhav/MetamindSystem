@@ -42,6 +42,21 @@ const looks: Record<Card["key"], { tile: string; edge: string; glow: string; cha
       <rect key={i} x={3 + i * 11} y={32 - h} width="7" height={h} rx="2" fill="currentColor" stroke="none" opacity={0.45 + i * 0.13} className="hero-bar" style={{ animationDelay: `${i * -0.7}s` }} />
     )),
   },
+  cyber: {
+    tile: "from-indigo to-lavender",
+    edge: "from-lavender via-indigo/50",
+    glow: "xl:shadow-[0_24px_60px_-18px_rgba(157,134,255,0.55)]",
+    chart: "text-hero-eyebrow",
+    icon: <path d="M12 3.6l7 2.6v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.2l7-2.6ZM8.9 11.9l2.2 2.2 4-4.2" />,
+    visual: (
+      <>
+        <circle cx="40" cy="17" r="14" opacity="0.25" />
+        <circle cx="40" cy="17" r="7" opacity="0.45" />
+        <path pathLength="100" className="hero-trace" d="M40 3a14 14 0 1 1-14 14" />
+        <circle cx="40" cy="17" r="2.4" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
 };
 
 /**
@@ -52,20 +67,21 @@ const looks: Record<Card["key"], { tile: string; edge: string; glow: string; cha
 const places: Record<Card["key"], string> = {
   ml: "xl:top-[calc(50%+6*var(--u))] xl:left-[calc(50%+388*var(--u)-var(--card-w))]",
   health: "xl:top-[max(calc(50%-205*var(--u)),120px)] xl:left-[min(calc(50%+590*var(--u)),calc(100%-24px-var(--card-w)))] xl:[--float-delay:-2.3s]",
-  data: "xl:top-[min(calc(50%+196*var(--u)),calc(100%-160px))] xl:left-[calc(50%+158*var(--u))] xl:[--float-delay:-4.6s]",
+  data: "xl:top-[min(calc(50%+232*var(--u)),calc(100%-160px))] xl:left-[calc(50%+48*var(--u))] xl:[--float-delay:-4.6s]",
+  cyber: "xl:top-[min(calc(50%+122*var(--u)),calc(100%-160px))] xl:left-[min(calc(50%+500*var(--u)),calc(100%-24px-var(--card-w)))] xl:[--float-delay:-5.8s]",
 };
 
 export function HeroCards() {
   return (
-    <ul role="list" aria-label="What our AI does" className="mt-8 grid gap-3 sm:grid-cols-3 lg:mt-6 lg:px-6 xl:mt-0 xl:block xl:px-0">
+    <ul role="list" aria-label="What our AI does" className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4 lg:px-6 xl:mt-0 xl:block xl:px-0">
       {hero.cards.map((c, i) => {
         const l = looks[c.key];
         return (
           <li key={c.key} style={{ animationDelay: `${700 + i * 180}ms` }} className={`animate-rise xl:absolute xl:w-(--card-w) ${places[c.key]}`}>
-            <div className="hero-float">
+            <div className="hero-float h-full">
               {/* 1px gradient edge around a dark glass panel */}
-              <div className={`rounded-[22px] bg-linear-to-br to-white/10 p-px ${l.edge} ${l.glow}`}>
-                <div className="flex items-center gap-3.5 rounded-[21px] lg:gap-2.5 tall:gap-3.5 bg-navy-deep/95 p-3.5 sm:max-lg:flex-col sm:max-lg:items-start lg:p-3 tall:p-3.5">
+              <div className={`h-full rounded-[22px] bg-linear-to-br to-white/10 p-px ${l.edge} ${l.glow}`}>
+                <div className="flex h-full items-center gap-3.5 rounded-[21px] lg:gap-2.5 tall:gap-3.5 bg-navy-deep/95 p-3.5 lg:p-3 tall:p-3.5">
                   <span aria-hidden className={`flex size-12 shrink-0 lg:size-10 tall:size-12 items-center justify-center rounded-[14px] bg-linear-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${l.tile}`}>
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       {l.icon}

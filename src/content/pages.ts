@@ -1,6 +1,6 @@
 /**
  * Inner-page content, copied verbatim from "Metamind website content – designer copy.docx" (2026-12-30),
- * except the company name, which is always "Metamind Systems", and the Vaarta and Mini ERP pages.
+ * except the company name, which is always "Metamind Systems", the Vaarta and Mini ERP pages, and the Kumbh page (from the live site).
  * Kept apart from site.ts so this copy is not bundled into client components.
  */
 import type { Metadata } from "next";
@@ -217,6 +217,47 @@ export const careersPage = {
   roles: ["Python developers", "AI/ML engineers", "Data engineers", "QA and test engineers", "UI/UX designers", "Business analysts"],
   why: ["Real projects with real users", "Daily work with global and Indian AI models", "Learn from leaders with 15–20+ years of experience", "Office in Kothrud, Pune"],
   apply: { label: "Apply Now", href: `${contact.email.href}?subject=Careers` },
+};
+
+/** From metamindsystem.com/kumbh2025 (2026-12-31). Changed: the company name, and the event dates are in the past tense. */
+export const kumbhPage = {
+  seo: {
+    title: "Maha Kumbh 2025 Smart Solutions | Metamind Systems",
+    description: "Metamind Systems smart solutions for Prayagraj Maha Kumbh Mela 2025: cyber threat mitigation, ICT sanitation and tentage monitoring, and digital lost and found.",
+  },
+  name: "Kumbh 2025",
+  title: "Prayagraj Maha Kumbh Mela 2025",
+  body: "Harnessing technology to empower tradition, safety, and efficiency at Kumbh 2025.",
+  banner: { src: "/assets/kumbh/tent-city.jpg", alt: "Rows of colourful tents on the river bank beside a long railway bridge" },
+  intro: ["Metamind Systems Smart Solutions", "for Prayagraj Maha Kumbh Mela 2025"],
+  cyber: {
+    title: "Cyber Threat Mitigation",
+    body: [
+      "Mahakumbh 2025, held in Prayagraj from January 13, 2025 to February 26, 2025, was expected to attract millions of pilgrims and visitors from across the globe. With such a large-scale event, the digital and cyber landscape becomes a potential target for malicious actors seeking to exploit vulnerabilities through fraud, impersonation, and cyberattacks.",
+      "As a result, Mahakumbh 2025 needed a comprehensive, multi-layered approach to cybersecurity, encompassing not only advanced technological tools for real-time threat detection but also a coordinated effort between various stakeholders.",
+    ],
+    strategiesTitle: "Cyber Threat Mitigation Strategies",
+    strategies: ["Threat Identification & reporting using Open-Source Intelligence", "Keyword-Based Scans", "Real-Time Monitoring of digital platforms, including event websites, social media accounts, etc."],
+  },
+  objectives: [
+    { title: "Proactive Fraud Detection", points: ["Identify and analyze potential online fraud targeting Maha Kumbh 2025 attendees, vendors, and donors.", "Detect fake websites, phishing attempts, and fraudulent financial transactions."] },
+    { title: "Cyber Threat Mitigation", points: ["Provide actionable intelligence to law enforcement and cyber cells to curb cybercrime during the event.", "Ensure public safety by addressing digital vulnerabilities that can be exploited by malicious actors."] },
+    { title: "Preservation of Trust", points: ["Safeguard the reputation of the Maha Kumbh event by eliminating fraudulent activities that may harm attendees.", "Support transparency by identifying authentic vendors and donation channels."] },
+    { title: "Comprehensive Monitoring", points: ["Leverage OSINT techniques to monitor websites, social media platforms, and communication channels for suspicious activities.", "Analyze digital footprints to trace fraud origins and patterns."] },
+  ],
+  sanitation: {
+    title: ["ICT-Based Sanitation and", "Tentage Monitoring System"],
+    body: "An integrated ICT platform designed to streamline the real-time tracking, supervision, and management of sanitation services and tentage infrastructure during Kumbh 2025.",
+    points: ["Mobile app for field teams and centralized web portal for administrators", "Sector-wise live monitoring and dashboards", "Quick asset registration and issue reporting", "Instant alerts to vendors for on-ground problem resolution", "Enhanced inter-departmental coordination and resource optimization", "Real-time reports to support data-driven decisions"],
+    close: "This system ensures operational transparency, improves public hygiene, and enhances the overall living experience for pilgrims.",
+  },
+  lostFound: {
+    title: ["Digital Lost", "and Found System"],
+    body: "An official initiative to support pilgrims in reporting and recovering lost persons or items during the massive gathering at the Maha Kumbh Mela 2025.",
+    points: ["AI-based facial recognition for identity verification", "Bhashini-enabled multilingual support for ease of access", "Mobile app, web portal, and help center integration", "Real-time dashboards and case tracking for authorities", "Location-wise trends, team performance, and recovery insights"],
+    close: "This digital system enhances safety, privacy, and efficiency—providing peace of mind to millions of pilgrims.",
+    photo: { src: "/assets/kumbh/lost-found-centre.jpg", alt: "Pilgrims outside the Computerized Lost & Found Center at the Kumbh" },
+  },
 };
 
 /** Placeholder text supplied by the owner; the final text follows legal review. */
