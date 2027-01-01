@@ -7,8 +7,9 @@ import { industriesOverview, industryPages } from "@/content/industries";
 import { aboutPage, board, careersPage, kumbhPage, landRecordsPage, productPages, servicePages, teamPage } from "@/content/pages";
 import { contact, customers, faqs, hero, industries, partnership, products, routes, services, tiers, trackRecord } from "@/content/site";
 import { workfusion } from "@/content/workfusion";
+import { mainMenu, type Option } from "./ask-menu";
 
-export type Reply = { title?: string; text: string; points?: readonly string[]; links?: readonly { label: string; href: string }[]; next?: readonly string[]; topic?: string };
+export type Reply = { title?: string; text: string; points?: readonly string[]; links?: readonly { label: string; href: string }[]; options?: readonly Option[]; next?: readonly string[]; topic?: string };
 /** `keys`: the words people use for it. `topic`: lets "does it have an app?" follow a question about WorkFusion. */
 type Entry = Reply & { title: string; keys: string; topic: string };
 
@@ -17,7 +18,10 @@ const call = { label: `Call ${contact.phone.label}`, href: contact.phone.href };
 const mail = { label: `Email ${contact.email.label}`, href: contact.email.href };
 const hrms = { label: "WorkFusion HRMS page", href: "/products/workfusion-hrms" };
 
-export const starters = ["What services do you offer?", "Tell me about your products", "Which industries do you serve?", "Where are your offices?"] as const;
+/** Buttons for the answers with these titles. */
+const choose = (...titles: readonly string[]): Option[] => titles.map((t) => ({ label: t, open: t }));
+
+const starters = ["What services do you offer?", "Tell me about your products", "Which industries do you serve?", "Where are your offices?"] as const;
 
 /** Words for each service, industry and product beyond those in its own name. */
 const serviceKeys = ["ai artificial intelligence machine learning ml predictive forecasting computer vision model", "llm rag chatbot assistant agent gpt language model", "automation workflow rpa process document extraction", "software custom web website mobile app application saas development develop build ecommerce", "digital transformation legacy migration cloud modernise", "cyber security cybersecurity threat phishing siem", "egovernance governance citizen portal"];
@@ -41,29 +45,29 @@ const entries: Entry[] = [
   { title: "Leadership", keys: `company founder chairman director board owner leader leadership lead ceo management ${[...board.people, ...teamPage.members.list].map((p) => p.name).join(" ")}`, topic: "company", text: "Our Board of Directors and leadership team:", points: [...board.people, ...teamPage.members.list].map((p) => `${p.name}, ${p.role}`), links: [{ label: "Meet the team", href: routes.team }] },
   { title: "Team and technologies", keys: "team people developer staff employee technology technologies programming react python java", topic: "company", text: teamPage.body, points: teamPage.expertise.list.map((e) => `${e.title}: ${e.tags.join(", ")}`), links: [{ label: "Meet the team", href: routes.team }], next: ["Who leads the company?", "Are you hiring?"] },
   { title: "Offices", keys: "office address location located where map visit pune texas", topic: "company", text: "We have offices in Pune, India and Texas, USA.", points: [`India: ${contact.india}`, `USA: ${contact.usa}`], links: [{ label: "Contact page and map", href: routes.contact }] },
-  { title: "Contact", keys: "contact phone call number email mail reach talk touch", topic: "company", text: `You can call us on ${contact.phone.label}, email ${contact.email.label} or send a message from our contact page.`, links: [call, mail, talk] },
+  { title: "Contact", keys: "contact phone call number email mail reach talk touch", topic: "company", text: `You can call us on ${contact.phone.label}, email ${contact.email.label} or send a message from our contact page.`, links: [call, mail, talk], options: choose("Offices", "Book a demo", "Prices", "Careers") },
   { title: "Careers", keys: "career careers job jobs hiring vacancy vacancies internship apply work join resume", topic: "company", text: "We look for people in these roles:", points: careersPage.roles, links: [{ label: "Careers page", href: routes.careers }] },
   { title: "Customers", keys: "customer client customers clients worked association", topic: "company", text: "Some of our customers and associations:", points: customers.list.map((c) => c.name), links: [{ label: "About us", href: routes.about }], next: ["What did you do for Kumbh 2025?", "Tell me about the BEL MoU"] },
   { title: "BEL and Persistent MoU", keys: "bel bharat electronics persistent mou partnership partner defence", topic: "company", text: partnership.body, links: [{ label: "About us", href: routes.about }] },
   { title: "Maha Kumbh 2025", keys: "kumbh mahakumbh prayagraj lost found sanitation pilgrim", topic: "company", text: trackRecord.cards.find((c) => c.key === "kumbh")!.body, points: ["Cyber threat mitigation", kumbhPage.sanitation.title.join(" "), kumbhPage.lostFound.title.join(" ")], links: [{ label: "Kumbh 2025 page", href: routes.kumbh }] },
   { title: "Digitisation of Land Records", keys: "land record mahabhoomi emahabhoomi maharashtra gis", topic: "company", text: landRecordsPage.body, points: landRecordsPage.goals.list.map((g) => `${g.title}: ${g.body}`), links: [{ label: "Land records page", href: routes.landRecords }] },
-  { title: "Past projects", keys: "project projects portfolio case study track record experience", topic: "company", text: "Highlights of our work:", points: trackRecord.cards.map((c) => `${c.title}: ${c.body}`) },
+  { title: "Past projects", keys: "project projects portfolio case study track record experience", topic: "company", text: "Highlights of our work:", points: trackRecord.cards.map((c) => `${c.title}: ${c.body}`), options: choose("Maha Kumbh 2025", "Digitisation of Land Records", "BEL and Persistent MoU", "Customers") },
   { title: "Prices", keys: "price", topic: "price", text: "Prices aren’t listed on our website. Our team can give you a quote for what you need.", links: [talk, call, mail] },
   { title: "Book a demo", keys: "demo trial book presentation", topic: "contact", text: "You can book a product demo with our team from the contact page.", links: [{ label: "Book a demo", href: routes.contactForm }, call] },
   { title: "Brochure and video", keys: "brochure pdf video download", topic: "hrms", text: "The WorkFusion HRMS page has a product video and a brochure to download.", links: [{ label: "Watch the video", href: "/products/workfusion-hrms#demo" }] },
   { title: "AI models", keys: "tier tiers sovereign model models anthropic openai bharatgen sarvam", topic: "ai", text: "We choose a model for each task from three tiers:", points: tiers.map((t) => `${t.title}: ${t.body}`), next: ["How do you keep our data secure?"] },
 
-  { title: "All services", keys: "service offer", topic: "services", text: "We offer seven services:", points: services.map((s) => s.label), links: [{ label: "All services", href: routes.services }], next: ["Tell me about LLM Integration", "Do you do cyber security?", "How do we start a project?"] },
+  { title: "All services", keys: "service offer", topic: "services", text: "We offer seven services:", options: choose(...services.map((s) => s.label)), links: [{ label: "All services", href: routes.services }], next: ["How do we start a project?"] },
   ...services.map((s, i): Entry => {
     const page = Object.values(servicePages)[i];
     return { title: s.label, keys: `${s.label} ${serviceKeys[i]}`, topic: "services", text: page.body, points: "solutions" in page ? page.solutions.list.map((x) => x.title) : page.deliver, links: [{ label: `${s.label} page`, href: s.href }], next: ["How do we start a project?", "What other services do you offer?"] };
   }),
 
-  { title: "All industries", keys: "industry sector serve", topic: "industries", text: "We serve nine industries:", points: industries.map((x) => x.title), links: [{ label: industriesOverview.seo.title.split(" | ")[0], href: routes.industries }], next: ["What do you do for healthcare?", "How do you help government?"] },
+  { title: "All industries", keys: "industry sector serve", topic: "industries", text: "We serve nine industries:", options: choose(...industries.map((x) => x.title)), links: [{ label: industriesOverview.seo.title.split(" | ")[0], href: routes.industries }], next: ["How do we start a project?"] },
   ...industries.map((x): Entry => ({ title: x.title, keys: `${x.title} ${industryKeys[x.slug]}`, topic: "industries", text: x.body, points: industryPages[x.slug].useCases.map((u) => u.title), links: [{ label: `${x.title} page`, href: routes.industry(x.slug) }], next: ["Which other industries do you serve?", "How do we start a project?"] })),
 
-  { title: "All products", keys: "product", topic: "products", text: "We have four products:", points: products.map((p) => `${p.name}: ${p.body}`), links: [{ label: "All products", href: routes.products }, ...products.map((p) => ({ label: p.name, href: p.href }))], next: ["What can WorkFusion HRMS do?", "What is Vaarta?"] },
-  { title: "WorkFusion HRMS", keys: "workfusion hrms hr human resource", topic: "hrms", text: workfusion.body, points: workfusion.features.map((f) => f.title), links: [hrms, { label: "Watch the video", href: "/products/workfusion-hrms#demo" }], next: ["Is there a mobile app?", "How does face recognition work?", "Can managers approve from one place?"] },
+  { title: "All products", keys: "product", topic: "products", text: "We have four products:", options: products.map((p) => ({ label: p.name, open: p.name, note: p.body })), links: [{ label: "All products", href: routes.products }], next: ["How can I book a demo?"] },
+  { title: "WorkFusion HRMS", keys: "workfusion hrms hr human resource", topic: "hrms", text: workfusion.body, points: workfusion.features.map((f) => f.title), links: [hrms, { label: "Watch the video", href: "/products/workfusion-hrms#demo" }], options: choose(...workfusion.modules.slice(1).map((m) => m.title), "WorkFusion reports", "Brochure and video", "WorkFusion HRMS questions"), next: ["Is there a mobile app?", "How does face recognition work?"] },
   ...(["vaarta", "dms", "miniErp"] as const).map((k): Entry => ({ title: productPages[k].name, keys: `${productPages[k].name} ${productKeys[k]}`, topic: k, text: products.find((p) => p.key === k)!.body, points: productPages[k].features, links: [{ label: `${productPages[k].name} page`, href: products.find((p) => p.key === k)!.href }], next: ["How can I book a demo?", "What other products do you have?"] })),
   ...workfusion.features.map((f): Entry => ({ title: f.title, keys: `${f.key === "roles" ? "custom role permission" : f.tag} ${f.key === "geofence" ? "gps radius location" : ""} ${f.key === "time" ? "timesheet timer" : ""}`, topic: "hrms", text: f.body, points: f.points, links: [hrms] })),
   ...workfusion.modules.slice(1).map((m): Entry => ({ title: m.title, keys: `${m.title} management ${m.title === "Payroll" ? "salary payslip slip" : ""} ${m.title === "Leaves" ? "holiday balance" : ""}`, topic: "hrms", text: m.line, points: m.points, links: [hrms] })),
@@ -71,6 +75,15 @@ const entries: Entry[] = [
   ...workfusion.faqs.map((f): Entry => ({ title: f.q, keys: f.q.replace("offices", "branches"), topic: "hrms", text: f.a, links: [hrms], next: ["What can WorkFusion HRMS do?", "How can I book a demo?"] })),
   // The industries question is answered by the full list above.
   ...faqs.filter((f) => !f.q.startsWith("Which industries")).map((f): Entry => ({ title: f.q, keys: f.q.includes("secure") ? `${f.q} security privacy` : f.q, topic: "ai", text: f.a, links: [talk] })),
+];
+
+/** Lists of choices. Reached by a button or by name only, so they never compete with a real answer in the word matching.
+ * Menu and FAQs carry no topic: "does it have an app?" after them is still about the product discussed before. */
+const menus: readonly (Reply & { title: string })[] = [
+  { title: "Menu", text: "Choose a topic, or type your own question.", options: mainMenu },
+  { title: "Company", topic: "company", text: "What would you like to know about Metamind Systems?", options: choose("About the company", "Mission and vision", "Core values", "Leadership", "Team and technologies", "Offices", "Customers", "Past projects", "BEL and Persistent MoU", "AI models", "Careers", "Contact") },
+  { title: "FAQs", text: "Questions we are often asked:", options: choose(...faqs.map((f) => f.q).filter((q) => entries.some((e) => e.title === q))) },
+  { title: "WorkFusion HRMS questions", topic: "hrms", text: "Questions about WorkFusion HRMS:", options: choose(...workfusion.faqs.map((f) => f.q)) },
 ];
 
 const stopWords = new Set("a an and any are as at be by can could d did do does for from help get give have has how i if id in is it its know like ll m me more much my need of on or other our please s some tell than that the their them there they this to us want was we were what when which who will with would you your yours re ve about also hai ka ki ke".split(" "));
@@ -86,7 +99,9 @@ const words = (text: string) =>
     .filter((w) => w && !stopWords.has(w))
     .map((w) => same[w] ?? same[stem(w)] ?? stem(w));
 
-const index = entries.map((entry) => ({ entry, keys: new Set(words(entry.keys)), body: new Set(words(`${entry.title} ${entry.text} ${entry.points?.join(" ") ?? ""}`)) }));
+/** Only the "All …" lists are searched by their buttons; elsewhere the buttons lead to other answers. */
+const listed = (e: Entry) => (e.title.startsWith("All ") ? (e.options ?? []).map((o) => `${o.label} ${o.note ?? ""}`).join(" ") : "");
+const index = entries.map((entry) => ({ entry, keys: new Set(words(entry.keys)), body: new Set(words(`${entry.title} ${entry.text} ${entry.points?.join(" ") ?? ""} ${listed(entry)}`)) }));
 const vocabulary = new Set(index.flatMap(({ keys, body }) => [...keys, ...body]));
 const rarity = new Map([...vocabulary].map((w) => [w, Math.log(1 + index.length / index.filter((x) => x.keys.has(w) || x.body.has(w)).length)]));
 
@@ -102,12 +117,16 @@ function nearly(a: string, b: string) {
   return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
 }
 
-const unknown: Reply = { text: "I couldn’t find that on our website. Our team can help you directly.", links: [talk, call, mail], next: starters };
+const menu = menus[0];
+const unknown: Reply = { text: "I couldn’t find that on our website. Our team can help you directly.", links: [talk, call, mail], options: [{ label: "See all topics", open: "Menu" }], next: starters };
 
 /** What the site calls each product that can be asked about by name or with "it". */
 const productTopics = ["hrms", "vaarta", "dms", "miniErp"];
 const productEntry = (topic: string) => entries.find((e) => e.topic === topic && e.links?.length && ["WorkFusion HRMS", "Vaarta", "DMS", "Mini ERP"].includes(e.title))!;
 const askTeam = (text: string, topic?: string): Reply => ({ text, links: [talk, call, mail], topic });
+
+/** The answer behind a button. */
+export const open = (title: string): Reply => menus.find((m) => m.title === title) ?? entries.find((e) => e.title === title) ?? unknown;
 
 export function ask(question: string, topic?: string): Reply {
   // A greeting or thanks in front of a question is dropped; on its own it gets a short reply.
@@ -115,9 +134,12 @@ export function ask(question: string, topic?: string): Reply {
   const polite = /^((ok(ay)?|thanks?|thank you|thx|great|nice|good|bye|cool)\b(\s+(you|a lot|so much|very much|work))*[\s,.!]*)+/;
   const hello = /^(hi+|hello|hey|namaste|namaskar|good (morning|afternoon|evening))\b(\s+(there|team))?[\s,.!]*/;
   const q = said.replace(hello, "").replace(polite, "").replace(/online stores?/g, "shop").trim();
-  if (!q && hello.test(said)) return { text: "Hello! Ask me about our services, industries, products or company.", next: starters };
+  if (!q && hello.test(said)) return { text: "Hello! Ask me about our services, industries, products or company.", options: mainMenu };
   if (!q && said) return { text: "You’re welcome! Ask me anything else, or talk to our team.", links: [talk] };
-  if (/^help\b[\s!.?]*(me)?[\s!.?]*$/.test(q)) return { text: "You can ask about our services, industries, products or company. For example:", next: starters };
+  if (/^help\b[\s!.?]*(me)?[\s!.?]*$/.test(q)) return menu;
+  if (/^((show|see|give|list|view|open)\s+)?(me\s+)?((the|all|your|main)\s+)*(menu|options?|topics?|everything)[\s!.?]*$/.test(q)) return menu;
+  if (/^(the |your )?company[\s!.?]*$/.test(q)) return open("Company");
+  if (/^(faqs?|frequently asked questions|(common )?questions)[\s!.?]*$/.test(q)) return open("FAQs");
   if (/\b(are you|is this) (an? )?(real|ai|bot|chatbot|human|robot|person)\b/.test(q)) return { text: "I’m a demo. I match your question with text from this website; no AI is connected yet.", next: starters };
   if (/\b(i|we) (type|write|ask|say)\b|\b(chats?|conversations?|messages?)\b.*\b(saved?|stored?|recorded|private|safe)\b|\b(save|store|record)\b.*\b(chats?|conversations?|messages?)\b/.test(q)) return { text: "Nothing you type in this demo is sent or saved. The answers are found inside your browser.", next: ["How do you keep our data secure?"] };
 

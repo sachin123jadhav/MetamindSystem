@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import type { Reply } from "@/lib/ask-demo";
+import { mainMenu, shortcuts, type Option } from "@/lib/ask-menu";
 import { Icon } from "./ui";
 
 type Message = { id: number; from: "you"; text: string } | { id: number; from: "demo"; reply: Reply };
 
 const welcome: Reply = {
-  text: "Hello! Ask me about our services, industries, products or company.",
-  next: ["What services do you offer?", "Tell me about your products", "Which industries do you serve?", "Where are your offices?"],
+  text: "Hello! Choose a topic, or type your own question.",
+  options: mainMenu,
 };
 const failed: Reply = { text: "Something went wrong while looking that up. Please try again." };
 const first: Message[] = [{ id: 0, from: "demo", reply: welcome }];
@@ -34,6 +35,8 @@ export function AskAiLauncher() {
   const nextId = useRef(1);
   /** Raised on restart, so an answer still on its way is dropped. */
   const round = useRef(0);
+  /** Set when a button was pressed with the keyboard: focus moves on to the answer once it is shown. */
+  const toReply = useRef(false);
 
   useEffect(() => {
     if (!open) return;
@@ -47,6 +50,9 @@ export function AskAiLauncher() {
     if (!el) return;
     const asked = [...el.querySelectorAll<HTMLElement>("[data-you]")].at(-1);
     el.scrollTop = asked ? asked.offsetTop - 16 : 0;
+    if (waiting || !toReply.current) return;
+    toReply.current = false;
+    if (document.activeElement === el) [...el.querySelectorAll<HTMLElement>("[data-reply]")].at(-1)?.focus({ preventScroll: true });
   }, [open, messages, waiting]);
 
   const close = () => {
@@ -55,15 +61,15 @@ export function AskAiLauncher() {
     requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
   };
 
-  const send = async (question: string) => {
+  /** `title`: set when a button was pressed, to show that answer rather than match the words. */
+  const send = async (question: string, title?: string) => {
     const text = question.trim();
     if (!text || waiting) return;
     const current = round.current;
-    setDraft("");
     setMessages((m) => [...m, { id: nextId.current++, from: "you", text }]);
     setWaiting(true);
     const pause = new Promise((done) => setTimeout(done, 500));
-    const reply = await import("@/lib/ask-demo").then(({ ask }) => ask(text, topic.current)).catch(() => failed);
+    const reply = await import("@/lib/ask-demo").then(({ ask, open }) => (title ? open(title) : ask(text, topic.current))).catch(() => failed);
     await pause;
     if (current !== round.current) return;
     topic.current = reply.topic ?? topic.current;
@@ -73,12 +79,21 @@ export function AskAiLauncher() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (!draft.trim() || waiting) return;
+    setDraft("");
     void send(draft);
   };
-  /** The chips disappear once used, so keyboard focus moves on to the field (not on phones: the keyboard would open). */
-  const pick = (question: string) => {
-    void send(question);
-    (window.matchMedia("(min-width: 640px)").matches ? input.current : panel.current)?.focus({ preventScroll: true });
+  /**
+   * With a mouse, focus goes to the field, ready for typing (not on phones: the keyboard would open). With the keyboard it
+   * goes to the new answer, so its buttons are the next Tab stop; not if the visitor has moved on meanwhile.
+   */
+  const pick = (e: MouseEvent, question: string, title?: string) => {
+    if (waiting) return;
+    const byKeyboard = e.detail === 0;
+    const wait = byKeyboard ? log.current : window.matchMedia("(min-width: 640px)").matches ? input.current : panel.current;
+    wait?.focus({ preventScroll: true });
+    toReply.current = byKeyboard;
+    void send(question, title);
   };
   const restart = () => {
     round.current++;
@@ -148,7 +163,7 @@ export function AskAiLauncher() {
               {m.text}
             </p>
           ) : (
-            <div key={m.id} className="mb-4">
+            <div key={m.id} data-reply tabIndex={-1} className="mb-4 rounded-2xl focus-visible:outline-brand!">
               <div className="max-w-[92%] rounded-[18px_18px_18px_4px] border border-line bg-white px-4 py-3 text-[15px] leading-[1.55] text-ink">
                 <span className="sr-only">Demo assistant: </span>
                 {m.reply.title && (
@@ -166,6 +181,7 @@ export function AskAiLauncher() {
                   </ul>
                 )}
               </div>
+              {m.reply.options && <Options name={m.reply.title ?? "Topics"} list={m.reply.options} busy={waiting} pick={pick} />}
               {m.reply.links && (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {m.reply.links.map((l) =>
@@ -184,7 +200,7 @@ export function AskAiLauncher() {
               {m === last && m.reply.next && (
                 <div role="group" aria-label="Suggested questions" className="mt-3 flex flex-wrap gap-2">
                   {m.reply.next.map((q) => (
-                    <button key={q} type="button" onClick={() => pick(q)} className="min-h-9 cursor-pointer rounded-full bg-pill px-3.5 py-1.5 text-left text-[13px] leading-[1.3] font-medium text-ink transition-colors hover:bg-line focus-visible:outline-brand!">
+                    <button key={q} type="button" onClick={(e) => pick(e, q)} className="min-h-9 cursor-pointer rounded-full bg-pill px-3.5 py-1.5 text-left text-[13px] leading-[1.3] font-medium text-ink transition-colors hover:bg-line focus-visible:outline-brand!">
                       {q}
                     </button>
                   ))}
@@ -204,6 +220,16 @@ export function AskAiLauncher() {
       </div>
 
       <form onSubmit={submit} className="border-t border-line bg-white px-3 pt-3 pb-2.5">
+        {/* Not on the welcome, which already lists every topic. */}
+        {messages.length > 1 && (
+          <div role="group" aria-label="Topics" className="mb-2.5 flex justify-between gap-1 overflow-x-auto [scrollbar-width:none]">
+            {shortcuts.map((o) => (
+              <button key={o.label} type="button" aria-disabled={waiting} onClick={(e) => pick(e, o.label, o.open)} className="min-h-8 shrink-0 cursor-pointer rounded-full bg-pill px-1.5 text-xs focus-visible:-outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-60 leading-[1.3] font-semibold text-brand sm:px-2.5 transition-colors hover:bg-line focus-visible:outline-brand!">
+                {o.label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <label htmlFor="ask-ai-question" className="sr-only">
             Your question
@@ -227,6 +253,32 @@ export function AskAiLauncher() {
         </div>
         <p className="mt-2 text-center text-xs leading-[1.4] text-muted">Demo: prepared answers from this website. No AI is connected.</p>
       </form>
+    </div>
+  );
+}
+
+/** Topic buttons: two columns, or one when a button holds a whole question or description. They stay usable further up the conversation. */
+function Options({ name, list, busy, pick }: { name: string; list: readonly Option[]; busy: boolean; pick: (e: MouseEvent, label: string, title: string) => void }) {
+  const wide = list.length === 1 || list.some((o) => o.label.length > 50 || o.label.endsWith("?") || (o.note?.length ?? 0) > 40);
+  return (
+    <div role="group" aria-label={`Choose: ${name}`} className={`mt-2 grid gap-2 ${wide ? "grid-cols-1" : "grid-cols-2"}`}>
+      {list.map((o) => (
+        <button
+          key={o.label}
+          type="button"
+          aria-disabled={busy}
+          onClick={(e) => pick(e, o.label, o.open)}
+          className="flex min-h-11 aria-disabled:cursor-default aria-disabled:opacity-60 cursor-pointer items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3 py-2 text-left transition-colors hover:border-brand/40 hover:bg-pill focus-visible:outline-brand!"
+        >
+          <span className="min-w-0">
+            <span className="block text-sm leading-[1.3] font-semibold break-words text-ink">{o.label}</span>
+            {o.note && <span className="mt-0.5 block text-xs leading-[1.35] text-muted">{o.note}</span>}
+          </span>
+          <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-brand">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </button>
+      ))}
     </div>
   );
 }
