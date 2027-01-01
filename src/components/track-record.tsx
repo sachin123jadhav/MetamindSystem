@@ -87,7 +87,7 @@ function RecordCard({ card }: { card: Card }) {
         </span>
         {dark && <PartnerLink />}
       </div>
-      <h3 className={`mt-6 font-heading font-bold ${dark ? "text-[26px] leading-[1.2] text-white sm:text-[32px]" : "text-2xl leading-[1.25] text-ink"} ${card.key === "land" ? "sm:max-w-[440px]" : ""}`}>
+      <h3 className={`mt-6 font-heading font-bold ${dark ? "text-[22px] leading-[1.2] text-white md:text-[32px]" : "text-xl leading-[1.25] text-ink sm:text-2xl"} ${card.key === "land" ? "sm:max-w-[440px]" : ""}`}>
         {/* The link covers the whole card. */}
         <Link href={card.href} className={`after:absolute after:inset-0 after:rounded-[26px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
           {card.title}

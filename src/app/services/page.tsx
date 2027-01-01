@@ -40,7 +40,7 @@ export default function ServicesPage() {
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className={`mt-5 font-heading text-[22px] leading-[1.25] font-bold sm:text-2xl ${dark ? "text-white" : "text-ink"}`}>
+                  <h3 className={`mt-5 font-heading text-xl leading-[1.25] font-bold sm:text-2xl ${dark ? "text-white" : "text-ink"}`}>
                     {/* The link covers the whole card. */}
                     <Link href={href} className={`after:absolute after:inset-0 after:rounded-[28px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
                       {label}

@@ -46,7 +46,7 @@ export function ModelTiers() {
               <p className={`text-[13px] leading-[normal] font-semibold tracking-[0.04em] ${t.badge ? "mt-[17px]" : "mt-[30px]"} ${t.dark ? "text-on-dark-muted" : "text-subtle"}`}>
                 {t.tier}
               </p>
-              <h3 className={`mt-1 font-heading text-[34px] leading-[normal] font-bold ${t.dark ? "text-white" : "text-ink"}`}>{t.title}</h3>
+              <h3 className={`mt-1 font-heading text-[22px] md:text-[30px] xl:text-[34px] leading-[normal] font-bold ${t.dark ? "text-white" : "text-ink"}`}>{t.title}</h3>
               <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${t.title} models`}>
                 {t.providers.map((p) => (
                   <li

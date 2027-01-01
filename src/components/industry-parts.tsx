@@ -29,7 +29,7 @@ export function IndustryCard({ industry: ind, index }: { industry: Industry; ind
         </span>
         <span className="rounded-full border border-white/28 bg-[rgba(18,24,56,0.6)] px-3 py-1.5 text-[13px] leading-[normal] font-semibold text-white">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <h3 className="mt-24 font-heading text-[22px] leading-[1.25] font-bold text-white sm:text-2xl">
+      <h3 className="mt-24 font-heading text-xl leading-[1.25] font-bold text-white sm:text-2xl">
         {/* The link covers the whole card. */}
         <Link href={routes.industry(ind.slug)} className="after:absolute after:inset-0 after:rounded-[28px]">
           {ind.title}

@@ -126,7 +126,7 @@ export default function TeamPage() {
           <div className="relative isolate grid items-center gap-7 overflow-hidden rounded-[32px] bg-navy p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(40%_90%_at_100%_100%,rgba(46,75,255,0.55),transparent),radial-gradient(36%_80%_at_0%_0%,rgba(124,92,255,0.4),transparent)]" />
             <div>
-              <h2 id="join-title" className="font-heading text-2xl leading-[1.25] font-bold text-white sm:text-[28px]">{join.title}</h2>
+              <h2 id="join-title" className="font-heading text-xl leading-[1.25] font-bold text-white md:text-[28px]">{join.title}</h2>
               <p className="mt-3 font-body text-base leading-[26px] text-on-dark-soft">{join.body}</p>
               <p className="mt-3 font-body text-base leading-[26px] text-on-dark-soft">
                 Please check the{" "}

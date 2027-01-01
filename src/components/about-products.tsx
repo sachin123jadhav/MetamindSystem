@@ -23,7 +23,7 @@ function ProductCard({ p }: { p: Product }) {
         <Icon name={p.icon} size={48} />
         <Icon name="product-arrow" size={40} className="transition-transform duration-300 group-hover/product:rotate-45 motion-reduce:rotate-0" />
       </div>
-      <h4 className="mt-4 font-heading text-[26px] leading-[normal] font-bold text-white">
+      <h4 className="mt-4 font-heading text-[22px] sm:text-[26px] leading-[normal] font-bold text-white">
         {/* The link covers the whole card. */}
         <Link href={p.href} className="after:absolute after:inset-0 after:rounded-3xl">
           {p.name}

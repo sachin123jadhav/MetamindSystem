@@ -35,7 +35,7 @@ export default function ProductsPage() {
                     <Icon name={p.icon} size={60} />
                     <span className={`rounded-full px-3.5 py-1.5 text-[13px] leading-[normal] font-semibold ${dark ? "border border-white/14 bg-white/8 text-white" : "bg-pill text-brand"}`}>{p.tag}</span>
                   </div>
-                  <h3 className={`mt-5 font-heading text-2xl leading-[1.25] font-bold sm:text-[28px] ${dark ? "text-white" : "text-ink"}`}>
+                  <h3 className={`mt-5 font-heading text-xl leading-[1.25] font-bold md:text-[28px] ${dark ? "text-white" : "text-ink"}`}>
                     {/* The link covers the whole card. */}
                     <Link href={p.href} className={`after:absolute after:inset-0 after:rounded-[28px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
                       {p.name}

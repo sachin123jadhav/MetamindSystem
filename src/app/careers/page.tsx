@@ -25,7 +25,7 @@ export default function CareersPage() {
             </ul>
           </div>
           <div className="reveal h-fit rounded-[28px] bg-ink p-7 sm:p-10">
-            <h2 className="font-heading text-[28px] leading-[1.2] font-bold text-white">How to apply</h2>
+            <h2 className="font-heading text-[22px] sm:text-[28px] leading-[1.2] font-bold text-white">How to apply</h2>
             <p className="mt-4 font-body text-[17px] leading-7 text-on-dark">
               Send your CV and a line about something you have built to{" "}
               <a href={careersPage.apply.href} className="font-semibold text-white underline [overflow-wrap:anywhere]">

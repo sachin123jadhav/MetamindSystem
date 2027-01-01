@@ -86,7 +86,7 @@ export default function WorkFusionPage() {
               <article key={f.key} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
                 <div className={i % 2 ? "lg:order-2" : ""}>
                   <p className="w-fit rounded-full border border-brand/20 bg-surface px-3.5 py-1.5 text-[13px] leading-[normal] font-semibold text-brand">{f.tag}</p>
-                  <h3 className="mt-4 font-heading text-2xl leading-[1.25] font-bold text-ink sm:text-[30px]">{f.title}</h3>
+                  <h3 className="mt-4 font-heading text-xl leading-[1.25] font-bold text-ink md:text-[30px]">{f.title}</h3>
                   <p className="mt-3 font-body text-[17px] leading-7 text-muted">{f.body}</p>
                   <ul className="mt-4 flex flex-col gap-2.5">
                     {f.points.map((p) => (

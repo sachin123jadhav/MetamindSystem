@@ -104,7 +104,7 @@ export default function AboutPage() {
             <span className={`${tile} bg-brand-gradient text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)]`}>
               <Glyph name="target" />
             </span>
-            <h2 className="mt-5 font-heading text-2xl leading-[1.25] font-bold text-ink sm:text-[28px]">{mission.title}</h2>
+            <h2 className="mt-5 font-heading text-xl leading-[1.25] font-bold text-ink md:text-[28px]">{mission.title}</h2>
             <p className="mt-3 text-[17px] leading-7 font-semibold text-ink">{mission.lead}</p>
             <p className="mt-3 font-body text-base leading-[26px] text-muted">{mission.body}</p>
           </div>
@@ -113,8 +113,8 @@ export default function AboutPage() {
             <span className={`${tile} bg-white/15 text-white`}>
               <Glyph name="eye" />
             </span>
-            <h2 className="mt-5 font-heading text-2xl leading-[1.25] font-bold text-white sm:text-[28px]">{vision.title}</h2>
-            <p className="mt-3 text-xl leading-[1.6] font-bold text-white">{vision.lead}</p>
+            <h2 className="mt-5 font-heading text-xl leading-[1.25] font-bold text-white md:text-[28px]">{vision.title}</h2>
+            <p className="mt-3 text-[17px] leading-[1.6] font-semibold text-white sm:text-xl sm:font-bold">{vision.lead}</p>
           </div>
         </div>
       </section>

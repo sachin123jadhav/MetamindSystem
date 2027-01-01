@@ -60,10 +60,10 @@ export function PageHero({ section, sectionHref, name, title, tagline, body, ico
               </li>
             </ol>
           </nav>
-          <h1 id="page-title" className="text-hero-gradient mt-5 animate-rise pb-1 font-heading text-[32px] leading-[1.14] font-bold text-balance sm:text-[42px] xl:text-[50px]">
+          <h1 id="page-title" className="text-hero-gradient mt-5 animate-rise pb-1 font-heading text-[27px] leading-[1.14] font-bold text-balance sm:text-[36px] xl:text-[50px]">
             {title}
           </h1>
-          {tagline && <p className="mt-3 animate-rise font-accent text-[22px] leading-[1.35] font-medium text-hero-eyebrow italic sm:text-[26px]">{tagline}</p>}
+          {tagline && <p className="mt-3 animate-rise font-accent text-[19px] leading-[1.35] font-medium text-hero-eyebrow italic sm:text-[22px] xl:text-[26px]">{tagline}</p>}
           {body && <p className="mt-5 max-w-[700px] animate-rise font-body text-[17px] leading-7 text-hero-copy [animation-delay:120ms]">{body}</p>}
           {actions.length > 0 && (
             <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">

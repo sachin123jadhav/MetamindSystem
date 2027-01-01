@@ -52,12 +52,12 @@ export function SplitHeading({
   className?: string;
 }) {
   return (
-    <h2 id={id} className={`font-heading text-[32px] font-bold leading-[1.1] md:text-[42px] xl:text-[48px] ${tone === "dark" ? "text-white" : "text-ink"} ${className}`}>
+    <h2 id={id} className={`font-heading text-[26px] font-bold leading-[1.1] md:text-[36px] xl:text-[48px] ${tone === "dark" ? "text-white" : "text-ink"} ${className}`}>
       <span className="block">{first}</span>
       <span
         className={`block pb-1 ${
           accent === "playfair"
-            ? `shimmer font-accent text-[34px] font-medium italic leading-[1.154] md:text-[44px] xl:text-[52px] ${tone === "dark" ? "text-soft-gradient" : "text-brand-gradient"}`
+            ? `shimmer font-accent text-[28px] font-medium italic leading-[1.154] md:text-[38px] xl:text-[52px] ${tone === "dark" ? "text-soft-gradient" : "text-brand-gradient"}`
             : "shimmer text-soft-gradient"
         }`}
       >

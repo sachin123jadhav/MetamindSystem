@@ -119,7 +119,7 @@ export function ContactCard({ title = "Still have questions?" }: { title?: strin
     <div className="relative isolate overflow-hidden rounded-[28px] bg-ink p-6 sm:p-8">
       <span aria-hidden className="absolute -top-[140px] -right-[120px] -z-10 size-[300px] rounded-full bg-brand/22" />
       <span aria-hidden className="absolute -top-[60px] -right-[60px] -z-10 size-40 rounded-full bg-violet/22" />
-      <h3 className="font-heading text-[30px] leading-[normal] font-bold text-white">{title}</h3>
+      <h3 className="font-heading text-[22px] md:text-[30px] leading-[normal] font-bold text-white">{title}</h3>
       <p className="mt-0.5 text-sm leading-[21px] text-on-dark">Tell us about your project and our AI experts will get back to you.</p>
 
       <form noValidate onSubmit={onSubmit} className="mt-[27px]" aria-describedby={`${id}-status`}>

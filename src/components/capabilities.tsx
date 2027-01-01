@@ -34,7 +34,7 @@ export function Capabilities() {
                   {c.n}
                   <span aria-hidden className="h-0.5 w-7 bg-brand/40" />
                 </p>
-                <h3 className="mt-1.5 font-heading text-[30px] leading-[38px] font-bold text-ink">{c.title}</h3>
+                <h3 className="mt-1.5 font-heading text-[22px] leading-[1.27] md:text-[30px] md:leading-[38px] font-bold text-ink">{c.title}</h3>
                 <p className="mt-2.5 font-body text-[15px] leading-6 text-muted">{c.body}</p>
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${c.title} focus areas`}>
                   {c.chips.map((chip) => (

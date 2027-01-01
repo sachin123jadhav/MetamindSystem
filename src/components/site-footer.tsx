@@ -31,7 +31,7 @@ function CtaBand() {
       ))}
       <div className="lg:-mt-2">
         <p className="text-xs leading-[normal] font-semibold tracking-[0.1em] text-[#dde2ff]">READY WHEN YOU ARE</p>
-        <h2 className="mt-2.5 font-heading text-[32px] leading-[1.09] font-bold text-white sm:text-[44px]">Let’s put AI to work for your business.</h2>
+        <h2 className="mt-2.5 font-heading text-[26px] leading-[1.09] font-bold text-white sm:text-[36px] xl:text-[44px]">Let’s put AI to work for your business.</h2>
         <p className="mt-2 text-base leading-[normal] text-[#dde2ff]">Start with a discovery workshop. Leave with a measured pilot plan.</p>
       </div>
       <div className="mt-7 flex flex-wrap gap-3.5 lg:mt-0">

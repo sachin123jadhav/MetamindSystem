@@ -115,7 +115,7 @@ export function ProductPage({ page }: { page: ProductPageContent }) {
       {page.builtFor && (
         <section aria-labelledby="built-for-title" className="bg-surface pb-8 lg:pb-12">
           <div className="container-site">
-            <h2 id="built-for-title" className="font-heading text-2xl leading-[1.25] font-bold text-ink">
+            <h2 id="built-for-title" className="font-heading text-xl leading-[1.25] font-bold text-ink sm:text-2xl">
               Built for
             </h2>
             <ul className="mt-5 flex flex-wrap gap-3">

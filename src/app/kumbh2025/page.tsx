@@ -28,7 +28,7 @@ export default function KumbhPage() {
           <SplitHeading id="solutions-title" first={kumbhPage.intro[0]} second={kumbhPage.intro[1]} className="reveal" />
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
             <div className="reveal lg:col-span-7">
-              <h3 className="font-heading text-[26px] leading-[1.25] font-bold text-ink sm:text-[30px]">{cyber.title}</h3>
+              <h3 className="font-heading text-[22px] leading-[1.25] font-bold text-ink md:text-[30px]">{cyber.title}</h3>
               {cyber.body.map((p) => (
                 <p key={p} className="mt-5 font-body text-[17px] leading-7 text-muted">
                   {p}
@@ -53,7 +53,7 @@ export default function KumbhPage() {
 
       <section aria-labelledby="objectives-title" className="bg-surface py-8 lg:py-12">
         <div className="container-site">
-          <h2 id="objectives-title" className="reveal font-heading text-[32px] leading-[1.1] font-bold text-ink md:text-[42px]">
+          <h2 id="objectives-title" className="reveal font-heading text-[26px] leading-[1.1] font-bold text-ink md:text-[36px] xl:text-[42px]">
             Objectives
           </h2>
           <ol className="reveal mt-8 grid gap-5 md:grid-cols-2 lg:mt-10">
