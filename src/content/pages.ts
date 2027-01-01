@@ -236,6 +236,10 @@ export const aboutPage = {
   title: "About Metamind Systems",
   tagline: "Imagine, Inspire, Innovate",
   body: "A technology company in Pune, India and Texas, USA, delivering client-centric software and e-governance solutions.",
+  actions: [
+    { label: "Talk to Our Experts", href: routes.contactForm },
+    { label: "Meet the team", href: routes.team },
+  ],
   intro: {
     title: ["Catalysts for change,", "beyond a digital platform"],
     paragraphs: [
@@ -318,7 +322,7 @@ export const teamPage = {
       { glyph: "cloud", title: "Cloud Solutions", body: "Our team is well-versed in cloud technologies, enabling us to design and implement scalable solutions that leverage the power of cloud computing.", tags: ["Cloud technologies", "Scalable solutions"] },
     ],
   },
-  /** New heading for the three cards below. */
+  /** New heading for the three cards below. The page shows each first sentence larger than the rest. */
   cultureTitle: ["The way", "we work"],
   culture: [
     { glyph: "book", title: "Commitment to Continuous Learning", body: "In the fast-paced world of technology, staying ahead of the curve is essential. Our team is committed to continuous learning and professional development. We encourage our developers to pursue certifications and skill improvement programs. Training and knowledge sharing within the organization is highly encouraged and takes place frequently. This dedication to growth ensures that we remain at the forefront of technological advancements and best practices." },
@@ -329,6 +333,8 @@ export const teamPage = {
     title: "Join Us on Our Journey",
     body: "At Metamind Systems Pvt. Ltd., we are proud of our skilled team and the exceptional work they do. As we continue to grow and evolve, we invite you to join us on our journey. Whether you are a potential client looking for a reliable software development partner or a talented individual seeking to be part of our dynamic team, we welcome you to connect with us.",
     closing: "Together, we can achieve great things!",
+    /** New label; the roles are `careersPage.roles`. */
+    roles: "Roles we hire for",
     careers: { label: "See Careers", href: routes.careers },
     contact: { label: "Contact Us", href: routes.contact },
   },

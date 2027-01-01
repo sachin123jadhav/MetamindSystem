@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MouLogos, Projects, WhatWeDo } from "@/components/about-sections";
 import { Board } from "@/components/board";
+import { Customers } from "@/components/customers";
 import { Glyph, type GlyphName } from "@/components/glyph";
 import { OfficeLink } from "@/components/office-link";
 import { PageHero } from "@/components/page-hero";
@@ -12,12 +14,12 @@ export const metadata = pageMetadata(aboutPage);
 
 const tile = "flex size-14 items-center justify-center rounded-2xl";
 
-/** Counted from the site's own lists, except the two offices (`contact` in site.ts). */
-const facts = [
-  { value: industries.length, label: "Industries we serve", href: routes.industries },
-  { value: services.length, label: "Services", href: routes.services },
-  { value: productLinks.length, label: "Products", href: routes.products },
-  { value: 2, label: "Offices, India and US", href: "#offices-title" },
+/** Counted from the site's own lists, except the two offices (`contact` in site.ts). `tone` colours the icon and the glow. */
+const facts: { value: number; label: string; note: string; href: string; glyph: GlyphName; tone: string }[] = [
+  { value: industries.length, label: "Industries we serve", note: "From healthcare to government", href: routes.industries, glyph: "building", tone: "from-brand to-violet" },
+  { value: services.length, label: "Services", note: "AI, software and cyber security", href: routes.services, glyph: "code", tone: "from-[#0b6fd6] to-brand" },
+  { value: productLinks.length, label: "Products", note: productLinks.map((p) => p.label).join(", "), href: routes.products, glyph: "layers", tone: "from-indigo to-[#a13fe0]" },
+  { value: 2, label: "Offices", note: "Pune, India and Texas, USA", href: "#offices-title", glyph: "pin", tone: "from-[#0a7f78] to-[#0b6fd6]" },
 ];
 
 function HeroPhoto() {
@@ -43,17 +45,29 @@ export default function AboutPage() {
   const [lead, ...rest] = intro.paragraphs;
   return (
     <>
-      <PageHero name="About Us" title={aboutPage.title} tagline={aboutPage.tagline} body={aboutPage.body} visual={<HeroPhoto />} />
+      <PageHero name="About Us" title={aboutPage.title} tagline={aboutPage.tagline} body={aboutPage.body} actions={aboutPage.actions} visual={<HeroPhoto />} />
 
-      <div className="bg-[linear-gradient(var(--color-navy)_50%,#fff_50%)]">
+      {/* -mt-px: the hero can end on part of a pixel, which would show as a thin line. */}
+      <div className="relative -mt-px bg-[linear-gradient(var(--color-navy)_50%,#fff_50%)]">
         <ul aria-label="Metamind Systems in numbers" className="container-site grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {facts.map((f) => (
-            <li key={f.label} className={`group/fact relative rounded-3xl border-[1.5px] border-line bg-white p-4 shadow-[0_18px_40px_-16px_rgba(11,21,48,0.3)] sm:p-6 ${hoverLiftLight}`}>
-              <Link href={f.href} className="flex flex-col after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-brand! sm:flex-row sm:items-center sm:gap-4">
-                <span className="text-brand-gradient w-fit font-display text-[44px] leading-none font-bold sm:text-[56px]">{f.value}</span>
-                <span className="mt-1 text-sm leading-[1.35] font-semibold text-ink sm:text-base">{f.label}</span>
+            <li key={f.label} className={`group/fact relative isolate overflow-hidden rounded-3xl border-[1.5px] border-line bg-white p-4 shadow-[0_18px_40px_-16px_rgba(11,21,48,0.3)] sm:p-6 ${hoverLiftLight}`}>
+              <span aria-hidden className={`absolute -top-16 -right-16 -z-10 size-44 rounded-full bg-linear-to-br opacity-12 blur-2xl transition-opacity duration-300 group-hover/fact:opacity-30 ${f.tone}`} />
+              <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-linear-to-r transition-transform duration-500 group-focus-within/fact:scale-x-100 group-hover/fact:scale-x-100 motion-reduce:transition-none ${f.tone}`} />
+              <div className="flex items-start justify-between">
+                <span aria-hidden className={`flex size-11 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-[0_10px_24px_-8px_rgba(46,75,255,0.55)] sm:size-14 ${f.tone}`}>
+                  <Glyph name={f.glyph} />
+                </span>
+                <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-pill transition-colors group-hover/fact:bg-line">
+                  <Icon name="arrow-right-blue" size={14} className={`transition-transform group-hover/fact:translate-x-0.5 ${f.href.startsWith("#") ? "rotate-90 group-hover/fact:translate-x-0! group-hover/fact:translate-y-0.5" : ""}`} />
+                </span>
+              </div>
+              {/* The link covers the whole card. */}
+              <Link href={f.href} className="mt-4 flex flex-col gap-1 after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-3 focus-visible:after:outline-brand sm:mt-5 xl:flex-row xl:items-center xl:gap-3.5">
+                <span className={`w-fit bg-linear-to-r bg-clip-text font-display text-[48px] leading-none font-bold text-transparent sm:text-[60px] ${f.tone}`}>{f.value}</span>
+                <span className="font-heading text-[17px] leading-[1.25] font-bold text-ink sm:text-xl">{f.label}</span>
               </Link>
-              <Icon name="arrow-right-blue" size={14} className="absolute top-5 right-5 transition-transform group-hover/fact:translate-x-0.5 max-sm:hidden" />
+              <p className="mt-2 text-[13px] leading-[1.45] text-muted sm:text-[15px]">{f.note}</p>
             </li>
           ))}
         </ul>
@@ -105,7 +119,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="mou" aria-labelledby="mou-title" className="bg-white py-8 lg:py-12">
+      <WhatWeDo />
+
+      <section id="mou" aria-labelledby="mou-title" className="bg-surface py-8 lg:py-12">
         <div className="container-site grid gap-8 lg:grid-cols-2 xl:gap-16">
           <div>
             <SplitHeading id="mou-title" first="Our MoU with" second="BEL and Persistent" />
@@ -113,28 +129,34 @@ export default function AboutPage() {
             <p className="mt-4 font-body text-[17px] leading-7 text-muted">{partnership.reach.body}</p>
             <ul aria-label="Areas of the MoU" className="mt-5 flex flex-wrap gap-2.5">
               {partnership.domains.map((d) => (
-                <li key={d} className="rounded-full border border-brand/20 bg-surface px-4 py-2 text-sm leading-[normal] font-semibold text-brand">
+                <li key={d} className="rounded-full border border-brand/20 bg-white px-4 py-2 text-sm leading-[normal] font-semibold text-brand">
                   {d}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal rounded-[28px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
-            <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{partnership.signing.title}</h3>
-            <ul className="mt-4 flex flex-col divide-y divide-line">
-              {partnership.signing.people.map((p) => (
-                <li key={p.name} className="py-3.5">
-                  <p className="text-[17px] leading-[1.4] font-semibold text-ink">{p.name}</p>
-                  <p className="mt-0.5 text-[15px] leading-[1.5] text-muted">
-                    {p.role}, {p.org}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-[15px] leading-[1.6] text-muted">{partnership.signing.witnesses}</p>
+          <div className="reveal flex flex-col gap-5">
+            <MouLogos />
+            <div className="flex-1 rounded-[28px] border-[1.5px] border-line bg-white p-6 sm:p-8">
+              <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{partnership.signing.title}</h3>
+              <ul className="mt-4 flex flex-col divide-y divide-line">
+                {partnership.signing.people.map((p) => (
+                  <li key={p.name} className="py-3.5">
+                    <p className="text-[17px] leading-[1.4] font-semibold text-ink">{p.name}</p>
+                    <p className="mt-0.5 text-[15px] leading-[1.5] text-muted">
+                      {p.role}, {p.org}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[15px] leading-[1.6] text-muted">{partnership.signing.witnesses}</p>
+            </div>
           </div>
         </div>
       </section>
+
+      <Projects />
+      <Customers />
 
       <section aria-labelledby="values-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
         <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />

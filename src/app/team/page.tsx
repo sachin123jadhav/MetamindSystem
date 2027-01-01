@@ -5,10 +5,16 @@ import { Glyph, type GlyphName } from "@/components/glyph";
 import { PageHero } from "@/components/page-hero";
 import { TeamOrbit } from "@/components/team-orbit";
 import { ArrowPill, FooterSpacer, SplitHeading, hoverLiftDark, hoverLiftLight } from "@/components/ui";
-import { pageMetadata, teamPage } from "@/content/pages";
+import { careersPage, pageMetadata, teamPage } from "@/content/pages";
 import { initials } from "@/lib/initials";
 
 export const metadata = pageMetadata(teamPage);
+
+/** Splits off the first sentence. */
+const lead = (text: string) => {
+  const end = text.indexOf(". ");
+  return end < 0 ? [text, ""] : [text.slice(0, end + 1), text.slice(end + 2)];
+};
 
 const lightCard = `rounded-[28px] border-[1.5px] border-line bg-white p-6 shadow-[0_14px_36px_rgba(11,21,48,0.06)] sm:p-8 ${hoverLiftLight}`;
 
@@ -41,29 +47,30 @@ export default function TeamPage() {
           <SplitHeading id="members-title" first={members.title[0]} second={members.title[1]} />
           <ul className="mt-6 grid gap-5 lg:mt-8 lg:grid-cols-2">
             {members.list.map((p) => (
-              <li key={p.name} className={`relative isolate flex flex-col overflow-hidden ${lightCard}`}>
-                <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-36 bg-[radial-gradient(70%_100%_at_100%_0%,rgba(124,92,255,0.16),transparent),radial-gradient(60%_100%_at_0%_0%,rgba(70,211,255,0.16),transparent)]" />
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-4 sm:gap-x-5">
+              <li key={p.name} className={`relative isolate flex flex-col overflow-hidden rounded-[28px] border-[1.5px] border-line bg-white shadow-[0_14px_36px_rgba(11,21,48,0.06)] ${hoverLiftLight}`}>
+                <div className="flex flex-wrap items-center gap-4 bg-navy bg-[radial-gradient(60%_140%_at_100%_0%,rgba(124,92,255,0.55),transparent),radial-gradient(50%_140%_at_0%_100%,rgba(46,75,255,0.5),transparent)] p-6 sm:gap-x-5 sm:px-8">
                   <span aria-hidden className="bg-brand-gradient flex size-16 shrink-0 items-center justify-center rounded-2xl font-heading text-xl font-bold text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)] sm:size-[72px]">
                     {initials(p.name)}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-heading text-xl leading-[1.25] font-bold text-ink sm:text-2xl">{p.name}</h3>
-                    <p className="mt-1 text-[15px] leading-[1.4] font-semibold text-brand">{p.role}</p>
+                    <h3 className="font-heading text-xl leading-[1.25] font-bold text-white sm:text-2xl">{p.name}</h3>
+                    <p className="mt-1 text-[15px] leading-[1.4] font-semibold text-cyan">{p.role}</p>
                   </div>
                   <p className="flex items-center gap-2.5 max-sm:w-full sm:flex-col sm:items-end sm:gap-1">
-                    <span className="text-brand-gradient font-display text-[40px] leading-none font-bold sm:text-[52px]">{p.experience}</span>
-                    <span className="text-[13px] leading-[normal] font-semibold text-muted">years’ experience</span>
+                    <span className="font-display text-[40px] text-white leading-none font-bold sm:text-[52px]">{p.experience}</span>
+                    <span className="text-[13px] leading-[normal] font-semibold text-on-dark-soft">years’ experience</span>
                   </p>
                 </div>
-                <p className="mt-5 mb-5 font-body text-base leading-[26px] text-muted">{p.bio}</p>
-                <ul className="mt-auto flex flex-wrap gap-2 border-t border-line pt-5">
-                  {p.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-pill px-3 py-1.5 text-[13px] leading-[normal] font-semibold text-ink">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-1 flex-col p-6 sm:p-8 sm:pt-6">
+                  <p className="mb-5 font-body text-base leading-[26px] text-muted">{p.bio}</p>
+                  <ul className="mt-auto flex flex-wrap gap-2 border-t border-line pt-5">
+                    {p.tags.map((t) => (
+                      <li key={t} className="rounded-full bg-pill px-3 py-1.5 text-[13px] leading-[normal] font-semibold text-ink">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
@@ -106,7 +113,8 @@ export default function TeamPage() {
                   <Glyph name={c.glyph as GlyphName} />
                 </span>
                 <h3 className="mt-5 font-heading text-xl leading-[1.3] font-bold text-ink">{c.title}</h3>
-                <p className="mt-3 font-body text-base leading-[26px] text-muted">{c.body}</p>
+                <p className="mt-3 text-[17px] leading-[1.5] font-semibold text-ink">{lead(c.body)[0]}</p>
+                {lead(c.body)[1] && <p className="mt-3 font-body text-base leading-[26px] text-muted">{lead(c.body)[1]}</p>}
               </li>
             ))}
           </ul>
@@ -127,7 +135,15 @@ export default function TeamPage() {
                 </Link>{" "}
                 page for latest opportunities.
               </p>
-              <p className="text-soft-gradient mt-4 w-fit pb-1 font-accent text-2xl leading-[1.3] font-medium italic sm:text-[28px]">{join.closing}</p>
+              <h3 className="mt-5 text-[15px] leading-[normal] font-semibold text-white">{join.roles}</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {careersPage.roles.map((r) => (
+                  <li key={r} className="rounded-full border border-white/16 bg-white/8 px-3.5 py-2 text-[13px] leading-[normal] font-semibold text-white">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-soft-gradient mt-5 w-fit pb-1 font-accent text-2xl leading-[1.3] font-medium italic sm:text-[28px]">{join.closing}</p>
             </div>
             <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-stretch">
               <ArrowPill variant="light" href={join.careers.href} className="justify-between text-[15px]">
