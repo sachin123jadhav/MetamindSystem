@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { testimonials } from "@/content/site";
 import { LivePulse, NeuralField } from "./ai-motion";
-import { Eyebrow, Icon, SplitHeading } from "./ui";
+import { Eyebrow, Icon, Section, SplitHeading } from "./ui";
 
 /**
  * Figma placeholders ("[Client quote]", "[Client logo]"). Rendered only in draft preview:
@@ -17,7 +17,7 @@ export function Testimonials() {
   const f = items[index];
 
   return (
-    <section aria-labelledby="testimonials-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+    <Section aria-labelledby="testimonials-title" tone="navy">
       <Image src="/assets/sections/testimonials-backdrop.svg" alt="" width={1920} height={940} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
       <NeuralField />
       <div className="container-site">
@@ -100,6 +100,6 @@ export function Testimonials() {
           </ul>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

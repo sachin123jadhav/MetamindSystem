@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { contact, faqs, interests, nextSteps, routes } from "@/content/site";
 import { contactEndpoint } from "@/lib/flags";
-import { Icon, SectionChip, SplitHeading } from "./ui";
+import { CardTitle, Icon, Section, SectionChip, SplitHeading } from "./ui";
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -119,7 +119,7 @@ export function ContactCard({ title = "Still have questions?" }: { title?: strin
     <div className="relative isolate overflow-hidden rounded-[28px] bg-ink p-6 sm:p-8">
       <span aria-hidden className="absolute -top-[140px] -right-[120px] -z-10 size-[300px] rounded-full bg-brand/22" />
       <span aria-hidden className="absolute -top-[60px] -right-[60px] -z-10 size-40 rounded-full bg-violet/22" />
-      <h3 className="font-heading text-[22px] md:text-[30px] leading-[normal] font-bold text-white">{title}</h3>
+      <CardTitle size="xl" tone="dark">{title}</CardTitle>
       <p className="mt-0.5 text-sm leading-[21px] text-on-dark">Tell us about your project and our AI experts will get back to you.</p>
 
       <form noValidate onSubmit={onSubmit} className="mt-[27px]" aria-describedby={`${id}-status`}>
@@ -257,7 +257,7 @@ export function ContactCard({ title = "Still have questions?" }: { title?: strin
 
 export function FaqContact() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative isolate bg-surface py-8 lg:py-12 [#capabilities+&]:pt-0">
+    <Section id="faq" aria-labelledby="faq-title" tone="surface" className="relative isolate [#capabilities+&]:pt-0">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(36%_40%_at_12%_62%,rgba(70,211,255,0.16),transparent),radial-gradient(40%_44%_at_88%_52%,rgba(124,92,255,0.18),transparent)]" />
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
@@ -276,6 +276,6 @@ export function FaqContact() {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

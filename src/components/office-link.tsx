@@ -1,6 +1,6 @@
 import { aboutPage } from "@/content/pages";
 import { contact } from "@/content/site";
-import { Icon, SplitHeading } from "./ui";
+import { CardTitle, Icon, Section, SplitHeading } from "./ui";
 
 const arc = "M20 120C130 10 270 10 380 120";
 
@@ -8,7 +8,7 @@ const arc = "M20 120C130 10 270 10 380 120";
 export function OfficeLink() {
   const { title } = aboutPage.offices;
   return (
-    <section aria-labelledby="offices-title" className="bg-surface py-8 lg:py-12">
+    <Section aria-labelledby="offices-title" tone="surface">
       <div className="container-site">
         <SplitHeading id="offices-title" first={title[0]} second={title[1]} />
         <div className="reveal relative isolate mt-6 overflow-hidden rounded-[32px] bg-navy p-7 sm:p-10 lg:mt-8">
@@ -35,7 +35,7 @@ export function OfficeLink() {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -44,7 +44,7 @@ function Office({ icon, label, address }: { icon: string; label: string; address
     <div className="flex items-start gap-4">
       <Icon name={icon} size={48} />
       <div className="min-w-0">
-        <h3 className="font-heading text-xl leading-[1.3] font-bold text-white">{label}</h3>
+        <CardTitle tone="dark">{label}</CardTitle>
         <p className="mt-1.5 font-body text-base leading-[26px] text-on-dark-soft">{address}</p>
       </div>
     </div>

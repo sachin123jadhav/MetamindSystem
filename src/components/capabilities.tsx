@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { capabilities, routes } from "@/content/site";
-import { ArrowPill, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
+import { ArrowPill, Card, CardTitle, Section, SectionChip, SplitHeading, Tag } from "./ui";
 
 export function Capabilities() {
   return (
-    <section id="capabilities" aria-labelledby="capabilities-title" className="bg-surface py-8 lg:py-12">
+    <Section id="capabilities" aria-labelledby="capabilities-title" tone="surface">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -23,7 +23,7 @@ export function Capabilities() {
 
         <ul className="reveal mt-8 grid gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
           {capabilities.map((c) => (
-            <li key={c.n} className={`group/cap rounded-[28px] border-[1.5px] border-line bg-white p-5 shadow-[0_14px_36px_rgba(11,21,48,0.06)] lg:min-h-[538px] ${hoverLiftLight}`}>
+            <Card key={c.n} as="li" lift className="group/cap p-5 lg:min-h-[538px]">
               <div className="relative overflow-hidden rounded-[18px]">
                 <Image src={`/assets/sections/${c.art}.svg`} alt={c.artAlt} width={384} height={210} unoptimized className="h-auto w-full transition-[scale] duration-500 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover/cap:scale-[1.04] motion-reduce:scale-100" />
                 {/* AI scan pass across the diagram on hover */}
@@ -34,20 +34,20 @@ export function Capabilities() {
                   {c.n}
                   <span aria-hidden className="h-0.5 w-7 bg-brand/40" />
                 </p>
-                <h3 className="mt-1.5 font-heading text-[22px] leading-[1.27] md:text-[30px] md:leading-[38px] font-bold text-ink">{c.title}</h3>
+                <CardTitle size="xl" className="mt-1.5">{c.title}</CardTitle>
                 <p className="mt-2.5 font-body text-[15px] leading-6 text-muted">{c.body}</p>
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${c.title} focus areas`}>
                   {c.chips.map((chip) => (
-                    <li key={chip} className="rounded-full bg-pill px-3 py-1.5 text-xs leading-[normal] font-semibold text-brand">
+                    <Tag key={chip} tone="soft">
                       {chip}
-                    </li>
+                    </Tag>
                   ))}
                 </ul>
               </div>
-            </li>
+            </Card>
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }

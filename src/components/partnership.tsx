@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { partnership, routes } from "@/content/site";
-import { ArrowPill, Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
+import { ArrowPill, PhotoFrame, Card, CardTitle, Icon, SectionChip, SplitHeading, Tag } from "./ui";
 
 /** "Empowering Innovation Through AI and Analytics": the BEL, Persistent and Metamind Systems MoU. */
 export function Partnership() {
@@ -11,11 +11,12 @@ export function Partnership() {
       <div aria-hidden className="absolute top-[320px] -left-60 -z-10 size-[520px] rounded-full bg-cyan/14 blur-[120px]" />
 
       <div className="container-site">
-        <SectionChip>{partnership.chip}</SectionChip>
-        <SplitHeading id="partnership-title" first={partnership.title[0]} second={partnership.title[1]} className="mt-4" />
-        <div className="mt-6 grid items-center gap-12 xl:mt-10 xl:grid-cols-[560px_minmax(0,1fr)] xl:gap-16">
+        {/* Two columns: title and text, then the photo. */}
+        <div className="grid items-center gap-10 lg:grid-cols-2 xl:gap-16">
           <div className="reveal">
-            <p className="max-w-[680px] font-body text-[17px] leading-7 text-muted">{partnership.body}</p>
+            <SectionChip>{partnership.chip}</SectionChip>
+            <SplitHeading id="partnership-title" first={partnership.title[0]} second={partnership.title[1]} className="mt-4" />
+            <p className="mt-5 max-w-[680px] font-body text-[17px] leading-7 text-muted">{partnership.body}</p>
             <ul className="mt-7 grid max-w-[560px] gap-3 sm:grid-cols-2">
               {partnership.domains.map((d) => (
                 <li key={d} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-3 text-[15px] leading-[normal] font-semibold text-ink">
@@ -30,19 +31,8 @@ export function Partnership() {
           </div>
 
           <div className="reveal">
-            <figure className="group/photo relative">
-              {/* The ring stays still here: turning it repaints a photo-sized blur without end. */}
-              <div className="island-ring animate-none! relative isolate rounded-[32px] p-[3px]">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[29px] bg-ink">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1280px) 700px, 100vw"
-                    className="object-cover transition-[scale] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/photo:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover/photo:scale-100"
-                  />
-                </div>
-              </div>
+            <figure className="relative">
+              <PhotoFrame src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 640px, 100vw" />
               <figcaption className="absolute top-[19px] left-[19px] z-10 flex items-center gap-2 rounded-full border border-white/25 bg-navy/75 px-3.5 py-2 text-[13px] leading-[normal] font-semibold text-white backdrop-blur-md">
                 <span aria-hidden className="size-2 rounded-full bg-cyan shadow-[0_0_8px_#46d3ff]" />
                 {photo.caption}
@@ -62,19 +52,19 @@ export function Partnership() {
         <div className="reveal mt-8 grid gap-5 lg:mt-10 lg:grid-cols-12">
           <div className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-navy p-7 sm:p-8 lg:col-span-4">
             <span aria-hidden className="absolute -right-16 -bottom-24 -z-10 size-72 rounded-full bg-brand/50 blur-[70px]" />
-            <h3 className="font-heading text-xl leading-[1.3] font-bold text-white">{reach.title}</h3>
+            <CardTitle tone="dark">{reach.title}</CardTitle>
             <p className="mt-3 font-body text-base leading-[26px] text-on-dark-soft">{reach.body}</p>
             <ul className="mt-auto flex flex-wrap gap-2 pt-6">
               {reach.regions.map((r) => (
-                <li key={r} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[13px] leading-[normal] font-semibold text-white">
+                <Tag key={r} tone="glass">
                   {r}
-                </li>
+                </Tag>
               ))}
             </ul>
           </div>
 
-          <div className={`rounded-[28px] border-[1.5px] border-line bg-white p-7 shadow-[0_14px_36px_rgba(11,21,48,0.06)] sm:p-8 lg:col-span-8 ${hoverLiftLight}`}>
-            <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{signing.title}</h3>
+          <Card lift className="p-7 sm:p-8 lg:col-span-8">
+            <CardTitle>{signing.title}</CardTitle>
             <ul className="mt-6 grid gap-6 md:grid-cols-3">
               {signing.people.map((p) => (
                 <li key={p.name} className="relative pl-4">
@@ -86,7 +76,7 @@ export function Partnership() {
               ))}
             </ul>
             <p className="mt-6 border-t border-line pt-5 font-body text-[15px] leading-6 text-muted">{signing.witnesses}</p>
-          </div>
+          </Card>
         </div>
       </div>
     </section>

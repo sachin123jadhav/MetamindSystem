@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MouLogos, Projects, WhatWeDo } from "@/components/about-sections";
 import { Board } from "@/components/board";
@@ -6,13 +5,11 @@ import { Customers } from "@/components/customers";
 import { Glyph, type GlyphName } from "@/components/glyph";
 import { OfficeLink } from "@/components/office-link";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, Icon, SplitHeading, hoverLiftDark, hoverLiftLight } from "@/components/ui";
+import { Card, CardTitle, FooterSpacer, Icon, IconTile, PhotoFrame, Section, SplitHeading, Tag } from "@/components/ui";
 import { aboutPage, pageMetadata } from "@/content/pages";
 import { industries, partnership, productLinks, routes, services } from "@/content/site";
 
 export const metadata = pageMetadata(aboutPage);
-
-const tile = "flex size-14 items-center justify-center rounded-2xl";
 
 /** Counted from the site's own lists, except the two offices (`contact` in site.ts). `tone` colours the icon and the glow. */
 const facts: { value: number; label: string; note: string; href: string; glyph: GlyphName; tone: string }[] = [
@@ -27,11 +24,7 @@ function HeroPhoto() {
   return (
     <figure className="relative animate-rise [animation-delay:200ms]">
       <span aria-hidden className="absolute -inset-6 -z-10 rounded-full bg-brand/30 blur-3xl" />
-      <div className="island-ring animate-none! relative isolate rounded-[28px] p-[3px]">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-[25px] bg-ink">
-          <Image src={photo.src} alt={photo.alt} fill preload sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
-        </div>
-      </div>
+      <PhotoFrame src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 460px, 100vw" preload />
       <figcaption className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/25 bg-navy/80 px-3.5 py-2 text-[13px] leading-[normal] font-semibold text-white">
         <span aria-hidden className="size-2 rounded-full bg-cyan" />
         {photo.caption}
@@ -51,7 +44,7 @@ export default function AboutPage() {
       <div className="relative -mt-px bg-[linear-gradient(var(--color-navy)_50%,#fff_50%)]">
         <ul aria-label="Metamind Systems in numbers" className="container-site grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {facts.map((f) => (
-            <li key={f.label} className={`group/fact relative isolate overflow-hidden rounded-3xl border-[1.5px] border-line bg-white p-4 shadow-[0_18px_40px_-16px_rgba(11,21,48,0.3)] sm:p-6 ${hoverLiftLight}`}>
+            <Card key={f.label} as="li" lift className="group/fact relative isolate overflow-hidden p-4 sm:p-6">
               <span aria-hidden className={`absolute -top-16 -right-16 -z-10 size-44 rounded-full bg-linear-to-br opacity-12 blur-2xl transition-opacity duration-300 group-hover/fact:opacity-30 ${f.tone}`} />
               <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-linear-to-r transition-transform duration-500 group-focus-within/fact:scale-x-100 group-hover/fact:scale-x-100 motion-reduce:transition-none ${f.tone}`} />
               <div className="flex items-start justify-between">
@@ -63,17 +56,17 @@ export default function AboutPage() {
                 </span>
               </div>
               {/* The link covers the whole card. */}
-              <Link href={f.href} className="mt-4 flex flex-col gap-1 after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-3 focus-visible:after:outline-brand sm:mt-5 xl:flex-row xl:items-center xl:gap-3.5">
+              <Link href={f.href} className="mt-4 flex flex-col gap-1 after:absolute after:inset-0 after:rounded-[26px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-3 focus-visible:after:outline-brand sm:mt-5 xl:flex-row xl:items-center xl:gap-3.5">
                 <span className={`w-fit bg-linear-to-r bg-clip-text font-display text-[48px] leading-none font-bold text-transparent sm:text-[60px] ${f.tone}`}>{f.value}</span>
                 <span className="font-heading text-[17px] leading-[1.25] font-bold text-ink sm:text-xl">{f.label}</span>
               </Link>
               <p className="mt-2 text-[13px] leading-[1.45] text-muted sm:text-[15px]">{f.note}</p>
-            </li>
+            </Card>
           ))}
         </ul>
       </div>
 
-      <section aria-labelledby="intro-title" className="bg-white py-8 lg:py-12">
+      <Section aria-labelledby="intro-title" tone="white">
         <div className="container-site grid items-center gap-8 lg:grid-cols-2 xl:gap-16">
           <div>
             <SplitHeading id="intro-title" first={intro.title[0]} second={intro.title[1]} />
@@ -95,33 +88,33 @@ export default function AboutPage() {
             </figcaption>
           </figure>
         </div>
-      </section>
+      </Section>
 
-      <section aria-label="Mission and vision" className="bg-surface py-8 lg:py-12">
+      <Section aria-label="Mission and vision" tone="surface">
         <div className="container-site grid gap-5 lg:grid-cols-12">
-          <div className={`relative isolate overflow-hidden rounded-[28px] border-[1.5px] border-line bg-white p-7 shadow-[0_14px_36px_rgba(11,21,48,0.06)] sm:p-9 lg:col-span-7 ${hoverLiftLight}`}>
+          <Card lift className="relative isolate overflow-hidden p-7 sm:p-9 lg:col-span-7">
             <Glyph name="target" size={260} className="absolute -top-16 -right-16 -z-10 text-brand/6" />
-            <span className={`${tile} bg-brand-gradient text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)]`}>
+            <IconTile>
               <Glyph name="target" />
-            </span>
-            <h2 className="mt-5 font-heading text-xl leading-[1.25] font-bold text-ink md:text-[28px]">{mission.title}</h2>
+            </IconTile>
+            <CardTitle as="h2" size="xl" className="mt-5">{mission.title}</CardTitle>
             <p className="mt-3 text-[17px] leading-7 font-semibold text-ink">{mission.lead}</p>
             <p className="mt-3 font-body text-base leading-[26px] text-muted">{mission.body}</p>
-          </div>
+          </Card>
           <div className="bg-brand-gradient relative isolate flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-9 lg:col-span-5">
             <Glyph name="eye" size={300} className="absolute -right-16 -bottom-20 -z-10 text-white/10" />
-            <span className={`${tile} bg-white/15 text-white`}>
+            <IconTile tone="glass">
               <Glyph name="eye" />
-            </span>
-            <h2 className="mt-5 font-heading text-xl leading-[1.25] font-bold text-white md:text-[28px]">{vision.title}</h2>
+            </IconTile>
+            <CardTitle as="h2" size="xl" tone="dark" className="mt-5">{vision.title}</CardTitle>
             <p className="mt-3 text-[17px] leading-[1.6] font-semibold text-white sm:text-xl sm:font-bold">{vision.lead}</p>
           </div>
         </div>
-      </section>
+      </Section>
 
       <WhatWeDo />
 
-      <section id="mou" aria-labelledby="mou-title" className="bg-surface py-8 lg:py-12">
+      <Section id="mou" aria-labelledby="mou-title" tone="surface">
         <div className="container-site grid gap-8 lg:grid-cols-2 xl:gap-16">
           <div>
             <SplitHeading id="mou-title" first="Our MoU with" second="BEL and Persistent" />
@@ -129,16 +122,16 @@ export default function AboutPage() {
             <p className="mt-4 font-body text-[17px] leading-7 text-muted">{partnership.reach.body}</p>
             <ul aria-label="Areas of the MoU" className="mt-5 flex flex-wrap gap-2.5">
               {partnership.domains.map((d) => (
-                <li key={d} className="rounded-full border border-brand/20 bg-white px-4 py-2 text-sm leading-[normal] font-semibold text-brand">
+                <Tag key={d}>
                   {d}
-                </li>
+                </Tag>
               ))}
             </ul>
           </div>
           <div className="reveal flex flex-col gap-5">
             <MouLogos />
-            <div className="flex-1 rounded-[28px] border-[1.5px] border-line bg-white p-6 sm:p-8">
-              <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{partnership.signing.title}</h3>
+            <Card className="flex-1 p-6 sm:p-8">
+              <CardTitle>{partnership.signing.title}</CardTitle>
               <ul className="mt-4 flex flex-col divide-y divide-line">
                 {partnership.signing.people.map((p) => (
                   <li key={p.name} className="py-3.5">
@@ -150,35 +143,34 @@ export default function AboutPage() {
                 ))}
               </ul>
               <p className="mt-3 text-[15px] leading-[1.6] text-muted">{partnership.signing.witnesses}</p>
-            </div>
+            </Card>
           </div>
         </div>
-      </section>
+      </Section>
 
       <Projects />
       <Customers />
 
-      <section aria-labelledby="values-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
-        <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
+      <Section aria-labelledby="values-title" tone="navy" backdrop>
         <div className="container-site">
           <SplitHeading id="values-title" first={values.title[0]} second={values.title[1]} tone="dark" />
           <ul className="reveal mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 xl:grid-cols-4">
             {values.list.map((v, i) => (
-              <li key={v.title} className={`group/value relative isolate overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 ${hoverLiftDark}`}>
+              <Card key={v.title} as="li" tone="dark" lift className="group/value relative isolate overflow-hidden p-6">
                 <span aria-hidden className="absolute -top-20 -right-20 -z-10 size-48 rounded-full bg-brand/25 blur-2xl transition-[scale] duration-500 group-hover/value:scale-150" />
                 <div className="flex items-start justify-between">
-                  <span className={`${tile} bg-cyan/12 text-cyan`}>
+                  <IconTile tone="cyan">
                     <Glyph name={v.glyph as GlyphName} />
-                  </span>
+                  </IconTile>
                   <span aria-hidden className="font-display text-[44px] leading-none font-bold text-white/15">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 font-heading text-xl leading-[1.3] font-bold text-white">{v.title}</h3>
+                <CardTitle tone="dark" className="mt-5">{v.title}</CardTitle>
                 <p className="mt-2 font-body text-base leading-[26px] text-on-dark">{v.body}</p>
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
       <Board action={{ label: "Meet the team", href: routes.team }} />
       <OfficeLink />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, Icon, SplitHeading, hoverLiftLight } from "@/components/ui";
+import { CardTitle, FooterSpacer, Icon, Section, SplitHeading, hoverLiftLight } from "@/components/ui";
 import { pageMetadata, productPages, productsOverview } from "@/content/pages";
 import { products, routes } from "@/content/site";
 import { workfusion } from "@/content/workfusion";
@@ -13,7 +13,7 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero name="All Products" title={productsOverview.title} body={productsOverview.body} icon="product-mini-erp" actions={[{ label: "Book a Demo", href: routes.contactForm }]} />
-      <section aria-labelledby="products-title" className="relative isolate bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="products-title" tone="surface" className="relative isolate">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(30%_36%_at_6%_40%,rgba(70,211,255,0.16),transparent),radial-gradient(34%_36%_at_94%_60%,rgba(124,92,255,0.16),transparent)]" />
         <div className="container-site">
           <SplitHeading id="products-title" first="All" second="Products" />
@@ -35,12 +35,12 @@ export default function ProductsPage() {
                     <Icon name={p.icon} size={60} />
                     <span className={`rounded-full px-3.5 py-1.5 text-[13px] leading-[normal] font-semibold ${dark ? "border border-white/14 bg-white/8 text-white" : "bg-pill text-brand"}`}>{p.tag}</span>
                   </div>
-                  <h3 className={`mt-5 font-heading text-xl leading-[1.25] font-bold md:text-[28px] ${dark ? "text-white" : "text-ink"}`}>
+                  <CardTitle size="xl" tone={dark ? "dark" : "light"} className="mt-5">
                     {/* The link covers the whole card. */}
                     <Link href={p.href} className={`after:absolute after:inset-0 after:rounded-[28px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
                       {p.name}
                     </Link>
-                  </h3>
+                  </CardTitle>
                   <p className={`mt-2.5 font-body text-[17px] leading-7 ${dark ? "text-on-dark-soft" : "text-muted"}`}>{p.body}</p>
                   <ul className="mt-5 flex flex-col gap-2.5">
                     {highlights(p.key).map((h) => (
@@ -59,7 +59,7 @@ export default function ProductsPage() {
             })}
           </ul>
         </div>
-      </section>
+      </Section>
       <FooterSpacer />
     </>
   );

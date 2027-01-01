@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { board } from "@/content/pages";
-import { ArrowPill, SplitHeading } from "./ui";
+import { ArrowPill, Section, SplitHeading } from "./ui";
 
 /** "Board of Directors", shared by the About and Team pages. `action` is an optional link beside the heading. */
 export function Board({ action }: { action?: { label: string; href: string } }) {
   return (
-    <section aria-labelledby="board-title" className="relative isolate overflow-hidden bg-white py-8 lg:py-12">
+    <Section aria-labelledby="board-title" tone="white" className="relative isolate overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34%_60%_at_12%_60%,rgba(70,211,255,0.14),transparent),radial-gradient(38%_60%_at_88%_50%,rgba(124,92,255,0.14),transparent)]" />
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-5">
@@ -42,6 +42,6 @@ export function Board({ action }: { action?: { label: string; href: string } }) 
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }

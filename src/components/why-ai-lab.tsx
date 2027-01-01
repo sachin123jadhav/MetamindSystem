@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { whyTiles } from "@/content/site";
 import { ModelRouterFlow, NeuralField } from "./ai-motion";
-import { Eyebrow, Icon, SplitHeading, hoverLiftDark } from "./ui";
+import { Eyebrow, Icon, Section, SplitHeading, hoverLiftDark } from "./ui";
 
 export function WhyAiLab() {
   return (
-    <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+    <Section aria-labelledby="why-title" tone="navy">
       <Image src="/assets/sections/why-backdrop.svg" alt="" width={1920} height={890} unoptimized className="absolute top-0 left-1/2 -z-10 h-[890px] w-[1920px] max-w-none -translate-x-1/2" />
       <NeuralField />
       <div className="container-site grid items-start gap-14 lg:grid-cols-[560px_1fr] xl:gap-[140px]">
@@ -37,6 +37,6 @@ export function WhyAiLab() {
         <ModelRouterFlow />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

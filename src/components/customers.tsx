@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { customers } from "@/content/site";
-import { SplitHeading } from "./ui";
+import { Section, SplitHeading } from "./ui";
 
 /** Passes through the centre of each of the six logos: odd ones sit high, even ones low. */
 const wave =
@@ -9,7 +9,7 @@ const wave =
 /** "Some of our Happy Customers and Associations": the logos as linked medallions. */
 export function Customers() {
   return (
-    <section id="customers" aria-labelledby="customers-title" className="relative isolate overflow-hidden bg-surface py-8 lg:py-12">
+    <Section id="customers" aria-labelledby="customers-title" tone="surface" className="relative isolate overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(38%_48%_at_18%_48%,rgba(70,211,255,0.22),transparent),radial-gradient(40%_48%_at_82%_48%,rgba(124,92,255,0.22),transparent)]" />
       <div className="container-site">
         <div className="reveal mx-auto max-w-[820px] text-center">
@@ -46,6 +46,6 @@ export function Customers() {
           </ul>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

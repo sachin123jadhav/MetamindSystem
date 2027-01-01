@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { kumbh, routes } from "@/content/site";
-import { ArrowPill, Eyebrow, Icon, SplitHeading, hoverLiftDark } from "./ui";
+import { ArrowPill, Card, CardTitle, Eyebrow, Icon, Section, SplitHeading } from "./ui";
 import { VideoPopup } from "./video-popup";
 
 /** 24×24 line icons in card order: shield, search, tent. */
@@ -22,7 +22,7 @@ const leafMirrored = "rounded-tr-[28%_26%] rounded-bl-[28%_26%] rounded-tl-2xl r
 export function KumbhSection() {
   const { video, photos } = kumbh;
   return (
-    <section id="kumbh-2025" aria-labelledby="kumbh-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+    <Section id="kumbh-2025" aria-labelledby="kumbh-title" tone="navy">
       {/* The tent city, faded into the navy */}
       <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[760px] [mask-image:linear-gradient(180deg,#000_20%,transparent)]">
         <Image src="/assets/kumbh/tent-city.jpg" alt="" fill sizes="100vw" className="object-cover opacity-35" />
@@ -85,7 +85,7 @@ export function KumbhSection() {
 
         <ol className="reveal mt-5 grid gap-5 lg:grid-cols-3">
           {kumbh.solutions.map((s, i) => (
-            <li key={s.title} className={`group/card relative isolate flex flex-col overflow-hidden rounded-[28px] border-[1.5px] border-navy-line bg-navy-deep p-7 sm:p-8 ${hoverLiftDark}`}>
+            <Card key={s.title} as="li" tone="dark" lift className="group/card relative isolate flex flex-col overflow-hidden p-7 sm:p-8">
               <span aria-hidden className={`absolute -top-24 -right-24 -z-10 size-56 rounded-full bg-linear-to-br opacity-25 blur-3xl transition-opacity duration-500 group-hover/card:opacity-50 ${tiles[i]}`} />
               <div aria-hidden className="flex items-center justify-between">
                 <span className={`flex size-14 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] ${tiles[i]}`}>
@@ -95,7 +95,7 @@ export function KumbhSection() {
                 </span>
                 <span className="font-display text-[52px] leading-none font-bold text-white/12">0{i + 1}</span>
               </div>
-              <h3 className="mt-6 font-heading text-[21px] leading-[1.3] font-bold text-white">{s.title}</h3>
+              <CardTitle tone="dark" className="mt-6">{s.title}</CardTitle>
               <p className="mt-3 font-body text-base leading-[26px] text-on-dark">{s.body}</p>
               <ul className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
                 {s.points.map((p) => (
@@ -105,10 +105,10 @@ export function KumbhSection() {
                   </li>
                 ))}
               </ul>
-            </li>
+            </Card>
           ))}
         </ol>
       </div>
-    </section>
+    </Section>
   );
 }

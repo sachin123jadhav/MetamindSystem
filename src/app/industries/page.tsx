@@ -1,6 +1,6 @@
 import { IndustryCard, IndustrySteps } from "@/components/industry-parts";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, SplitHeading } from "@/components/ui";
+import { FooterSpacer, Section, SplitHeading } from "@/components/ui";
 import { industriesOverview } from "@/content/industries";
 import { pageMetadata } from "@/content/pages";
 import { industries, routes } from "@/content/site";
@@ -11,7 +11,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero name="Industries" title={industriesOverview.title} body={industriesOverview.body} actions={[{ label: "Talk to Our Experts", href: routes.contactForm }]} />
-      <section aria-labelledby="industries-title" className="bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="industries-title" tone="surface">
         <div className="container-site">
           <SplitHeading id="industries-title" first="Industries" second="We Serve" />
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3">
@@ -20,7 +20,7 @@ export default function IndustriesPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
       <IndustrySteps />
       <FooterSpacer />
     </>

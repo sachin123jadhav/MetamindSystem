@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { posts, routes } from "@/content/site";
-import { ArrowPill, Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
+import { ArrowPill, CardTitle, Icon, Section, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 /** Figma article cards, not yet confirmed as approved posts. Rendered only in draft preview. */
 export function Insights() {
   const f = posts.featured;
   return (
-    <section id="insights" aria-labelledby="insights-title" className="bg-white py-8 lg:py-12">
+    <Section id="insights" aria-labelledby="insights-title" tone="white">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[800px_1fr]">
           <div>
@@ -58,7 +58,7 @@ export function Insights() {
                   <time dateTime={p.iso} className="mt-[17px] block text-[13px] leading-[normal] font-medium text-subtle">
                     {p.date}
                   </time>
-                  <h3 className="mt-2 max-w-[330px] font-heading text-[22px] leading-[1.15] font-bold md:text-[28px] md:leading-8 text-ink">{p.title}</h3>
+                  <CardTitle size="xl" className="mt-2 max-w-[330px]">{p.title}</CardTitle>
                   <Link href={routes.blog} className="group mt-8 inline-flex items-center gap-2 text-sm leading-[normal] font-semibold text-brand after:absolute after:inset-0">
                     Read article
                     <Icon name="arrow-right-blue" size={[13, 10]} className="transition-transform group-hover:translate-x-0.5" />
@@ -69,6 +69,6 @@ export function Insights() {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,14 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyph";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, Icon, SplitHeading, hoverLiftLight } from "@/components/ui";
+import { Card, CardTitle, FooterSpacer, Icon, IconTile, PhotoFrame, Section, SplitHeading } from "@/components/ui";
 import { landRecordsPage, pageMetadata } from "@/content/pages";
 import { routes } from "@/content/site";
 
 export const metadata = pageMetadata(landRecordsPage);
 
-const card = `rounded-[28px] border-[1.5px] border-line bg-white shadow-[0_14px_36px_rgba(11,21,48,0.06)] ${hoverLiftLight}`;
 
 const related = [
   { kind: "Service", name: "e-Governance", href: "/services/e-governance" },
@@ -21,11 +19,7 @@ function HeroPhoto() {
   return (
     <div className="relative max-w-[506px] animate-rise [animation-delay:200ms]">
       <span aria-hidden className="absolute -inset-6 -z-10 rounded-full bg-brand/30 blur-3xl" />
-      <div className="island-ring animate-none! relative isolate rounded-[32px] p-[3px]">
-        <div className="relative aspect-[3/2] overflow-hidden rounded-[29px] bg-ink">
-          <Image src={photo.src} alt={photo.alt} fill preload sizes="(min-width: 1024px) 460px, (min-width: 540px) 500px, 100vw" className="object-cover" />
-        </div>
-      </div>
+      <PhotoFrame src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 460px, (min-width: 540px) 500px, 100vw" preload />
     </div>
   );
 }
@@ -49,25 +43,25 @@ export default function LandRecordsPage() {
     <>
       <PageHero name={landRecordsPage.name} title={landRecordsPage.title} body={landRecordsPage.body} visual={<HeroPhoto />} actions={[{ label: "Talk to Our Experts", href: routes.contactForm }]} />
 
-      <section aria-labelledby="goals-title" className="bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="goals-title" tone="surface">
         <div className="container-site">
           <SplitHeading id="goals-title" first={goals.title[0]} second={goals.title[1]} />
           <p className="mt-5 max-w-[720px] font-body text-[17px] leading-7 text-muted">{goals.body}</p>
           <ul className="reveal mt-8 grid gap-5 md:grid-cols-3">
             {goals.list.map((g) => (
-              <li key={g.title} className={`p-6 sm:p-7 ${card}`}>
-                <span className="bg-brand-gradient flex size-14 items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)]">
+              <Card key={g.title} as="li" lift className="p-6 sm:p-7">
+                <IconTile>
                   <Glyph name={g.glyph as GlyphName} />
-                </span>
-                <h3 className="mt-5 font-heading text-xl leading-[1.3] font-bold text-ink">{g.title}</h3>
+                </IconTile>
+                <CardTitle className="mt-5">{g.title}</CardTitle>
                 <p className="mt-2 font-body text-base leading-[26px] text-muted">{g.body}</p>
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="gis-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+      <Section aria-labelledby="gis-title" tone="navy">
         <div aria-hidden className="absolute -top-40 -right-40 -z-10 size-[620px] rounded-full bg-brand/30 blur-[140px]" />
         <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -83,18 +77,18 @@ export default function LandRecordsPage() {
             </ul>
             <p className="mt-7 border-l-[3px] border-cyan pl-5 font-body text-[17px] leading-7 text-white">{gis.close}</p>
           </div>
-          <div className="reveal rounded-[28px] border-[1.5px] border-navy-line bg-navy-deep p-5 sm:p-8">
+          <Card tone="dark" className="reveal p-5 sm:p-8">
             <ParcelPlan />
-          </div>
+          </Card>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="related-title" className="bg-white py-8 lg:py-12">
+      <Section aria-labelledby="related-title" tone="white">
         <div className="container-site">
           <SplitHeading id="related-title" first="Explore" second="related work" />
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
             {related.map((r) => (
-              <li key={r.href} className={`group/rel relative flex items-center justify-between gap-4 p-5 sm:p-6 ${card}`}>
+              <Card key={r.href} as="li" lift className="group/rel relative flex items-center justify-between gap-4 p-5 sm:p-6">
                 <div>
                   <span className="text-[13px] leading-[normal] font-semibold text-subtle">{r.kind}</span>
                   <h3 className="mt-1 font-heading text-lg leading-[1.3] font-bold text-ink">
@@ -104,11 +98,11 @@ export default function LandRecordsPage() {
                   </h3>
                 </div>
                 <Icon name="arrow-circle-44" size={44} className="transition-transform duration-300 group-hover/rel:translate-x-1 motion-reduce:transition-none" />
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
       <FooterSpacer />
     </>
   );

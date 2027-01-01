@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { aboutFeatures, products, routes } from "@/content/site";
 import { NeuralField } from "./ai-motion";
-import { Eyebrow, Icon, SplitHeading, hoverLiftDark } from "./ui";
+import { Card, Eyebrow, Icon, Section, SplitHeading } from "./ui";
 
 const tones = {
   mint: { pill: "bg-mint/14 text-mint", disc: "bg-mint" },
@@ -16,7 +16,7 @@ type Product = (typeof products)[number];
 function ProductCard({ p }: { p: Product }) {
   const t = tones[p.tone];
   return (
-    <li className={`group/product relative isolate flex flex-col overflow-hidden rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 xl:min-h-[272px] ${hoverLiftDark}`}>
+    <Card as="li" tone="dark" lift className="group/product relative isolate flex flex-col overflow-hidden p-6 xl:min-h-[272px]">
       <span aria-hidden className={`absolute -top-[110px] -right-[110px] -z-10 size-[260px] rounded-full opacity-10 transition-transform duration-500 group-hover/product:scale-125 ${t.disc}`} />
       <span aria-hidden className={`absolute -top-[60px] -right-[60px] -z-10 size-[150px] rounded-full opacity-14 ${t.disc}`} />
       <div className="flex items-start justify-between">
@@ -25,7 +25,7 @@ function ProductCard({ p }: { p: Product }) {
       </div>
       <h4 className="mt-4 font-heading text-[22px] sm:text-[26px] leading-[normal] font-bold text-white">
         {/* The link covers the whole card. */}
-        <Link href={p.href} className="after:absolute after:inset-0 after:rounded-3xl">
+        <Link href={p.href} className="after:absolute after:inset-0 after:rounded-[26px]">
           {p.name}
         </Link>
       </h4>
@@ -34,7 +34,7 @@ function ProductCard({ p }: { p: Product }) {
       <div className="mt-auto">
         <FeaturePill p={p} />
       </div>
-    </li>
+    </Card>
   );
 }
 
@@ -49,7 +49,7 @@ function FeaturePill({ p }: { p: Product }) {
 
 export function AboutProducts() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
+    <Section id="about" aria-labelledby="about-title" tone="navy">
       <Image src="/assets/sections/about-backdrop.svg" alt="" width={1920} height={790} unoptimized className="absolute top-0 left-1/2 -z-10 h-full w-[1920px] max-w-none -translate-x-1/2 object-cover" />
       <NeuralField />
       <div className="container-site grid items-start gap-14 xl:grid-cols-[580px_1fr] xl:gap-[120px]">
@@ -98,6 +98,6 @@ export function AboutProducts() {
           </ul>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { DemoVideo } from "@/components/demo-video";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, SplitHeading, hoverLiftDark, hoverLiftLight } from "@/components/ui";
+import { Card, CardTitle, FooterSpacer, Section, SplitHeading, Tag } from "@/components/ui";
 import { AccessMock, HomeMock, PhoneMock, TimeMock } from "@/components/workfusion-mocks";
 import { pageMetadata } from "@/content/pages";
 import { routes } from "@/content/site";
@@ -9,7 +9,6 @@ import { workfusion } from "@/content/workfusion";
 
 export const metadata = pageMetadata(workfusion);
 
-const card = "rounded-3xl border-[1.5px] border-line bg-white shadow-[0_14px_36px_rgba(11,21,48,0.06)]";
 const mocks = { access: <AccessMock />, time: <TimeMock />, mobile: <PhoneMock /> };
 
 function Check({ children, dark = false }: { children: string; dark?: boolean }) {
@@ -38,7 +37,7 @@ export default function WorkFusionPage() {
     <>
       <PageHero section="Products" sectionHref={routes.products} name={workfusion.title} title={workfusion.title} tagline={workfusion.tagline} body={workfusion.body} actions={workfusion.actions} visual={<HomeMock />} />
 
-      <section id="demo" aria-labelledby="demo-title" className="relative isolate bg-surface py-8 lg:py-12">
+      <Section id="demo" aria-labelledby="demo-title" tone="surface" className="relative isolate">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34%_60%_at_8%_50%,rgba(70,211,255,0.16),transparent),radial-gradient(38%_60%_at_92%_50%,rgba(124,92,255,0.16),transparent)]" />
         <div className="container-site grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] xl:gap-14">
           <div className="island-ring animate-none! relative isolate rounded-[28px] p-[3px]">
@@ -65,28 +64,28 @@ export default function WorkFusionPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section aria-label="WorkFusion HRMS in numbers" className="bg-surface pb-8 lg:pb-12">
+      <Section aria-label="WorkFusion HRMS in numbers" tone="surface" space="bottom">
         <ul className="container-site grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {stats.map((s) => (
-            <li key={s.label} className={`p-5 sm:p-6 ${card}`}>
+            <Card key={s.label} as="li" className="p-5 sm:p-6">
               <span className="text-brand-gradient block w-fit font-display text-[44px] leading-none font-bold sm:text-[56px]">{s.value}</span>
               <span className="mt-2 block text-[15px] leading-[1.4] font-semibold text-ink">{s.label}</span>
-            </li>
+            </Card>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      <section aria-labelledby="features-title" className="bg-white py-8 lg:py-12">
+      <Section aria-labelledby="features-title" tone="white">
         <div className="container-site">
           <SplitHeading id="features-title" first="Standout" second="features" />
           <div className="mt-6 flex flex-col gap-10 lg:mt-8 lg:gap-14">
             {features.map((f, i) => (
               <article key={f.key} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
                 <div className={i % 2 ? "lg:order-2" : ""}>
-                  <p className="w-fit rounded-full border border-brand/20 bg-surface px-3.5 py-1.5 text-[13px] leading-[normal] font-semibold text-brand">{f.tag}</p>
-                  <h3 className="mt-4 font-heading text-xl leading-[1.25] font-bold text-ink md:text-[30px]">{f.title}</h3>
+                  <Tag as="p" className="w-fit">{f.tag}</Tag>
+                  <CardTitle size="xl" className="mt-4">{f.title}</CardTitle>
                   <p className="mt-3 font-body text-[17px] leading-7 text-muted">{f.body}</p>
                   <ul className="mt-4 flex flex-col gap-2.5">
                     {f.points.map((p) => (
@@ -111,25 +110,25 @@ export default function WorkFusionPage() {
           </div>
           <ul className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-14">
             {extras.map((e) => (
-              <li key={e.title} className={`p-6 sm:p-7 ${card} ${hoverLiftLight}`}>
+              <Card key={e.title} as="li" lift className="p-6 sm:p-7">
                 <span aria-hidden className="bg-brand-gradient block h-1 w-12 rounded-full" />
-                <h3 className="mt-4 font-heading text-xl leading-[1.3] font-bold text-ink">{e.title}</h3>
+                <CardTitle className="mt-4">{e.title}</CardTitle>
                 <p className="mt-2 font-body text-base leading-[26px] text-muted">{e.body}</p>
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="modules-title" className="bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="modules-title" tone="surface">
         <div className="container-site">
           <SplitHeading id="modules-title" first="Thirteen modules," second="one login" />
           <p className="mt-4 font-body text-[17px] leading-7 text-muted">Open a module to see what people can do in it.</p>
           <ul className="mt-6 grid items-start gap-4 lg:grid-cols-2">
             {modules.map((m, i) => (
-              <li key={m.title} className={card}>
+              <Card key={m.title} as="li">
                 <details className="group/item" open={i < 2}>
-                  <summary className="flex cursor-pointer list-none items-start gap-4 rounded-3xl p-5 focus-visible:outline-brand! sm:p-6 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-start gap-4 rounded-[26px] p-5 focus-visible:outline-brand! sm:p-6 [&::-webkit-details-marker]:hidden">
                     <span aria-hidden className="text-brand-gradient w-9 shrink-0 font-display text-[28px] leading-none font-bold">{String(i + 1).padStart(2, "0")}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-heading text-lg leading-[1.3] font-bold text-ink">{m.title}</span>
@@ -148,7 +147,7 @@ export default function WorkFusionPage() {
                     </p>
                   </div>
                 </details>
-              </li>
+              </Card>
             ))}
           </ul>
           <ul className="mt-8 grid items-start gap-5 md:grid-cols-3">
@@ -162,27 +161,26 @@ export default function WorkFusionPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="buyers-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
-        <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
+      <Section aria-labelledby="buyers-title" tone="navy" backdrop>
         <div className="container-site">
           <SplitHeading id="buyers-title" first="What it means" second="for you" tone="dark" />
           <ul className="reveal mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-6">
             {buyers.map((b, i) => (
-              <li key={b.who} className={`rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 sm:p-7 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} sm:max-lg:last:col-span-2 ${hoverLiftDark}`}>
+              <Card key={b.who} as="li" tone="dark" lift className={`p-6 sm:p-7 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} sm:max-lg:last:col-span-2`}>
                 <h3 className="text-[15px] leading-[normal] font-semibold text-cyan">{b.who}</h3>
                 <p className="mt-3 font-heading text-lg leading-[1.5] font-semibold text-white">{b.line}</p>
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="reports-title" className="bg-white py-8 lg:py-12">
+      <Section aria-labelledby="reports-title" tone="white">
         <div className="container-site">
           <SplitHeading id="reports-title" first="Reports" second="and exports" />
-          <div className={`mt-6 overflow-hidden lg:mt-8 ${card}`}>
+          <Card className="mt-6 overflow-hidden lg:mt-8">
             <table role="table" className="w-full text-left text-[15px] leading-[1.5]">
               <thead role="rowgroup" className="bg-ink text-white max-sm:sr-only">
                 <tr role="row">
@@ -201,28 +199,28 @@ export default function WorkFusionPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Card>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="faq-title" className="bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="faq-title" tone="surface">
         <div className="container-site">
           <SplitHeading id="faq-title" first="Questions" second="you may have" />
           <ul className="mt-6 grid items-start gap-4 lg:mt-8 lg:grid-cols-2">
             {faqs.map((f) => (
-              <li key={f.q} className={card}>
+              <Card key={f.q} as="li">
                 <details className="group/item">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 font-heading text-[17px] leading-[1.4] font-semibold text-ink focus-visible:outline-brand! [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[26px] p-5 font-heading text-[17px] leading-[1.4] font-semibold text-ink focus-visible:outline-brand! [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <Plus />
                   </summary>
                   <p className="px-5 pb-5 font-body text-base leading-[26px] text-muted">{f.a}</p>
                 </details>
-              </li>
+              </Card>
             ))}
           </ul>
         </div>
-      </section>
+      </Section>
       <FooterSpacer />
     </>
   );

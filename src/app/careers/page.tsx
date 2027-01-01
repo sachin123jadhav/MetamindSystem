@@ -1,6 +1,6 @@
 import { CardListSection } from "@/components/inner-pages";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, Icon, SplitHeading } from "@/components/ui";
+import { CardTitle, FooterSpacer, Icon, Section, SplitHeading } from "@/components/ui";
 import { careersPage, pageMetadata } from "@/content/pages";
 import { contact } from "@/content/site";
 
@@ -11,7 +11,7 @@ export default function CareersPage() {
     <>
       <PageHero name="Careers" title={careersPage.title} body={careersPage.body} actions={[careersPage.apply]} />
       <CardListSection id="roles-title" heading={["Roles we", "hire for"]} items={careersPage.roles} />
-      <section aria-labelledby="why-join-title" className="bg-white py-8 lg:py-12">
+      <Section aria-labelledby="why-join-title" tone="white">
         <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal">
             <SplitHeading id="why-join-title" first="Why" second="join" />
@@ -25,7 +25,7 @@ export default function CareersPage() {
             </ul>
           </div>
           <div className="reveal h-fit rounded-[28px] bg-ink p-7 sm:p-10">
-            <h2 className="font-heading text-[22px] sm:text-[28px] leading-[1.2] font-bold text-white">How to apply</h2>
+            <CardTitle as="h2" size="xl" tone="dark">How to apply</CardTitle>
             <p className="mt-4 font-body text-[17px] leading-7 text-on-dark">
               Send your CV and a line about something you have built to{" "}
               <a href={careersPage.apply.href} className="font-semibold text-white underline [overflow-wrap:anywhere]">
@@ -38,7 +38,7 @@ export default function CareersPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Section>
       <FooterSpacer white />
     </>
   );

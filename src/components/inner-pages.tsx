@@ -3,7 +3,7 @@ import type { ProductPageContent, ServicePageContent } from "@/content/pages";
 import { legalPlaceholder } from "@/content/pages";
 import { routes } from "@/content/site";
 import { PageHero } from "./page-hero";
-import { FooterSpacer, Icon, SplitHeading, hoverLiftLight } from "./ui";
+import { Card, CardTitle, FooterSpacer, Icon, Section, SplitHeading, Tag } from "./ui";
 
 /** Light section with a two-part heading and a grid of single-statement cards. */
 export function CardListSection({ id, heading, items, columns = 3 }: { id: string; heading: [string, string]; items: string[]; columns?: 2 | 3 }) {
@@ -11,22 +11,24 @@ export function CardListSection({ id, heading, items, columns = 3 }: { id: strin
   const seven = items.length === 7;
   const grid = columns === 2 ? "" : seven ? "lg:grid-cols-12" : "lg:grid-cols-3";
   return (
-    <section aria-labelledby={id} className="bg-surface py-8 lg:py-12">
+    <Section aria-labelledby={id} tone="surface">
       <div className="container-site">
         <SplitHeading id={id} first={heading[0]} second={heading[1]} className="reveal" />
         <ul className={`reveal mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 ${grid}`}>
           {items.map((item, i) => (
-            <li
+            <Card
               key={item}
-              className={`rounded-3xl border-[1.5px] border-line bg-white p-7 shadow-[0_14px_36px_rgba(11,21,48,0.06)] ${hoverLiftLight} ${seven ? `${i < 4 ? "lg:col-span-3" : "lg:col-span-4"} ${i === 6 ? "sm:max-lg:col-span-2" : ""}` : ""}`}
+              as="li"
+              lift
+              className={`p-7 ${seven ? `${i < 4 ? "lg:col-span-3" : "lg:col-span-4"} ${i === 6 ? "sm:max-lg:col-span-2" : ""}` : ""}`}
             >
               <Icon name="check-blue" size={30} />
               <p className="mt-5 font-heading text-lg leading-[1.4] font-semibold text-ink">{item}</p>
-            </li>
+            </Card>
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -58,15 +60,15 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     <>
       <PageHero section="Services" sectionHref={routes.services} name={page.name} title={page.title} body={page.body} icon={page.icon} actions={[{ label: "Talk to Our Experts", href: routes.contactForm }]} />
       {page.solutions && (
-        <section aria-labelledby="solutions-title" className="bg-surface py-8 lg:py-12">
+        <Section aria-labelledby="solutions-title" tone="surface">
           <div className="container-site">
             <PhotoIntro id="solutions-title" title={page.solutions.title} photos={page.solutions.photos} />
             <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:mt-10">
               {page.solutions.list.map((s, i) => (
-                <li key={s.title} className={`flex gap-4 rounded-3xl border-[1.5px] border-line bg-white p-6 shadow-[0_14px_36px_rgba(11,21,48,0.06)] max-sm:flex-col sm:gap-5 sm:p-7 ${hoverLiftLight}`}>
+                <Card key={s.title} as="li" lift className="flex gap-4 p-6 max-sm:flex-col sm:gap-5 sm:p-7">
                   <span aria-hidden className="bg-brand-gradient flex size-12 shrink-0 items-center justify-center rounded-2xl font-display text-xl leading-none font-bold text-white">0{i + 1}</span>
                   <div>
-                    <h3 className="font-heading text-xl leading-[1.3] font-bold text-ink">{s.title}</h3>
+                    <CardTitle>{s.title}</CardTitle>
                     <ul className="mt-3 flex flex-col gap-3">
                       {s.points.map((p) => (
                         <li key={p} className="flex gap-3 font-body text-base leading-[26px] text-muted">
@@ -76,18 +78,18 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
                       ))}
                     </ul>
                   </div>
-                </li>
+                </Card>
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       )}
       {page.approach && (
-        <section aria-labelledby="approach-title" className="bg-white py-8 lg:py-12">
+        <Section aria-labelledby="approach-title" tone="white">
           <div className="container-site">
             <PhotoIntro id="approach-title" title={page.approach.title} body={page.approach.body} photos={page.approach.photos} />
           </div>
-        </section>
+        </Section>
       )}
       <CardListSection id="deliver-title" heading={["What we", "deliver"]} items={page.deliver} />
       <FooterSpacer />
@@ -113,20 +115,20 @@ export function ProductPage({ page }: { page: ProductPageContent }) {
         </div>
       )}
       {page.builtFor && (
-        <section aria-labelledby="built-for-title" className="bg-surface pb-8 lg:pb-12">
+        <Section aria-labelledby="built-for-title" tone="surface" space="bottom">
           <div className="container-site">
-            <h2 id="built-for-title" className="font-heading text-xl leading-[1.25] font-bold text-ink sm:text-2xl">
+            <CardTitle id="built-for-title" as="h2" size="lg">
               Built for
-            </h2>
+            </CardTitle>
             <ul className="mt-5 flex flex-wrap gap-3">
               {page.builtFor.map((b) => (
-                <li key={b} className="rounded-full border border-brand/20 bg-white px-4 py-2.5 text-sm leading-[normal] font-semibold text-brand">
+                <Tag key={b}>
                   {b}
-                </li>
+                </Tag>
               ))}
             </ul>
           </div>
-        </section>
+        </Section>
       )}
       <FooterSpacer />
     </>

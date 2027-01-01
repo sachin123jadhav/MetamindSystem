@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { industries, routes } from "@/content/site";
 import { industrySteps } from "@/content/industries";
-import { Icon, SplitHeading, hoverLiftDark } from "./ui";
+import { Card, CardTitle, Icon, Section, SplitHeading } from "./ui";
 
 export type Industry = (typeof industries)[number];
 
@@ -29,12 +29,12 @@ export function IndustryCard({ industry: ind, index }: { industry: Industry; ind
         </span>
         <span className="rounded-full border border-white/28 bg-[rgba(18,24,56,0.6)] px-3 py-1.5 text-[13px] leading-[normal] font-semibold text-white">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <h3 className="mt-24 font-heading text-xl leading-[1.25] font-bold text-white sm:text-2xl">
+      <CardTitle size="lg" tone="dark" className="mt-24">
         {/* The link covers the whole card. */}
         <Link href={routes.industry(ind.slug)} className="after:absolute after:inset-0 after:rounded-[28px]">
           {ind.title}
         </Link>
-      </h3>
+      </CardTitle>
       <p className="mt-2 font-body text-base leading-6 text-on-dark-soft">{ind.body}</p>
       <span aria-hidden className="mt-4 flex items-center gap-2 text-[15px] font-semibold text-cyan">
         Explore
@@ -47,23 +47,22 @@ export function IndustryCard({ industry: ind, index }: { industry: Industry; ind
 /** "How every project runs": the three steps from the FAQ. */
 export function IndustrySteps() {
   return (
-    <section aria-labelledby="steps-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
-      <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
+    <Section aria-labelledby="steps-title" tone="navy" backdrop>
       <div className="container-site">
         <SplitHeading id="steps-title" first="How every" second="project runs" tone="dark" />
         <ol className="reveal mt-6 grid gap-5 md:grid-cols-3 lg:mt-8">
           {industrySteps.map((s, i) => (
-            <li key={s.title} className={`relative rounded-3xl border-[1.5px] border-navy-line bg-navy-deep p-6 sm:p-7 ${hoverLiftDark}`}>
+            <Card key={s.title} as="li" tone="dark" lift className="relative p-6 sm:p-7">
               <div className="flex items-center justify-between gap-4">
                 <span aria-hidden className="text-step-gradient font-display text-[48px] leading-none font-bold">0{i + 1}</span>
                 <Icon name="check-cyan" size={24} />
               </div>
-              <h3 className="mt-4 font-heading text-xl leading-[1.3] font-bold text-white">{s.title}</h3>
+              <CardTitle tone="dark" className="mt-4">{s.title}</CardTitle>
               <p className="mt-2 font-body text-base leading-[26px] text-on-dark">{s.body}</p>
-            </li>
+            </Card>
           ))}
         </ol>
       </div>
-    </section>
+    </Section>
   );
 }

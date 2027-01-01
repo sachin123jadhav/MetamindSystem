@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IndustrySteps } from "@/components/industry-parts";
 import { PageHero } from "@/components/page-hero";
-import { FooterSpacer, Icon, SplitHeading, hoverLiftLight } from "@/components/ui";
+import { CardTitle, FooterSpacer, Icon, Section, SplitHeading, hoverLiftLight } from "@/components/ui";
 import { pageMetadata, servicePages, servicesOverview } from "@/content/pages";
 import { routes, services } from "@/content/site";
 
@@ -17,7 +17,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero name="All Services" title={servicesOverview.title} body={servicesOverview.body} icon="why-model-agnostic" actions={[{ label: "Talk to Our Experts", href: routes.contactForm }]} />
-      <section aria-labelledby="services-title" className="relative isolate bg-surface py-8 lg:py-12">
+      <Section aria-labelledby="services-title" tone="surface" className="relative isolate">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(30%_36%_at_6%_40%,rgba(70,211,255,0.16),transparent),radial-gradient(34%_36%_at_94%_60%,rgba(124,92,255,0.16),transparent)]" />
         <div className="container-site">
           <SplitHeading id="services-title" first="All" second="Services" />
@@ -40,12 +40,12 @@ export default function ServicesPage() {
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className={`mt-5 font-heading text-xl leading-[1.25] font-bold sm:text-2xl ${dark ? "text-white" : "text-ink"}`}>
+                  <CardTitle size="lg" tone={dark ? "dark" : "light"} className="mt-5">
                     {/* The link covers the whole card. */}
                     <Link href={href} className={`after:absolute after:inset-0 after:rounded-[28px] ${dark ? "" : "focus-visible:outline-brand!"}`}>
                       {label}
                     </Link>
-                  </h3>
+                  </CardTitle>
                   <p className={`mt-2.5 font-body text-base leading-[26px] ${dark ? "text-on-dark-soft" : "text-muted"}`}>{page?.seo.description}</p>
                   <ul className="mt-5 flex flex-col gap-2.5">
                     {page?.deliver.slice(0, 3).map((d) => (
@@ -64,7 +64,7 @@ export default function ServicesPage() {
             })}
           </ul>
         </div>
-      </section>
+      </Section>
       <IndustrySteps />
       <FooterSpacer />
     </>

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { routes, tiers } from "@/content/site";
-import { Icon, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
+import { Icon, Section, SectionChip, SplitHeading, hoverLiftLight } from "./ui";
 
 export function ModelTiers() {
   return (
-    <section id="model-tiers" aria-labelledby="tiers-title" className="bg-surface pt-4 pb-8 lg:pt-6 lg:pb-12">
+    <Section id="model-tiers" aria-labelledby="tiers-title" tone="surface" space="bottom" className="pt-4 lg:pt-6">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -71,6 +71,6 @@ export function ModelTiers() {
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }

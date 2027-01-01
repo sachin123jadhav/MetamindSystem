@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { partnership, products, routes, services, trackRecord } from "@/content/site";
 import { kumbhPage, landRecordsPage } from "@/content/pages";
-import { Icon, SplitHeading, hoverLiftDark, hoverLiftLight } from "./ui";
+import { Card, CardTitle, Icon, Section, SplitHeading, Tag, hoverLiftDark, hoverLiftLight } from "./ui";
 
 /** Services and products in one view, each linked to its page. */
 export function WhatWeDo() {
   return (
-    <section aria-labelledby="what-title" className="bg-white py-8 lg:py-12">
+    <Section aria-labelledby="what-title" tone="white">
       <div className="container-site">
         <SplitHeading id="what-title" first="What we do," second="services and products" />
         <div className="reveal mt-6 grid gap-5 lg:mt-8 lg:grid-cols-12">
@@ -44,14 +44,14 @@ export function WhatWeDo() {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 function PanelTitle({ title, href, all, dark = false }: { title: string; href: string; all: string; dark?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <h3 className={`font-heading text-xl leading-[1.3] font-bold sm:text-2xl ${dark ? "text-white" : "text-ink"}`}>{title}</h3>
+      <CardTitle size="lg" tone={dark ? "dark" : "light"}>{title}</CardTitle>
       <Link href={href} className={`text-[15px] font-semibold underline-offset-4 hover:underline ${dark ? "text-cyan" : "text-brand focus-visible:outline-brand!"}`}>
         {all}
       </Link>
@@ -78,8 +78,7 @@ const card = (key: (typeof trackRecord.cards)[number]["key"]) => trackRecord.car
 export function Projects() {
   const land = landRecordsPage.photo;
   return (
-    <section aria-labelledby="projects-title" className="relative isolate overflow-hidden bg-navy py-8 lg:py-12">
-      <Image src="/assets/sections/about-backdrop.svg" alt="" fill unoptimized className="-z-10 object-cover" />
+    <Section aria-labelledby="projects-title" tone="navy" backdrop>
       <div className="container-site">
         <SplitHeading id="projects-title" first="Some of" second="our projects" tone="dark" />
         <ul className="reveal mt-6 grid gap-5 lg:mt-8 lg:grid-cols-2">
@@ -88,13 +87,13 @@ export function Projects() {
           <ProjectCard item={card("training")} wide />
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }
 
 function ProjectCard({ item, photo, wide = false }: { item: ReturnType<typeof card>; photo?: { src: string; alt: string }; wide?: boolean }) {
   return (
-    <li className={`group/project relative isolate flex flex-col overflow-hidden rounded-[28px] border-[1.5px] border-navy-line bg-navy-deep ${wide ? "lg:col-span-2" : ""} ${hoverLiftDark}`}>
+    <Card as="li" tone="dark" lift className={`group/project relative isolate flex flex-col overflow-hidden ${wide ? "lg:col-span-2" : ""}`}>
       {photo ? (
         <div className="relative aspect-[16/9] overflow-hidden">
           <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 650px, 100vw" className="object-cover transition-[scale] duration-700 group-hover/project:scale-105 motion-reduce:transition-none motion-reduce:group-hover/project:scale-100" />
@@ -104,21 +103,21 @@ function ProjectCard({ item, photo, wide = false }: { item: ReturnType<typeof ca
         <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(40%_120%_at_100%_50%,rgba(124,92,255,0.4),transparent),radial-gradient(40%_120%_at_0%_50%,rgba(46,75,255,0.35),transparent)]" />
       )}
       <div className="flex flex-1 flex-col p-6 sm:p-8">
-        <h3 className="font-heading text-xl leading-[1.25] font-bold text-white sm:text-2xl">
+        <CardTitle size="lg" tone="dark">
           {/* The link covers the whole card. */}
           <Link href={item.href} className="after:absolute after:inset-0 after:rounded-[26px]">
             {item.title}
           </Link>
-        </h3>
+        </CardTitle>
         <p className="mt-3 mb-5 max-w-[760px] font-body text-base leading-[26px] text-on-dark">{item.body}</p>
         <ul aria-label={`${item.title} highlights`} className="mt-auto flex flex-wrap gap-2">
           {item.tags.map((t) => (
-            <li key={t} className="rounded-full border border-cyan/25 bg-cyan/8 px-3 py-1.5 text-[13px] leading-[normal] font-semibold text-cyan">
+            <Tag key={t} tone="cyan">
               {t}
-            </li>
+            </Tag>
           ))}
         </ul>
       </div>
-    </li>
+    </Card>
   );
 }

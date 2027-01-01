@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { trackRecord } from "@/content/site";
-import { SectionChip, SplitHeading, hoverLiftLight } from "./ui";
+import { IconTile, Section, SectionChip, SplitHeading, Tag, hoverLiftLight } from "./ui";
 
 type Card = (typeof trackRecord.cards)[number];
 
@@ -80,11 +80,11 @@ function RecordCard({ card }: { card: Card }) {
       )}
       {card.key === "land" && <ParcelMap />}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-5">
-        <span aria-hidden className="bg-brand-gradient flex size-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-6px_rgba(46,75,255,0.5)]">
+        <IconTile>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             {icons[card.key]}
           </svg>
-        </span>
+        </IconTile>
         {dark && <PartnerLink />}
       </div>
       <h3 className={`mt-6 font-heading font-bold ${dark ? "text-[22px] leading-[1.2] text-white md:text-[32px]" : "text-xl leading-[1.25] text-ink sm:text-2xl"} ${card.key === "land" ? "sm:max-w-[440px]" : ""}`}>
@@ -96,9 +96,9 @@ function RecordCard({ card }: { card: Card }) {
       <p className={`mt-3 mb-6 font-body text-base leading-[26px] ${dark ? "max-w-[600px] text-on-dark" : "text-muted"} ${card.key === "land" ? "sm:max-w-[400px]" : ""}`}>{card.body}</p>
       <ul aria-label={`${card.title} highlights`} className="mt-auto flex flex-wrap gap-2">
         {card.tags.map((tag) => (
-          <li key={tag} className={`rounded-full px-3 py-1.5 text-xs leading-[normal] font-semibold ${dark ? "border border-white/14 bg-white/8 text-white" : "border border-brand/15 bg-white text-brand"}`}>
+          <Tag key={tag} tone={dark ? "glass" : "outline"}>
             {tag}
-          </li>
+          </Tag>
         ))}
       </ul>
       <span aria-hidden className={`mt-6 flex items-center gap-2 text-[15px] font-semibold ${dark ? "text-cyan" : "text-brand"}`}>
@@ -111,7 +111,7 @@ function RecordCard({ card }: { card: Card }) {
 
 export function TrackRecord() {
   return (
-    <section aria-labelledby="track-record-title" className="bg-white py-8 lg:py-12">
+    <Section aria-labelledby="track-record-title" tone="white">
       <div className="container-site">
         <div className="reveal grid gap-8 lg:grid-cols-[minmax(0,800px)_minmax(320px,1fr)]">
           <div>
@@ -129,6 +129,6 @@ export function TrackRecord() {
           ))}
         </ul>
       </div>
-    </section>
+    </Section>
   );
 }
